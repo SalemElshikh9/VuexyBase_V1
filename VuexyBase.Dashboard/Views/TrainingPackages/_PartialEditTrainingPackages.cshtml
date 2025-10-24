@@ -1,0 +1,124 @@
+﻿@using VuexyBase.Application.Application.ViewModels.TrainingPackages
+
+
+
+
+@model UpdateTrainingPackageViewModel;
+
+<div id="form-edit">
+
+    <form id="Edit-package-form" enctype="multipart/form-data">
+
+
+        <input type="hidden" id="edit-id" name="Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" id="edit-image" name="ImageSrc" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name-ar" class="form-label">Name (AR)</label>
+            <input type="text" class="form-control" id="edit-name-ar" name="NameAr" />
+            <span asp-validation-for="NameAr"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name-en" class="form-label">
+                Name (EN) </label>
+                <input type="text" class="form-control" id="edit-name-en" name="NameEn"  />
+                <span asp-validation-for="NameEn"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-description-ar" class="form-label">
+                Description (Ar)
+            </label>
+            <input type="text" class="form-control" id="edit-description-ar" name="DescriptionAr" />
+            <span asp-validation-for="DescriptionAr"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-description-en" class="form-label">Description (EN)</label>
+            <input type="text" class="form-control" id="edit-description-en" name="DescriptionEn" />
+            <span asp-validation-for="DescriptionEn"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-duration" class="form-label">Duration</label>
+            <input type="text" class="form-control" id="edit-duration" name="Duration" />
+            <span asp-validation-for="Duration"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">@Localization["save"]</button>
+    </form>
+
+
+
+
+</div>
+
+<script>
+    const editOffcanvas = document.getElementById("offcanvasEditData");
+
+    editOffcanvas.addEventListener("show.bs.offcanvas", function (event) {
+        const button = event.relatedTarget; // The button that triggered it
+
+        if (!button) return;
+
+        const id = button.getAttribute("data-id");
+        const nameEn = button.getAttribute("data-name-en");
+        const nameAr = button.getAttribute("data-name-ar");
+        const descriptionAr = this.getAttribute('data-description-ar');
+        const descriptionEn = this.getAttribute('data-description-en');
+        const duration = this.getAttribute('data-duration');
+        const ImageSrc = this.getAttribute('data-image');
+
+        document.getElementById('edit-id').value = id;
+        document.getElementById('edit-name-en').value = nameEn;
+        document.getElementById('edit-name-ar').value = nameAr;
+        document.getElementById('edit-description-ar').value = descriptionAr;
+        document.getElementById('edit-description-en').value = descriptionEn;
+        document.getElementById('edit-duration').value = duration;
+        document.getElementById('edit-image').value = ImageSrc;
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("Edit-package-form");
+
+        form.addEventListener("submit", async function (event) {
+
+            // Prevents the browser's default form submission (which would reload the page).
+            event.preventDefault();
+
+            const submitButton = form.querySelector("button[type='submit']");
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Edit", "TrainingPackages")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                reloadTable();
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasEditData'));
+                if (offcanvas) offcanvas.hide();
+
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    });
+</script>
+

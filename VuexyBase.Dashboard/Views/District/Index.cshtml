@@ -1,0 +1,65 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer Localizer
+@{
+    ViewData["Title"] = "الأحياء";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* Header مخصص للجدول *@
+<div class="table-header-custom">
+    <div class="header-content">
+        <h1 class="header-title">@ViewData["Title"]</h1>
+    </div>
+</div>
+
+<div class="card">
+    @* ✨ الخطوة 1: أضف هذا السطر هنا *@
+    @Html.AntiForgeryToken()
+    <button type="button" class="header-action-btn"
+            data-modal-url="/District/Create"
+            data-modal-title="@Localizer["AddNewDistrict"]">
+        <span class="btn-icon">+</span>
+        @Localizer["AddNewDistrict"]
+    </button>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <select id="statusFilter" class="form-select">
+                    <option value="">@Localizer["All"]</option>
+                    <option value="true">@Localizer["Active"]</option>
+                    <option value="false">@Localizer["Disabled"]</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <!-- ✨ مؤشر تحميل مخصص -->
+            <div id="tableLoadingIndicator" class="text-center py-4" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">@Localizer["Loading"]...</span>
+                </div>
+                <p class="mt-2 text-muted">@Localizer["LoadingData"]...</p>
+            </div>
+            
+            <table id="districtsTable" class="table table-striped"
+                   data-datatable="true"
+                   data-entity="District"   
+                   data-filter="#statusFilter">
+                <thead>
+                    <tr>
+                        <th data-render="rowNumber">#</th>
+                        <th data-name="nameAr">@Localizer["NameAr"]</th>
+                        <th data-name="nameEn">@Localizer["NameEn"]</th>
+                        <th data-name="cityName">@Localizer["CityName"]</th>
+                        <th data-name="isActive" data-action-changestate="/District/ChangeState">@Localizer["Status"]</th>
+                        <th data-render="actions"
+                            data-action-edit="/District/Edit"
+                            data-action-delete="/District/Delete">
+                            @Localizer["Action"]
+                        </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>

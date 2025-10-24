@@ -1,0 +1,204 @@
+﻿@model VuexyBase.Dashboard.ViewModelTest.ViewModelTest
+
+<div class="modal fade" id="editAdvertisementModal" tabindex="-1" aria-labelledby="editAdvertisementModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editAdvertisementModalLabel">
+                    <i class="ti ti-edit me-2"></i>
+                    Edit Advertisement #@Model.Id
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editAdvertisementForm" asp-action="Edit" method="post">
+                    <div class="row">
+                        <!-- Basic Information -->
+                        <div class="col-md-6">
+                            <h6 class="fw-semibold mb-3">Basic Information</h6>
+
+                            <div class="mb-3">
+                                <label for="Name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Details" class="form-label">Details</label>
+                                <textarea class="form-control" id="Details" name="Details" rows="4" required>@Model.Details</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="PublishDate" class="form-label">Publish Date</label>
+                                <input type="date" class="form-control" id="PublishDate" name="PublishDate" value="@Model.PublishDate.ToString("yyyy-MM-dd")" required>
+                            </div>
+                        </div>
+
+                        <!-- Location Information -->
+                        <div class="col-md-6">
+                            <h6 class="fw-semibold mb-3">Location Information</h6>
+
+                            <div class="mb-3">
+                                <label for="Country" class="form-label">Country</label>
+                                <input type="text" class="form-control" id="Country" name="Country" value="@Model.Country" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="City" class="form-label">City</label>
+                                <input type="text" class="form-control" id="City" name="City" value="@Model.City" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Region" class="form-label">Region</label>
+                                <input type="text" class="form-control" id="Region" name="Region" value="@Model.Region" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Settings -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h6 class="fw-semibold mb-3">Status Settings</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="status" name="status" @(Model.status ? "checked" : "")>
+                                        <label class="form-check-label" for="status">
+                                            Status Active
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="IsActive" name="IsActive" @(Model.IsActive ? "checked" : "")>
+                                        <label class="form-check-label" for="IsActive">
+                                            Is Active
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="IsHidden" name="IsHidden" @(Model.IsHidden ? "checked" : "")>
+                                        <label class="form-check-label" for="IsHidden">
+                                            Is Hidden
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Images Preview -->
+                    @if (Model.Images != null && Model.Images.Any())
+                    {
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="fw-semibold mb-3">Current Images</h6>
+                                <div class="row">
+                                    @foreach (var image in Model.Images)
+                                    {
+                                        <div class="col-md-3 mb-3">
+                                            <div class="card">
+                                                <img src="@Url.Content(image)" class="card-img-top" style="height: 150px; object-fit: cover;" alt="Advertisement Image" onerror="this.src='@Url.Content("~/assets/img/404.png")'">
+                                                <div class="card-body p-2">
+                                                    <small class="text-muted">Current Image</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Hidden fields -->
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x me-1"></i>
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveAdvertisement()">
+                    <i class="ti ti-check me-1"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function saveAdvertisement() {
+        var form = document.getElementById('editAdvertisementForm');
+        var formData = new FormData(form);
+
+        // Show loading state
+        var saveBtn = document.querySelector('#editAdvertisementModal .btn-primary');
+        var originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<i class="ti ti-loader me-1"></i> Saving...';
+        saveBtn.disabled = true;
+
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            throw new Error('Network response was not ok.');
+        })
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                showNotification('Advertisement updated successfully!', 'success');
+
+                // Close modal
+                var modal = bootstrap.Modal.getInstance(document.getElementById('editAdvertisementModal'));
+                modal.hide();
+
+                // Refresh the page or update the specific card
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            } else {
+                showNotification(data.message || 'Error updating advertisement', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('Error updating advertisement', 'error');
+        })
+        .finally(() => {
+            // Reset button state
+            saveBtn.innerHTML = originalText;
+            saveBtn.disabled = false;
+        });
+    }
+
+    function showNotification(message, type) {
+        // Use your existing notification system or create a simple one
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        const notification = `
+            <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+
+        // Add notification to page
+        document.body.insertAdjacentHTML('afterbegin', notification);
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            const alert = document.querySelector('.alert');
+            if (alert) {
+                alert.remove();
+            }
+        }, 5000);
+    }
+</script>

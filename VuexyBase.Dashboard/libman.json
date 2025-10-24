@@ -1,0 +1,38 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "tinymce@7.6.1",
+      "destination": "wwwroot/assets/vendor/libs/tinymce/"
+    },
+    {
+      "library": "sweetalert2@11.23.0",
+      "destination": "wwwroot/assets/Sweet Alert/sweetalert2/",
+      "files": [
+        "sweetalert2.min.js",
+        "sweetalert2.min.css"
+      ]
+    },
+    {
+      "library": "jquery-validation-unobtrusive@4.0.0",
+      "destination": "wwwroot/lib/jquery-validation-unobtrusive/"
+    },
+    {
+      "library": "validate-js@2.0.1",
+      "destination": "wwwroot/lib/validate-js/"
+    },
+    {
+      "library": "jquery@3.7.1",
+      "destination": "wwwroot/lib/jquery/"
+    },
+    {
+      "library": "datatable@2.0.2",
+      "destination": "wwwroot/lib/datatable/",
+      "files": [
+        "js/datatable.jquery.min.js",
+        "css/datatable-bootstrap.min.css"
+      ]
+    }
+  ]
+}

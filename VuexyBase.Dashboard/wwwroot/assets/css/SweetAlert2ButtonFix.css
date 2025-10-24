@@ -1,0 +1,82 @@
+/* =================================================================== */
+/* 🚀 SWEETALERT2 BUTTON FIX - SIMPLE SOLUTION 🚀 */
+/* =================================================================== */
+
+/* إصلاح مشكلة الأزرار - حل بسيط ومباشر */
+.swal2-popup .swal2-styled {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 999999 !important;
+  position: relative !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* التأكد من عمل أزرار التأكيد */
+.swal2-popup .swal2-confirm {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 999999 !important;
+  position: relative !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* التأكد من عمل أزرار الإلغاء */
+.swal2-popup .swal2-cancel {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 999999 !important;
+  position: relative !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* إزالة أي تداخل من العناصر الأخرى */
+.swal2-popup .swal2-actions {
+  pointer-events: auto !important;
+  z-index: 999999 !important;
+  position: relative !important;
+}
+
+/* التأكد من أن النافذة نفسها لا تمنع النقر */
+.swal2-popup {
+  pointer-events: auto !important;
+}
+
+/* إزالة أي تأثيرات قد تمنع النقر */
+.swal2-popup * {
+  pointer-events: auto !important;
+}
+
+/* التأكد من أن الأزرار مرئية وقابلة للنقر */
+.swal2-popup .swal2-styled:hover {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* إصلاح مشكلة الـ backdrop */
+.swal2-container {
+  pointer-events: auto !important;
+}
+
+/* التأكد من أن الأزرار تعمل في جميع الحالات */
+.swal2-popup .swal2-styled:active {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* إصلاح مشكلة الـ focus */
+.swal2-popup .swal2-styled:focus {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* إصلاح موضع الأيقونة */
+.swal2-popup .swal2-icon {
+  margin: 0 auto 2rem !important;
+}

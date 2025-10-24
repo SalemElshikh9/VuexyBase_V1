@@ -1,0 +1,81 @@
+[
+  { "Key": "BackToHome", "LocalizedValue": { "ar": "العودة إلى الصفحة الرئيسية", "en": "Back to Home" } },
+  { "Key": "Error ID", "LocalizedValue": { "ar": "معرّف الخطأ", "en": "Error ID" } },
+  { "Key": "Time", "LocalizedValue": { "ar": "الوقت", "en": "Time" } },
+  { "Key": "Status Code", "LocalizedValue": { "ar": "رمز الحالة", "en": "Status Code" } },
+  { "Key": "Requested Path", "LocalizedValue": { "ar": "المسار المطلوب", "en": "Requested Path" } },
+
+  { "Key": "Bad Request", "LocalizedValue": { "ar": "طلب غير صالح", "en": "Bad Request" } },
+  { "Key": "Unauthorized", "LocalizedValue": { "ar": "غير مصرح", "en": "Unauthorized" } },
+  { "Key": "Forbidden", "LocalizedValue": { "ar": "ممنوع الوصول", "en": "Forbidden" } },
+  { "Key": "Page Not Found", "LocalizedValue": { "ar": "الصفحة غير موجودة", "en": "Page Not Found" } },
+  { "Key": "Method Not Allowed", "LocalizedValue": { "ar": "الطريقة غير مسموح بها", "en": "Method Not Allowed" } },
+  { "Key": "Request Timeout", "LocalizedValue": { "ar": "انتهت مهلة الطلب", "en": "Request Timeout" } },
+  { "Key": "Too Many Requests", "LocalizedValue": { "ar": "عدد كبير من الطلبات", "en": "Too Many Requests" } },
+  { "Key": "Internal Server Error", "LocalizedValue": { "ar": "خطأ داخلي في الخادم", "en": "Internal Server Error" } },
+  { "Key": "Bad Gateway", "LocalizedValue": { "ar": "بوابة غير صالحة", "en": "Bad Gateway" } },
+  { "Key": "Service Unavailable", "LocalizedValue": { "ar": "الخدمة غير متاحة", "en": "Service Unavailable" } },
+  { "Key": "Gateway Timeout", "LocalizedValue": { "ar": "انتهت مهلة البوابة", "en": "Gateway Timeout" } },
+  { "Key": "Error", "LocalizedValue": { "ar": "خطأ", "en": "Error" } },
+
+  { "Key": "The request was invalid or cannot be served.",
+    "LocalizedValue": { "ar": "الطلب غير صالح أو لا يمكن خدمته.", "en": "The request was invalid or cannot be served." } },
+  { "Key": "Please check your request and try again.",
+    "LocalizedValue": { "ar": "يرجى التحقق من الطلب والمحاولة مجددًا.", "en": "Please check your request and try again." } },
+
+  { "Key": "You need to be logged in to access this resource.",
+    "LocalizedValue": { "ar": "يجب تسجيل الدخول للوصول إلى هذا المورد.", "en": "You need to be logged in to access this resource." } },
+  { "Key": "Please log in to continue.",
+    "LocalizedValue": { "ar": "يرجى تسجيل الدخول للمتابعة.", "en": "Please log in to continue." } },
+
+  { "Key": "You don't have permission to access this resource.",
+    "LocalizedValue": { "ar": "ليست لديك صلاحية للوصول إلى هذا المورد.", "en": "You don't have permission to access this resource." } },
+  { "Key": "Contact your administrator if you believe this is a mistake.",
+    "LocalizedValue": { "ar": "اتصل بالمسؤول إذا كنت تعتقد أن هذا خطأ.", "en": "Contact your administrator if you believe this is a mistake." } },
+
+  { "Key": "The page you are looking for doesn't exist.",
+    "LocalizedValue": { "ar": "الصفحة التي تبحث عنها غير موجودة.", "en": "The page you are looking for doesn't exist." } },
+  { "Key": "The page might have been moved, deleted, or you entered the wrong URL.",
+    "LocalizedValue": { "ar": "قد تكون الصفحة قد نُقلت أو حُذفت أو أدخلت رابطًا غير صحيح.", "en": "The page might have been moved, deleted, or you entered the wrong URL." } },
+
+  { "Key": "The request method is not supported for this resource.",
+    "LocalizedValue": { "ar": "طريقة الطلب غير مدعومة لهذا المورد.", "en": "The request method is not supported for this resource." } },
+  { "Key": "Please try a different approach.",
+    "LocalizedValue": { "ar": "يرجى تجربة نهج مختلف.", "en": "Please try a different approach." } },
+
+  { "Key": "The request took too long to process.",
+    "LocalizedValue": { "ar": "استغرق الطلب وقتًا طويلاً للمعالجة.", "en": "The request took too long to process." } },
+  { "Key": "Please try again with a simpler request.",
+    "LocalizedValue": { "ar": "يرجى المحاولة مرة أخرى بطلب أبسط.", "en": "Please try again with a simpler request." } },
+
+  { "Key": "You've made too many requests in a short time.",
+    "LocalizedValue": { "ar": "لقد أجريت عددًا كبيرًا من الطلبات في وقت قصير.", "en": "You've made too many requests in a short time." } },
+  { "Key": "Please wait a moment before trying again.",
+    "LocalizedValue": { "ar": "يرجى الانتظار قليلًا قبل المحاولة مرة أخرى.", "en": "Please wait a moment before trying again." } },
+
+  { "Key": "Something went wrong on our end.",
+    "LocalizedValue": { "ar": "حدث خطأ من جانبنا.", "en": "Something went wrong on our end." } },
+  { "Key": "We're working to fix this issue. Please try again later.",
+    "LocalizedValue": { "ar": "نعمل على إصلاح هذه المشكلة. يرجى المحاولة لاحقًا.", "en": "We're working to fix this issue. Please try again later." } },
+
+  { "Key": "The server received an invalid response.",
+    "LocalizedValue": { "ar": "تلقى الخادم استجابة غير صالحة.", "en": "The server received an invalid response." } },
+  { "Key": "This is usually temporary. Please try again in a few minutes.",
+    "LocalizedValue": { "ar": "يكون هذا عادةً مؤقتًا. يرجى المحاولة بعد بضع دقائق.", "en": "This is usually temporary. Please try again in a few minutes." } },
+
+  { "Key": "The service is temporarily unavailable.",
+    "LocalizedValue": { "ar": "الخدمة غير متاحة مؤقتًا.", "en": "The service is temporarily unavailable." } },
+  { "Key": "We're performing maintenance. Please try again later.",
+    "LocalizedValue": { "ar": "نجري صيانة حاليًا. يرجى المحاولة لاحقًا.", "en": "We're performing maintenance. Please try again later." } },
+
+  { "Key": "The server didn't respond in time.",
+    "LocalizedValue": { "ar": "لم يستجب الخادم في الوقت المحدد.", "en": "The server didn't respond in time." } },
+  { "Key": "This is usually temporary. Please try again.",
+    "LocalizedValue": { "ar": "يكون هذا عادةً مؤقتًا. يرجى المحاولة مرة أخرى.", "en": "This is usually temporary. Please try again." } },
+
+  { "Key": "An unexpected error occurred.",
+    "LocalizedValue": { "ar": "حدث خطأ غير متوقع.", "en": "An unexpected error occurred." } },
+  { "Key": "Please try again or contact support if the problem persists.",
+    "LocalizedValue": { "ar": "يرجى المحاولة مرة أخرى أو الاتصال بالدعم إذا استمرت المشكلة.", "en": "Please try again or contact support if the problem persists." } }
+]
+

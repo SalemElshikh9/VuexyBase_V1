@@ -1,0 +1,146 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Application.Application.ViewModels.Financial
+
+@model ListResultViewModel<TransferRequestViewModel>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+    @{
+        List<DashboardStat> stats = new List<DashboardStat>
+        {
+        new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = @Localization["TotalRequests"], Value = Model.TotalCount },
+        new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = @Localization["AcceptedRequest"] , Value = Model.ActiveCount },
+        new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = @Localization["RejectedRequest"], Value = Model.InactiveCount}
+        };
+    }
+
+    @await Html.PartialAsync("_Dashboardstats", stats)
+
+    <!-- DataTable Controls (search + export + length) -->
+    <div class="row me-2 align-items-center mb-3">
+        <div class="col-md-2">
+            <div id="datatable-length-placeholder"></div>
+        </div>
+        <div class="col-md-10 text-end d-flex flex-wrap justify-content-md-end justify-content-start gap-2">
+            <div class="dataTables_filter d-flex align-items-center">
+                @await Html.PartialAsync("_DataTableStatusFilterForFinishedUsingJs")
+            </div>
+            <div id="datatable-buttons-placeholder" class="dt-action-buttons"></div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+                        <th>@Localization["ProviderName"]</th>
+                        <th>@Localization["Total"]</th>
+                        <th>@Localization["AppTax"]</th>
+                        <th>@Localization["AmountDue"]</th>
+                        <th>@Localization["Status"]</th>
+                        <th>@Localization["ReceiptImage"]</th>
+                        <th>@Localization["RejectReasone"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Items.Any())
+                    {
+                        foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProviderName</td>
+                                <td>@item.Total</td>
+                                <td>@item.AppTax</td>
+                                <td>@item.AmountDue</td>
+                                <td>
+                                    @if (item.IsApproved)
+                                    {
+                                        <span class="badge bg-success">@Localization["Accepted"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@Localization["Rejected"]</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <a href="@item.ImageUrl" target="_blank" class="btn btn-sm btn-primary">عرض</a>
+                                    }
+                                    else
+                                    {
+                                        <span>-</span>
+                                    }
+                                </td>
+                                <td>@(string.IsNullOrWhiteSpace(item.RejectReasone) ? "-" : item.RejectReasone)</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">@Localization["NoFinishedRecords"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info + Pagination -->
+        <div class="row mx-2 mt-2">
+            <div class="col-sm-12 col-md-6">
+                <div id="datatable-info-placeholder"></div>
+            </div>
+            <div class="col-sm-12 col-md-6 text-end">
+                <div id="datatable-pagination-placeholder"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // دالة لإعادة تحميل الجدول مع الاحتفاظ بالفلاتر
+    function reloadTableWithFilters() {
+        const lengthFilter = document.getElementById("length-filter");
+        const searchInput = document.getElementById("datatable-search");
+        const statusFilter = document.getElementById("status-filter");
+
+        const length = lengthFilter ? lengthFilter.value : "10";
+        const search = searchInput ? searchInput.value : "";
+        const status = statusFilter ? statusFilter.value : "";
+
+        const params = new URLSearchParams({
+            length: length,
+            search: search,
+            status: status,
+        });
+
+        fetch(`/Financial/FilterAllFinancial?${params.toString()}`)
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("table-container").innerHTML = html;
+                // إعادة تفعيل الـ event listeners بعد التحديث
+                if (window.setupEventListeners) {
+                    window.setupEventListeners();
+                }
+            })
+            .catch(error => {
+                console.error("Error reloading table:", error);
+            });
+    }
+
+    // تشغيل الـ event listeners عند تحميل هذا الـ partial view
+    $(document).ready(function() {
+        console.log("All Financial partial view loaded, setting up event listeners...");
+        if (window.setupEventListeners) {
+            window.setupEventListeners();
+        }
+    });
+</script>

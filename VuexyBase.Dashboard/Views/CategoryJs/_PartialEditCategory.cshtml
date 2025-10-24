@@ -1,0 +1,116 @@
+﻿@using VuexyBase.Application.Application.ViewModels.Category
+
+
+
+
+@model UpdateCategoryViewModel;
+
+<div id="form-edit">
+
+    <form id="Edit-category-form" enctype="multipart/form-data">
+
+
+        <input asp-for="Id" type="hidden" id="edit-id" />
+
+        <div class="mb-3">
+            <label class="form-label">Cover</label>
+            <input asp-for="Cover" type="file" id="edit-image" class="form-control add-input" />
+            <span asp-validation-for="Cover" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name-ar" class="form-label">Name (AR)</label>
+            <input asp-for="NameAr" type="text" class="form-control" id="edit-name-ar" />
+            <span asp-validation-for="NameAr" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name-en" class="form-label">
+                Name (EN) </label>
+                <input asp-for="NameEn" type="text" class="form-control" id="edit-name-en"  />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">@Localization["save"]</button>
+    </form>
+
+
+
+
+</div>
+
+<script>
+   
+    
+    const editOffcanvas = document.getElementById("offcanvasEditData");
+
+    editOffcanvas.addEventListener("show.bs.offcanvas", function (event) {
+        const button = event.relatedTarget; // The button that triggered it
+
+        if (!button) return;
+
+        const id = button.getAttribute("data-id");
+        const nameEn = button.getAttribute("data-name-en");
+        const nameAr = button.getAttribute("data-name-ar");
+        const ImageSrc = button.getAttribute('data-image');
+
+        document.getElementById('edit-id').value = id;
+        document.getElementById('edit-name-en').value = nameEn;
+        document.getElementById('edit-name-ar').value = nameAr;
+        document.getElementById('edit-image').value = ImageSrc;
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("Edit-category-form");
+
+        // ensure unobtrusive validation is parsed for dynamically loaded partial
+        if (window.jQuery && window.jQuery.validator && window.jQuery.validator.unobtrusive) {
+            window.jQuery.validator.unobtrusive.parse(document.getElementById('form-edit'));
+        }
+
+        form.addEventListener("submit", async function (event) {
+
+            // Prevents the browser's default form submission (which would reload the page).
+            event.preventDefault();
+
+            const submitButton = form.querySelector("button[type='submit']");
+
+            // run client-side validation; stop if invalid
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.valid) {
+                const isValid = window.jQuery(form).valid();
+                if (!isValid) {
+                    return;
+                }
+            }
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Edit", "CategoryJs")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                // Refresh rows only using shared helper (keeps paging)
+                if (window.ServerDataTable) {
+                    ServerDataTable.reload('#CategoriesTable');
+                }
+
+                if (typeof refreshCategoryStats === 'function') refreshCategoryStats();
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasEditData'));
+                if (offcanvas) offcanvas.hide();
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    });
+</script>
+

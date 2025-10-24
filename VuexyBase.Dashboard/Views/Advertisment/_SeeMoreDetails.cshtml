@@ -1,0 +1,112 @@
+@model VuexyBase.Dashboard.ViewModelTest.ViewModelTest
+
+<!-- See More Details Modal -->
+<div class="modal fade" id="seeMoreDetailsModal-@Model.Id" tabindex="-1" aria-labelledby="seeMoreDetailsModalLabel-@Model.Id" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="seeMoreDetailsModalLabel-@Model.Id">
+                    <i class="ti ti-file-text me-2"></i>
+                    @Model.Name - Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Advertisement Details Section -->
+                <div class="mb-4">
+                    <h6 class="fw-semibold mb-3 text-primary">
+                        <i class="ti ti-info-circle me-2"></i>
+                        Advertisement Details
+                    </h6>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-muted mb-2">Full Description:</label>
+                        <div class="p-4 bg-light rounded-3 border-start border-4 border-primary">
+                            <p class="mb-0 lh-lg text-dark">@Model.Details</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-light rounded-3">
+                                <div class="avatar flex-shrink-0 me-3">
+                                    <span class="avatar-initial rounded bg-label-primary">
+                                        <i class="ti ti-calendar-event ti-sm"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 small fw-semibold">Published Date</h6>
+                                    <p class="mb-0 text-muted">@Model.PublishDate.ToString("MMM dd, yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-light rounded-3">
+                                <div class="avatar flex-shrink-0 me-3">
+                                    <span class="avatar-initial rounded bg-label-info">
+                                        <i class="ti ti-map-pin ti-sm"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 small fw-semibold">Location</h6>
+                                    <p class="mb-0 text-muted">@Model.City, @Model.Country</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-light rounded-3">
+                                <div class="avatar flex-shrink-0 me-3">
+                                    <span class="avatar-initial rounded bg-label-@(Model.IsActive ? "success" : "secondary")">
+                                        <i class="ti ti-@(Model.IsActive ? "check" : "x") ti-sm"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 small fw-semibold">Status</h6>
+                                    <p class="mb-0 text-muted">@(Model.IsActive ? "Active" : "Inactive")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 bg-light rounded-3">
+                                <div class="avatar flex-shrink-0 me-3">
+                                    <span class="avatar-initial rounded bg-label-@(Model.IsHidden ? "warning" : "success")">
+                                        <i class="ti ti-@(Model.IsHidden ? "eye-off" : "eye") ti-sm"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 small fw-semibold">Visibility</h6>
+                                    <p class="mb-0 text-muted">@(Model.IsHidden ? "Hidden" : "Visible")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x me-1"></i>
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary" onclick="editAdvertisement(@Model.Id)">
+                    <i class="ti ti-edit me-1"></i>
+                    Edit Advertisement
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Function to open See More Details modal
+function openSeeMoreDetailsModal_@(Model.Id)() {
+    var modalElement = document.getElementById('seeMoreDetailsModal-@Model.Id');
+    var modal = bootstrap.Modal.getInstance(modalElement);
+    if (!modal) {
+        modal = new bootstrap.Modal(modalElement);
+    }
+    modal.show();
+}
+</script>

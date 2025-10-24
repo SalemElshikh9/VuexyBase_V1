@@ -1,0 +1,239 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Application.Application.ViewModels.Sliders
+
+@model ListResultViewModel<SlidersViewModel>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+
+    @{
+        List<DashboardStat> stats = new List<DashboardStat>
+        {
+        new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = Localization["SliderNumber"], Value = Model.TotalCount },
+        new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = Localization["ActiveSliders"], Value = Model.ActiveCount },
+        new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = Localization["DisabledSliders"], Value = Model.InactiveCount}
+        };
+    }
+
+    @await Html.PartialAsync("_Dashboardstats", stats)
+
+    <!-- DataTable Controls (search + export + length) -->
+    <div class="row me-2 align-items-center mb-3">
+        <div class="col-md-2">
+            <div id="datatable-length-placeholder"></div>
+        </div>
+        <div class="col-md-10 text-end d-flex flex-wrap justify-content-md-end justify-content-start gap-2">
+            <div class="dataTables_filter d-flex align-items-center">
+                @await Html.PartialAsync("_DataTableStatusFilterUsingJs")
+            </div>
+            <div id="datatable-buttons-placeholder" class="dt-action-buttons"></div>
+        </div>
+    </div>
+
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+
+                        <th>@Localization["Image"]</th>
+                        <th>@Localization["CreationDate"]</th>
+                        <th>@Localization["ExpirationDate"]</th>
+                        <th>@Localization["Status"]</th>
+                        <th>@Localization["Action"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var slider in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="pe-4">
+                                    @if (!string.IsNullOrEmpty(slider.Image))
+                                    {
+                                        <img src="@($"/{slider.Image}")" style="max-width: 90px ; min-height:120px" onerror="this.src='/assets/img/avatars/1.png'" />
+                                    }
+                                    else
+                                    {
+                                        <img src="/assets/img/avatars/1.png" style="max-width: 90px ; min-height:120px" />
+                                    }
+                                </div>
+                            </td>
+                            <td>@slider.CreationDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@slider.ExpirationDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            @{
+                                string badge = slider.IsActive ? "badge bg-label-success" : "badge bg-label-danger";
+                            }
+                            <td>
+
+                                @* <input type="button" value="تغيير الحالة" onclick="Validation('@category.Id')" class="btn btn-purple btn-rounded" /> *@
+
+                                <span id="status-@slider.Id"
+                                      class="@badge"
+                                      style="padding:10px 15px!important;cursor:pointer"
+                                      onclick="Validation('@slider.Id')">
+                                    @Localization[slider.IsActive.ToString()]
+                                </span> 
+
+                                @* <span id="status-@category.Id"
+                                      class="@badge"
+                                      style="padding:10px 15px!important;cursor:pointer"
+                                      hx-post="@Url.Action("Status", new { id = category.Id })"
+                                      hx-target="#table-container"
+                                      hx-swap="outerHTML">
+                                    @Localization[category.IsActive.ToString()]
+                                </span> *@
+                            </td>
+                            
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item"
+                                           style="cursor:pointer;
+                         text-decoration:none;"
+                                           data-bs-toggle="offcanvas"
+                                           data-bs-target="#offcanvasEditData"
+                                           data-id="@slider.Id"
+                                           data-image="@(!string.IsNullOrEmpty(slider.Image) ? slider.Image : "/assets/img/avatars/1.png")"
+                                           data-expiration-date="@slider.ExpirationDate.ToString("yyyy-MM-ddTHH:mm")"
+                                           data-creation-date="@slider.CreationDate.ToString("yyyy-MM-ddTHH:mm")"
+                                           data-is-active="@slider.IsActive">
+                                            <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                        </a>
+                                        <a class="dropdown-item"
+                                           style="cursor: pointer;
+                           text-decoration: none;"
+                                           onclick="Delete('@slider.Id')">
+                                            <i class="ti ti-trash me-1"></i> @Localization["Delete"]
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info + Pagination -->
+        <div class="row mx-2 mt-2">
+            <div class="col-sm-12 col-md-6">
+                <div id="datatable-info-placeholder"></div>
+            </div>
+            <div class="col-sm-12 col-md-6 text-end">
+                <div id="datatable-pagination-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<Script>
+            function bindEditButtons() {
+        document.querySelectorAll('.edit-slider-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.getAttribute('data-id');
+                const creationDate = this.getAttribute('data-creation-date');
+                const expirationDate = this.getAttribute('data-expiration-date');
+                const image = this.getAttribute('data-image');
+                const isActive = this.getAttribute('data-is-active');
+
+                document.getElementById('edit-id').value = id;
+                document.getElementById('edit-creation-date').value = creationDate;
+                document.getElementById('edit-expiration-date').value = expirationDate;
+                document.getElementById('edit-image').value = image;
+                document.getElementById('edit-is-active').value = isActive;
+            });
+        });
+    }
+
+    // Bind at first load
+    document.addEventListener('DOMContentLoaded', bindEditButtons);
+
+    // Bind again after table refresh
+    function reloadTable() {
+        fetch('@Url.Action("GetTablePartial", "Slider")')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("table-container").innerHTML = html;
+                bindEditButtons(); // re-attach click events
+            });
+    }
+
+
+
+    function Validation(id) {
+            $.ajax({
+                url: "/Slider/ChangeState",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    id: id
+                },
+                success: function (result) {
+                    fetch('@Url.Action("GetTablePartial", "Slider")')
+                        .then(res => res.text())
+                        .then(html => document.getElementById("table-container").innerHTML = html);
+                   
+                },
+                failure: function (info) {
+
+                }
+            });
+
+        }
+
+     function Delete(id) {
+                Swal.fire({
+                    title: 'هل أنت متأكد؟',
+                    text: "!سوف يتم حذف الاعلان ",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'نعم احذفه',
+                    cancelButtonText: 'تراجع '
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: "/Slider/Delete",
+                            type: "PATCH",
+                            dataType: "json",
+                            data: { id: id },
+                            success: function (response) {
+                                if (response.success) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'تم الحذف',
+                                        text: 'تم حذف الاعلان.',
+                                        timer: 2000,
+                                        showConfirmButton: false
+                                    }).then(() => {
+                                        // location.reload(); or update partial view
+                                              fetch('@Url.Action("GetTablePartial", "Slider")')
+                                                .then(res => res.text())
+                                                .then(html => document.getElementById("table-container").innerHTML = html);
+                                    });
+                                } else {
+                                    Swal.fire('Error', response.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Error', 'حدث خطأ اثناء حذف الاعلان', 'error');
+                            }
+                        });
+                    }
+                });
+    }
+</Script>

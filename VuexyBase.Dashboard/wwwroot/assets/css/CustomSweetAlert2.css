@@ -1,0 +1,635 @@
+﻿/* =================================================================== */
+/* 🚀 REVOLUTIONARY SWEETALERT2 THEME - PREMIUM DESIGN SYSTEM 🚀 */
+/* =================================================================== */
+/* 
+ * A completely reimagined SweetAlert2 experience with:
+ * ✨ Glassmorphism & Modern Visual Effects
+ * 🎨 Sophisticated Color Palettes (Light/Dark)
+ * 🎭 Fluid Micro-interactions & Animations
+ * 📱 Perfect Responsive Design
+ * 🎯 Premium Typography & Spacing
+ * 🔮 Custom Iconography & Visual Hierarchy
+ */
+
+/* =================================================================== */
+/* 🎨 CSS VARIABLES - SOPHISTICATED COLOR SYSTEM */
+/* =================================================================== */
+
+:root {
+  /* === LIGHT MODE - PREMIUM PALETTE === */
+  
+  /* Core Background & Surface */
+  --swal-bg-primary: #ffffff;
+  --swal-bg-secondary: #f8f7fa;
+  --swal-bg-glass: rgba(255, 255, 255, 0.85);
+  --swal-bg-glass-border: rgba(255, 255, 255, 0.2);
+  
+  /* Text Colors - Sophisticated Hierarchy */
+  --swal-text-primary: #2b2c40;
+  --swal-text-secondary: #5d596c;
+  --swal-text-tertiary: #6e6b7b;
+  --swal-text-muted: #a3a4a6;
+  
+  /* Brand Colors - Enhanced Palette */
+  --swal-brand-primary: #7367f0;
+  --swal-brand-primary-hover: #685dd8;
+  --swal-brand-primary-light: #eae8fd;
+  --swal-brand-primary-dark: #5a4fcf;
+  
+  /* Status Colors - Refined & Modern */
+  --swal-success: #28c76f;
+  --swal-success-light: #d1f7c4;
+  --swal-success-dark: #1f9e5a;
+  
+  --swal-warning: #ff9f43;
+  --swal-warning-light: #ffeaa7;
+  --swal-warning-dark: #e67e22;
+  
+  --swal-error: #ea5455;
+  --swal-error-light: #f5c6cb;
+  --swal-error-dark: #d63031;
+  
+  --swal-info: #00cfe8;
+  --swal-info-light: #b3f5ff;
+  --swal-info-dark: #00a8cc;
+  
+  /* Interactive Elements */
+  --swal-button-primary: #7367f0;
+  --swal-button-primary-hover: #685dd8;
+  --swal-button-secondary: transparent;
+  --swal-button-secondary-border: #d8d6de;
+  --swal-button-secondary-hover: #f8f7fa;
+  
+  /* Shadows & Effects */
+  --swal-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --swal-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --swal-shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.12);
+  --swal-shadow-glow: 0 0 0 4px rgba(115, 103, 240, 0.1);
+  
+  /* Border & Divider */
+  --swal-border: #ebe9f1;
+  --swal-border-light: #f5f5f9;
+  
+  /* Typography */
+  --swal-font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --swal-font-weight-normal: 400;
+  --swal-font-weight-medium: 500;
+  --swal-font-weight-semibold: 600;
+  --swal-font-weight-bold: 700;
+  
+  /* Spacing System */
+  --swal-space-xs: 0.25rem;
+  --swal-space-sm: 0.5rem;
+  --swal-space-md: 1rem;
+  --swal-space-lg: 1.5rem;
+  --swal-space-xl: 2rem;
+  --swal-space-2xl: 3rem;
+  
+  /* Border Radius */
+  --swal-radius-sm: 0.375rem;
+  --swal-radius-md: 0.75rem;
+  --swal-radius-lg: 1rem;
+  --swal-radius-xl: 1.5rem;
+  --swal-radius-full: 9999px;
+  
+  /* Animation Timing */
+  --swal-transition-fast: 0.15s ease-out;
+  --swal-transition-normal: 0.25s ease-out;
+  --swal-transition-slow: 0.35s ease-out;
+}
+
+/* =================================================================== */
+/* 🌙 DARK MODE - SOPHISTICATED DARK PALETTE */
+/* =================================================================== */
+
+html.dark-style {
+  /* Core Background & Surface */
+  --swal-bg-primary: #283046;
+  --swal-bg-secondary: #1e293b;
+  --swal-bg-glass: rgba(40, 48, 70, 0.85);
+  --swal-bg-glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Text Colors - Dark Mode Hierarchy */
+  --swal-text-primary: #d0d2d6;
+  --swal-text-secondary: #b4b7bd;
+  --swal-text-tertiary: #a3a4a6;
+  --swal-text-muted: #6c7293;
+  
+  /* Brand Colors - Dark Mode Variants */
+  --swal-brand-primary: #7367f0;
+  --swal-brand-primary-hover: #8b7cf6;
+  --swal-brand-primary-light: rgba(115, 103, 240, 0.15);
+  --swal-brand-primary-dark: #5a4fcf;
+  
+  /* Status Colors - Dark Mode Refined */
+  --swal-success: #28c76f;
+  --swal-success-light: rgba(40, 199, 111, 0.15);
+  --swal-success-dark: #1f9e5a;
+  
+  --swal-warning: #ff9f43;
+  --swal-warning-light: rgba(255, 159, 67, 0.15);
+  --swal-warning-dark: #e67e22;
+  
+  --swal-error: #ea5455;
+  --swal-error-light: rgba(234, 84, 85, 0.15);
+  --swal-error-dark: #d63031;
+  
+  --swal-info: #00cfe8;
+  --swal-info-light: rgba(0, 207, 232, 0.15);
+  --swal-info-dark: #00a8cc;
+  
+  /* Interactive Elements - Dark Mode */
+  --swal-button-primary: #7367f0;
+  --swal-button-primary-hover: #8b7cf6;
+  --swal-button-secondary: transparent;
+  --swal-button-secondary-border: #404656;
+  --swal-button-secondary-hover: #343d55;
+  
+  /* Shadows & Effects - Dark Mode */
+  --swal-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --swal-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --swal-shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.35);
+  --swal-shadow-glow: 0 0 0 4px rgba(115, 103, 240, 0.2);
+  
+  /* Border & Divider - Dark Mode */
+  --swal-border: #404656;
+  --swal-border-light: #343d55;
+}
+
+/* =================================================================== */
+/* 🎭 CORE MODAL STYLING - REVOLUTIONARY DESIGN */
+/* =================================================================== */
+
+.swal2-popup.swal2-custom-theme {
+  /* === GLASSMORPHISM FOUNDATION === */
+  background: var(--swal-bg-glass) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid var(--swal-bg-glass-border) !important;
+  
+  /* === MODERN LAYOUT === */
+  border-radius: var(--swal-radius-xl) !important;
+  box-shadow: var(--swal-shadow-lg) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 28rem !important;
+  width: 90vw !important;
+  
+  /* === TYPOGRAPHY === */
+  font-family: var(--swal-font-family) !important;
+  font-weight: var(--swal-font-weight-normal) !important;
+  
+  /* === ANIMATION ENTRANCE === */
+  animation: swal2CustomEntrance 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* === ENTRANCE ANIMATION === */
+@keyframes swal2CustomEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02) translateY(-5px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =================================================================== */
+/* 🎨 MODAL CONTENT STRUCTURE - PREMIUM LAYOUT */
+/* =================================================================== */
+
+.swal2-popup.swal2-custom-theme .swal2-header {
+  padding: var(--swal-space-2xl) var(--swal-space-xl) var(--swal-space-lg) !important;
+  text-align: center !important;
+  position: relative !important;
+}
+
+/* === ICON CONTAINER - REVOLUTIONARY DESIGN === */
+.swal2-popup.swal2-custom-theme .swal2-icon {
+  width: 5rem !important;
+  height: 5rem !important;
+  margin: 0 auto var(--swal-space-xl) !important;
+  border: none !important;
+  border-radius: var(--swal-radius-full) !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+/* === ICON BACKGROUND EFFECTS === */
+.swal2-popup.swal2-custom-theme .swal2-icon::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  border-radius: var(--swal-radius-full) !important;
+  background: linear-gradient(135deg, var(--swal-brand-primary-light), var(--swal-brand-primary)) !important;
+  opacity: 0.1 !important;
+  z-index: -1 !important;
+}
+
+/* === ICON CONTENT STYLING === */
+.swal2-popup.swal2-custom-theme .swal2-icon-content {
+  font-size: 2.5rem !important;
+  font-weight: var(--swal-font-weight-bold) !important;
+  z-index: 1 !important;
+  position: relative !important;
+}
+
+/* === STATUS-SPECIFIC ICON COLORS === */
+.swal2-popup.swal2-custom-theme .swal2-icon.swal2-success .swal2-icon-content {
+  color: var(--swal-success) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-icon.swal2-warning .swal2-icon-content {
+  color: var(--swal-warning) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-icon.swal2-error .swal2-icon-content {
+  color: var(--swal-error) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-icon.swal2-info .swal2-icon-content {
+  color: var(--swal-info) !important;
+}
+
+/* === QUESTION ICON SPECIAL STYLING === */
+.swal2-popup.swal2-custom-theme .swal2-icon.swal2-question .swal2-icon-content {
+  color: var(--swal-brand-primary) !important;
+}
+
+/* =================================================================== */
+/* 📝 TYPOGRAPHY SYSTEM - PREMIUM HIERARCHY */
+/* =================================================================== */
+
+.swal2-popup.swal2-custom-theme .swal2-title {
+  font-size: 1.5rem !important;
+  font-weight: var(--swal-font-weight-semibold) !important;
+  color: var(--swal-text-primary) !important;
+  margin: 0 0 var(--swal-space-md) !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-html-container {
+  font-size: 1rem !important;
+  font-weight: var(--swal-font-weight-normal) !important;
+  color: var(--swal-text-secondary) !important;
+  line-height: 1.6 !important;
+  margin: 0 0 var(--swal-space-xl) !important;
+  padding: 0 !important;
+}
+
+/* =================================================================== */
+/* 🎯 BUTTON SYSTEM - REVOLUTIONARY INTERACTIONS */
+/* =================================================================== */
+
+.swal2-popup.swal2-custom-theme .swal2-actions {
+  padding: 0 var(--swal-space-xl) var(--swal-space-xl) !important;
+  margin: 0 !important;
+  gap: var(--swal-space-md) !important;
+  justify-content: center !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-styled {
+  /* === BASE BUTTON STYLING === */
+  border-radius: var(--swal-radius-md) !important;
+  padding: var(--swal-space-md) var(--swal-space-xl) !important;
+  font-size: 0.95rem !important;
+  font-weight: var(--swal-font-weight-medium) !important;
+  font-family: var(--swal-font-family) !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all var(--swal-transition-normal) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  min-width: 7rem !important;
+  box-shadow: var(--swal-shadow-sm) !important;
+  
+  /* === PREVENT DEFAULT SWEETALERT STYLING === */
+  background: none !important;
+  color: inherit !important;
+  
+  /* === ENSURE BUTTON FUNCTIONALITY === */
+  pointer-events: auto !important;
+  z-index: 10000 !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+/* === CONFIRM BUTTON - PREMIUM PRIMARY === */
+.swal2-popup.swal2-custom-theme .swal2-confirm {
+  background: linear-gradient(135deg, var(--swal-brand-primary), var(--swal-brand-primary-dark)) !important;
+  color: white !important;
+  box-shadow: var(--swal-shadow-sm), var(--swal-shadow-glow) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-confirm:hover {
+  background: linear-gradient(135deg, var(--swal-brand-primary-hover), var(--swal-brand-primary)) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--swal-shadow-md), var(--swal-shadow-glow) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-confirm:active {
+  transform: translateY(0) !important;
+  box-shadow: var(--swal-shadow-sm) !important;
+}
+
+/* === CANCEL BUTTON - SOPHISTICATED SECONDARY === */
+.swal2-popup.swal2-custom-theme .swal2-cancel {
+  background: var(--swal-button-secondary) !important;
+  color: var(--swal-text-secondary) !important;
+  border: 1px solid var(--swal-button-secondary-border) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-cancel:hover {
+  background: var(--swal-button-secondary-hover) !important;
+  color: var(--swal-text-primary) !important;
+  border-color: var(--swal-brand-primary) !important;
+  transform: translateY(-1px) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-cancel:active {
+  transform: translateY(0) !important;
+}
+
+/* === BUTTON LOADING STATE === */
+.swal2-popup.swal2-custom-theme .swal2-styled.swal2-loading {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* =================================================================== */
+/* 🎨 STATUS-SPECIFIC THEMES - SOPHISTICATED VARIATIONS */
+/* =================================================================== */
+
+/* === SUCCESS THEME === */
+.swal2-popup.swal2-custom-theme.swal2-success {
+  --swal-icon-bg: var(--swal-success-light);
+  --swal-icon-color: var(--swal-success);
+}
+
+.swal2-popup.swal2-custom-theme.swal2-success .swal2-icon::before {
+  background: linear-gradient(135deg, var(--swal-success-light), var(--swal-success)) !important;
+}
+
+/* === WARNING THEME === */
+.swal2-popup.swal2-custom-theme.swal2-warning {
+  --swal-icon-bg: var(--swal-warning-light);
+  --swal-icon-color: var(--swal-warning);
+}
+
+.swal2-popup.swal2-custom-theme.swal2-warning .swal2-icon::before {
+  background: linear-gradient(135deg, var(--swal-warning-light), var(--swal-warning)) !important;
+}
+
+/* === ERROR THEME === */
+.swal2-popup.swal2-custom-theme.swal2-error {
+  --swal-icon-bg: var(--swal-error-light);
+  --swal-icon-color: var(--swal-error);
+}
+
+.swal2-popup.swal2-custom-theme.swal2-error .swal2-icon::before {
+  background: linear-gradient(135deg, var(--swal-error-light), var(--swal-error)) !important;
+}
+
+/* === INFO THEME === */
+.swal2-popup.swal2-custom-theme.swal2-info {
+  --swal-icon-bg: var(--swal-info-light);
+  --swal-icon-color: var(--swal-info);
+}
+
+.swal2-popup.swal2-custom-theme.swal2-info .swal2-icon::before {
+  background: linear-gradient(135deg, var(--swal-info-light), var(--swal-info)) !important;
+}
+
+/* === QUESTION THEME === */
+.swal2-popup.swal2-custom-theme.swal2-question {
+  --swal-icon-bg: var(--swal-brand-primary-light);
+  --swal-icon-color: var(--swal-brand-primary);
+}
+
+.swal2-popup.swal2-custom-theme.swal2-question .swal2-icon::before {
+  background: linear-gradient(135deg, var(--swal-brand-primary-light), var(--swal-brand-primary)) !important;
+}
+
+/* =================================================================== */
+/* 📱 RESPONSIVE DESIGN - MOBILE OPTIMIZATION */
+/* =================================================================== */
+
+@media (max-width: 640px) {
+  .swal2-popup.swal2-custom-theme {
+    max-width: 95vw !important;
+    margin: var(--swal-space-md) !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-header {
+    padding: var(--swal-space-xl) var(--swal-space-lg) var(--swal-space-md) !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-title {
+    font-size: 1.25rem !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-actions {
+    padding: 0 var(--swal-space-lg) var(--swal-space-lg) !important;
+    flex-direction: column !important;
+    gap: var(--swal-space-sm) !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-styled {
+    width: 100% !important;
+    min-width: auto !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-icon {
+    width: 4rem !important;
+    height: 4rem !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-icon-content {
+    font-size: 2rem !important;
+  }
+}
+
+/* =================================================================== */
+/* 🎭 MICRO-INTERACTIONS - FLUID ANIMATIONS */
+/* =================================================================== */
+
+/* === ICON PULSE ANIMATION === */
+.swal2-popup.swal2-custom-theme .swal2-icon {
+  animation: swal2IconPulse 2s ease-in-out infinite !important;
+}
+
+@keyframes swal2IconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* === BUTTON RIPPLE EFFECT === */
+.swal2-popup.swal2-custom-theme .swal2-styled::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-radius: var(--swal-radius-full) !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translate(-50%, -50%) !important;
+  transition: width 0.6s, height 0.6s !important;
+  pointer-events: none !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-styled:active::before {
+  width: 300px !important;
+  height: 300px !important;
+}
+
+/* === HOVER GLOW EFFECT === */
+.swal2-popup.swal2-custom-theme .swal2-confirm:hover {
+  box-shadow: var(--swal-shadow-md), 0 0 0 4px rgba(115, 103, 240, 0.2) !important;
+}
+
+/* =================================================================== */
+/* 🎨 ACCESSIBILITY & FOCUS STATES */
+/* =================================================================== */
+
+.swal2-popup.swal2-custom-theme .swal2-styled:focus {
+  outline: none !important;
+  box-shadow: var(--swal-shadow-sm), 0 0 0 3px rgba(115, 103, 240, 0.3) !important;
+}
+
+.swal2-popup.swal2-custom-theme .swal2-styled:focus-visible {
+  box-shadow: var(--swal-shadow-sm), 0 0 0 3px rgba(115, 103, 240, 0.5) !important;
+}
+
+/* =================================================================== */
+/* 🚀 PERFORMANCE OPTIMIZATIONS */
+/* =================================================================== */
+
+/* === GPU ACCELERATION === */
+.swal2-popup.swal2-custom-theme,
+.swal2-popup.swal2-custom-theme .swal2-icon,
+.swal2-popup.swal2-custom-theme .swal2-styled {
+  will-change: transform !important;
+  transform: translateZ(0) !important;
+}
+
+/* === REDUCED MOTION SUPPORT === */
+@media (prefers-reduced-motion: reduce) {
+  .swal2-popup.swal2-custom-theme {
+    animation: none !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-icon {
+    animation: none !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-styled {
+    transition: none !important;
+  }
+  
+  .swal2-popup.swal2-custom-theme .swal2-styled:hover {
+    transform: none !important;
+  }
+}
+
+/* =================================================================== */
+/* 🎯 LEGACY COMPATIBILITY */
+/* =================================================================== */
+
+/* Ensure compatibility with existing SweetAlert2 classes */
+.swal2-popup.swal2-modern {
+  /* === GLASSMORPHISM FOUNDATION === */
+  background: var(--swal-bg-glass) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid var(--swal-bg-glass-border) !important;
+  
+  /* === MODERN LAYOUT === */
+  border-radius: var(--swal-radius-xl) !important;
+  box-shadow: var(--swal-shadow-lg) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 28rem !important;
+  width: 90vw !important;
+  
+  /* === TYPOGRAPHY === */
+  font-family: var(--swal-font-family) !important;
+  font-weight: var(--swal-font-weight-normal) !important;
+  
+  /* === ANIMATION ENTRANCE === */
+  animation: swal2CustomEntrance 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Force override for any conflicting styles */
+.swal2-popup {
+  background: var(--swal-bg-glass) !important;
+  border-radius: var(--swal-radius-xl) !important;
+  box-shadow: var(--swal-shadow-lg) !important;
+}
+
+/* Additional overrides to ensure the theme applies */
+.swal2-container {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+.swal2-popup .swal2-title {
+  color: var(--swal-text-primary) !important;
+  font-size: 1.5rem !important;
+  font-weight: var(--swal-font-weight-semibold) !important;
+}
+
+.swal2-popup .swal2-html-container {
+  color: var(--swal-text-secondary) !important;
+  font-size: 1rem !important;
+}
+
+.swal2-popup .swal2-styled.swal2-confirm {
+  background-color: var(--swal-brand-primary) !important;
+  color: white !important;
+  border-radius: var(--swal-radius-md) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+}
+
+.swal2-popup .swal2-styled.swal2-cancel {
+  background-color: transparent !important;
+  color: var(--swal-text-secondary) !important;
+  border: 1px solid var(--swal-button-secondary-border) !important;
+  border-radius: var(--swal-radius-md) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+}
+
+/* =================================================================== */
+/* 🎨 END OF REVOLUTIONARY SWEETALERT2 THEME */
+/* =================================================================== */

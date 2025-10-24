@@ -1,0 +1,264 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Notifications
+@model List<NotificationsViewModel>
+@inject IStringLocalizer Localization
+
+@using Microsoft.AspNetCore.Identity
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+
+@{
+    string currentCulture = TempData["language"] as string;
+    ViewData["FilterActionUrl"] = Url.Action("Filter", "Notifications");
+    ViewData["AddButtonText"] = Localization["SendNewNotification"];
+    ViewData["AddButtonTarget"] = "#offcanvasAddData";
+    ViewData["ShowStatusFilter"] = true;
+}
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/select2/select2.dist.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/tagify/tagify.dist.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/bootstrap-select/bootstrap-select.dist.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/typeahead-js/typeahead.dist.css" />
+}
+
+@section VendorScripts {
+    <script src="~/assets/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></script>
+    <script src="~/assets/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    <script src="~/assets/vendor/libs/tagify/tagify.dist.js"></script>
+    <script src="~/assets/vendor/libs/bootstrap-select/bootstrap-select.dist.js"></script>
+    <script src="~/assets/vendor/libs/typeahead-js/typeahead.dist.js"></script>
+    <script src="~/assets/vendor/libs/bloodhound/bloodhound.dist.js"></script>
+}
+
+@section PageScripts {
+    <script src="~/assets/js/forms-selects.dist.js"></script>
+    <script src="~/assets/js/forms-typeahead.dist.js"></script>
+
+    <script>
+        (function () {
+          'use strict';
+
+          if (typeof Tagify === 'undefined') {
+            console.error('Tagify is not loaded');
+            return;
+          }
+
+          const userEl     = document.querySelector('#TagifyUserList');
+          const providerEl = document.querySelector('#TagifyProviderList');
+
+          function escapeHTML(s) {
+            return typeof s === 'string'
+              ? s
+                  .replace(/&/g, '&amp;')
+                  .replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;')
+                  .replace(/"/g, '&quot;')
+                  .replace(/`|'/g, '&#39;')
+              : s;
+          }
+
+          function tagTemplate(tagData) {
+            return `
+              <tag title="${escapeHTML(tagData.email || tagData.name || '')}"
+                   contenteditable="false" spellcheck="false" tabIndex="-1"
+                   class="${this.settings.classNames.tag} ${tagData.class || ''}"
+                   ${this.getAttributes(tagData)}>
+                <x class="tagify__tag__removeBtn" role="button" aria-label="remove tag"></x>
+                <div>
+                  <div class="tagify__tag__avatar-wrap">
+                    <img onerror="this.style.visibility='hidden'" src="${escapeHTML(tagData.avatar || '')}">
+                  </div>
+                  <span class="tagify__tag-text">${escapeHTML(tagData.name || '')}</span>
+                </div>
+              </tag>
+            `;
+          }
+
+          function suggestionItemTemplate(tagData) {
+            return `
+              <div ${this.getAttributes(tagData)}
+                   class="tagify__dropdown__item align-items-center ${tagData.class || ''}"
+                   tabindex="0" role="option">
+                ${tagData.avatar ? `
+                  <div class="tagify__dropdown__item__avatar-wrap">
+                    <img onerror="this.style.visibility='hidden'" src="${escapeHTML(tagData.avatar)}">
+                  </div>` : ''}
+                <strong>${escapeHTML(tagData.name || '')}</strong>
+                <span>${escapeHTML(tagData.email || '')}</span>
+              </div>
+            `;
+          }
+
+          function dropdownHeaderTemplate(suggestions) {
+            const hasTags = this.value && this.value.length;
+            const addText = hasTags ? 'Add Remaining' : 'Add All';
+            const count   = suggestions.length;
+            return `
+              <header class="tagify__dropdown__item ${this.settings.classNames.dropdownItem}__addAll" tabindex="0" role="option">
+                <div class="title">${addText}</div>
+                <div class="remaning">${count} members</div>
+                <div class="remove-all-tags">Remove all</div>
+              </header>
+            `;
+          }
+
+          function makeTagify(inputEl) {
+            if (!inputEl) return null;
+            if (inputEl._tagify) return inputEl._tagify;
+
+            const instance = new Tagify(inputEl, {
+              tagTextProp: 'name',
+              skipInvalid: true,
+              enforceWhitelist: true,
+              dropdown: {
+                closeOnSelect: false,
+                enabled: 0,
+                classname: 'users-list',
+                searchKeys: ['name', 'email']
+              },
+              templates: {
+                tag: tagTemplate,
+                dropdownItem: suggestionItemTemplate,
+                dropdownHeader: dropdownHeaderTemplate
+              },
+              whitelist: [] 
+            });
+
+            instance
+              .on('dropdown:select', function (e) {
+                if (e.detail?.event?.target?.matches('.remove-all-tags')) {
+                  e.preventDefault();
+                  instance.removeAllTags();
+                  instance.dropdown.hide();
+                  instance.dropdown.show.call(instance, '');
+                  return;
+                }
+                const addAllClass = `${instance.settings.classNames.dropdownItem}__addAll`;
+                if (e.detail.elm && e.detail.elm.classList.contains(addAllClass)) {
+                  e.preventDefault();
+                  instance.dropdown.selectAll.call(instance);
+                }
+              })
+              .on('edit:start', function ({ detail: { tag, data } }) {
+                instance.setTagTextNode(tag, `${data.name}${data.email ? ' <' + data.email + '>' : ''}`);
+              });
+
+            return (inputEl._tagify = instance);
+          }
+
+          function loadWhitelist(instance, url, mapFn) {
+            if (!instance) return;
+            $.ajax({ url, type: 'GET', dataType: 'json' })
+              .done(function (data) {
+                const raw   = mapFn(data);
+                const list  = (raw || []).map((u, i) => ({
+                  value : String(u.id ?? i + 1),
+                  name  : u.name  ?? '',
+                  email : u.email ?? '',
+                  avatar: u.image ?? `https://i.pravatar.cc/80?img=${(i % 70) + 1}`,
+                  team  : u.team
+                }));
+                instance.settings.whitelist = list;
+                instance.dropdown.hide();
+                instance.dropdown.show.call(instance, '');
+              })
+              .fail(err => console.error('Failed loading whitelist', url, err));
+          }
+
+          const tagifyUsers = makeTagify(userEl);
+          if (tagifyUsers) {
+            loadWhitelist(tagifyUsers, '/Notifications/GetUsers', d => d?.users || []);
+          }
+
+          const tagifyProviders = makeTagify(providerEl);
+          if (tagifyProviders) {
+            loadWhitelist(tagifyProviders, '/Notifications/GetProviders', d => d?.providers || []);
+          }
+
+          window.Send = function () {
+            const message = $('#notifyMessage').val();
+            if (!message) {
+              (window.toastr ? toastr.warning('من فضلك ادخل النص') : alert('من فضلك ادخل النص'));
+              $('#notifyMessage').focus();
+              return false;
+            }
+            const usersSel = tagifyUsers ? tagifyUsers.value : [];
+            const provSel  = tagifyProviders ? tagifyProviders.value : [];
+            if ((!usersSel || usersSel.length === 0) && (!provSel || provSel.length === 0)) {
+              (window.toastr ? toastr.warning('من فضلك اختر المستخدم') : alert('من فضلك اختر المستخدم'));
+              return false;
+            }
+            $.ajax({
+              url: '/Notifications/Send',
+              type: 'POST',
+              dataType: 'json',
+              data: {
+                msg: message,
+                employees: usersSel.map(x => x.value).join(','),
+                providers: provSel.map(x => x.value).join(',')
+              }
+              }).done(function () {
+                    $('#send').prop('disabled', true);
+                    if (window.toastr) {
+                        toastr.success('تم الإرسال بنجاح');
+                    }
+                    setTimeout(function () {
+                        window.location.href = '/Notifications/Index';
+                    }, 500);
+                })
+                .fail(function (xhr, status, error) {
+                    console.error('Error sending notification:', error);
+                    if (window.toastr) {
+                        toastr.error('حدث خطأ أثناء الإرسال');
+                    } else {
+                        alert('حدث خطأ أثناء الإرسال');
+                    }
+                });
+          };
+        })();
+    </script>
+
+}
+
+<div id="main-page-body">
+    <p style="display:none">@Localization["SendNewNotification"]</p>
+
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Layout container -->
+            <!-- Content wrapper -->
+            <div class="content-wrapper" id="main-content">
+                @await Html.PartialAsync("_NotificationsTablePartial", Model)
+            </div>
+
+            <div class="content-backdrop fade"></div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+
+    <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+    <div class="drag-target"></div>
+
+    <!-- Offcanvas to add new notification -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasAddData">
+        <div class="offcanvas-header">
+            <h5 id="offcanvasAddDataLabel" class="offcanvas-title offcanvasData">إضافة اشعار</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body mx-0 flex-grow-0 pt-0 h-100" id="add-form">
+            @await Html.PartialAsync("_SendNotify", new UserForNotificationViewModel())
+        </div>
+    </div>
+</div>

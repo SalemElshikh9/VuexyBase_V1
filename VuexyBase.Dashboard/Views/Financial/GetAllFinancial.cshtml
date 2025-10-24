@@ -1,0 +1,52 @@
+@using VuexyBase.Application.Application.Common.Results
+@model ListResultViewModel<TransferRequestViewModel>
+@inject IStringLocalizer Localization
+
+@using Microsoft.AspNetCore.Identity
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+@using VuexyBase.Application.Application.ViewModels.Financial
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/select2/select2.dist.css" />
+}
+
+@section VendorScripts {
+    <script src="~/assets/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></script>
+    <script src="~/assets/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+}
+
+@{
+    string currentCulture = TempData["language"] as string;
+    ViewData["FilterActionUrl"] = Url.Action("FilterAllFinancial", "Financial");
+    ViewData["ShowStatusFilter"] = true;
+}
+
+<div id="main-page-body">
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+
+            <!-- Layout container -->
+            <!-- Content wrapper -->
+            <div class="content-wrapper" id="main-content">
+                @await Html.PartialAsync("_AllFinancialTablePartial", Model)
+            </div>
+
+            <div class="content-backdrop fade"></div>
+        </div>
+    </div>
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+
+    <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+    <div class="drag-target"></div>
+</div>

@@ -1,0 +1,85 @@
+﻿@inject IStringLocalizer Localization
+
+@{
+    var selectedLength = ViewData["SelectedLength"]?.ToString() ?? "10";
+    var selectedStatus = ViewData["SelectedStatus"]?.ToString() ?? "";
+    var searchText = ViewData["SearchText"]?.ToString() ?? "";
+
+    var lengths = new[] { "10", "25", "50", "100" };
+
+
+
+}
+
+<div class="row g-3 mb-3 align-items-center" id="filter-controls">
+
+    <!-- Status Filter -->
+    <div class="col-auto">
+
+        <select id="status-filter" class="form-select form-select-sm">
+            @Html.Raw($"<option value=\"\" {(selectedStatus == "" ? "selected" : "")}>{@Localization["All"]}</option>")
+            @Html.Raw($"<option value=\"True\" {(selectedStatus == "True" ? "selected" : "")}>{@Localization["Active"]}</option>")
+            @Html.Raw($"<option value=\"False\" {(selectedStatus == "False" ? "selected" : "")}>{@Localization["Disabled"]}</option>")
+        </select>
+
+ 
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="col-auto" id="datatable-buttons-placeholder"></div>
+
+    <!-- Add Button -->
+    <div class="col-auto">
+        <button type="button"
+                class="btn btn-sm btn-primary"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasAddData">
+            <i class="ti ti-plus me-1"></i> @Localization["AddNewSystemUser"]
+        </button>
+    </div>
+</div>
+
+<script>
+    function applyFilters() {
+        const status = document.getElementById("status-filter").value;
+
+        const params = new URLSearchParams({
+            length: 0,
+            status: status
+        });
+
+        fetch(`/SystemUsers/Filter?${params.toString()}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to fetch filtered data");
+                }
+                return response.text();
+            })
+            .then(html => {
+                document.querySelector("#table-container").innerHTML = html;
+                if (typeof bindEditButtons === 'function') bindEditButtons();
+                if (typeof initUsersDataTable === 'function') setTimeout(initUsersDataTable, 0);
+            })
+            .catch(error => {
+                console.error("Error loading filtered data:", error);
+            });
+    }
+
+    // Add event listeners
+    document.addEventListener("change", function (e) {
+         if (e.target.id === "length-filter" || e.target.id === "status-filter") {
+             applyFilters();
+         }
+     });
+
+     let searchTimer;
+     document.addEventListener("input", function (e) {
+         if (e.target.id === "datatable-search") {
+             clearTimeout(searchTimer);
+             searchTimer = setTimeout(applyFilters, 500);
+         }
+     });
+
+
+</script>
+

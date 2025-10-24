@@ -1,0 +1,240 @@
+    /* =================================================================================
+ * CUSTOM TOAST STYLES - تصميم التوستر المخصص الموحد للمشروع
+ * ================================================================================= */
+
+/* التوستر الأساسي */
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    min-width: 300px;
+    max-width: 500px;
+    z-index: 9000;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: none;
+    overflow: hidden;
+    animation: slideInRight 0.5s ease-out;
+}
+
+/* موضع التوستر للغة الإنجليزية (LTR) */
+.custom-toast.ltr {
+    right: 20px;
+    left: auto;
+    animation: slideInRight 0.5s ease-out;
+}
+
+/* موضع التوستر للغة العربية (RTL) */
+.custom-toast.rtl {
+    left: 20px;
+    right: auto;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+/* الرسوم المتحركة */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+/* رأس التوستر */
+.custom-toast-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.custom-toast-header i {
+    font-size: 1.2rem;
+    margin-right: 8px;
+}
+
+.custom-toast-header .toast-title {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.custom-toast-header .toast-time {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-left: 8px;
+}
+
+.custom-toast-header .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    opacity: 0.8;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 8px;
+    color: inherit;
+}
+
+.custom-toast-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* جسم التوستر */
+.custom-toast-body {
+    padding: 16px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* ألوان النجاح - أخضر ناعم */
+.custom-toast.success {
+    background: rgba(var(--bs-success-rgb), 0.9) !important;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.custom-toast.success .custom-toast-header {
+    background: rgba(var(--bs-success-rgb), 0.95) !important;
+    color: white;
+}
+
+/* ألوان الخطأ - أحمر ناعم */
+.custom-toast.error {
+    background: rgba(var(--bs-danger-rgb), 0.9) !important;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.custom-toast.error .custom-toast-header {
+    background: rgba(var(--bs-danger-rgb), 0.95) !important;
+    color: white;
+}
+
+/* ألوان التحذير - برتقالي ناعم */
+.custom-toast.warning {
+    background: rgba(var(--bs-warning-rgb), 0.9) !important;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.custom-toast.warning .custom-toast-header {
+    background: rgba(var(--bs-warning-rgb), 0.95) !important;
+    color: white;
+}
+
+/* ألوان المعلومات - أزرق ناعم */
+.custom-toast.info {
+    background: rgba(var(--bs-info-rgb), 0.9) !important;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.custom-toast.info .custom-toast-header {
+    background: rgba(var(--bs-info-rgb), 0.95) !important;
+    color: white;
+}
+
+/* تأثيرات التفاعل */
+.custom-toast:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* تأثير الإغلاق */
+.custom-toast.closing.ltr {
+    animation: slideOutRight 0.3s ease-in forwards;
+}
+
+.custom-toast.closing.rtl {
+    animation: slideOutLeft 0.3s ease-in forwards;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .custom-toast {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .custom-toast.ltr,
+    .custom-toast.rtl {
+        left: 10px;
+        right: 10px;
+        animation: slideInDown 0.5s ease-out;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* إخفاء التوستر الافتراضي */
+.toastr {
+    display: none !important;
+}
+
+/* تحسينات إضافية */
+.custom-toast .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    animation: progressBar 3s linear forwards;
+}
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}

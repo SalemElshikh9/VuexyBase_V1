@@ -1,0 +1,96 @@
+﻿@inject IStringLocalizer Localization
+
+@{
+    var selectedLength = ViewData["SelectedLength"]?.ToString() ?? "10";
+    var searchText = ViewData["SearchText"]?.ToString() ?? "";
+    var lengths = new[] { "10", "25", "50", "100" };
+}
+
+<div class="row g-3 mb-3 align-items-center" id="filter-controls">
+    <!-- Length Dropdown -->
+    <div class="col-auto">
+        <select name="datatable_length" id="length-filter" class="form-select form-select-sm">
+            @foreach (var length in lengths)
+            {
+                var isSelected = length == selectedLength ? "selected" : "";
+                @Html.Raw($"<option value=\"{length}\" {isSelected}>{length}</option>")
+            }
+        </select>
+    </div>
+
+    <!-- Search Box -->
+    <div class="col">
+        <input id="datatable-search" value="@searchText" type="search" class="form-control form-control-sm" placeholder="@Localization["Search"]..." />
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="col-auto">
+        <div id="datatable-buttons-placeholder"></div>
+    </div>
+
+    <!-- Add Button -->
+    <div class="col-auto">
+        <button type="button"
+                class="btn btn-sm btn-primary"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasAddData">
+            <i class="ti ti-plus me-1"></i> @Localization["SendNewNotification"]
+        </button>
+    </div>
+</div>
+
+<script>
+    function applyFilters() {
+        const length = document.getElementById("length-filter").value;
+        const search = document.getElementById("datatable-search").value;
+
+        const params = new URLSearchParams({
+            length: length,
+            search: search,
+        });
+
+        fetch(`/Notifications/Filter?${params.toString()}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to fetch filtered data");
+                }
+                return response.text(); // Expecting HTML partial
+            })
+            .then(html => {
+                document.querySelector("#table-container").innerHTML = html;
+            })
+            .catch(error => {
+                console.error("Error loading filtered data:", error);
+                // إظهار رسالة خطأ للمستخدم
+                if (typeof toastr !== 'undefined') {
+                    toastr.error('حدث خطأ أثناء تحميل البيانات');
+                } else {
+                    alert('حدث خطأ أثناء تحميل البيانات');
+                }
+            });
+    }
+
+    // Add event listeners when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        const lengthFilter = document.getElementById("length-filter");
+        const searchInput = document.getElementById("datatable-search");
+
+        if (lengthFilter) {
+            lengthFilter.addEventListener("change", applyFilters);
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("change", applyFilters);
+        }
+
+        // Search with delay
+        let searchTimer;
+        if (searchInput) {
+            searchInput.addEventListener("input", function(e) {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(applyFilters, 500);
+            });
+        }
+    });
+</script>
+

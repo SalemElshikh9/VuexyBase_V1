@@ -1,0 +1,17 @@
+﻿using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace VuexyBase.Application.Application.ViewModels.Sliders
+{
+    public class AddSliderViewModel
+    {
+        public IFormFile Image { get; set; }
+
+        public DateTime ExpirationDate { get; set; }
+
+    }
+}

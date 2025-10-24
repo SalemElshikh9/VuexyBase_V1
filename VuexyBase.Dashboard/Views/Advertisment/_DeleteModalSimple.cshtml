@@ -1,0 +1,133 @@
+﻿@model VuexyBase.Dashboard.ViewModelTest.ViewModelTest
+
+<div class="modal fade" id="deleteConfirmationModal-@Model.Id" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel-@Model.Id" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel-@Model.Id">
+                    <i class="ti ti-trash me-2"></i>
+                    Final Confirmation
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="ti ti-trash text-danger display-4 mb-3"></i>
+                <h5 class="text-danger">Are you absolutely sure?</h5>
+                <p>You are about to delete: <strong>@Model.Name</strong></p>
+                <p class="small text-muted">This action is permanent and cannot be reversed!</p>
+                
+                <!-- Mini advertisement preview -->
+                <div class="mt-4 p-3 bg-light rounded">
+                    <div class="d-flex align-items-center gap-3">
+                        @if (Model.Images != null && Model.Images.Any())
+                        {
+                            <img src="@Url.Content(Model.Images[0])" class="rounded" style="width: 60px; height: 60px; object-fit: cover;" alt="Advertisement Image" onerror="this.src='@Url.Content("~/assets/img/404.png")'">
+                        }
+                        else
+                        {
+                            <img src="@Url.Content("~/assets/img/backgrounds/1.jpg")" class="rounded" style="width: 60px; height: 60px; object-fit: cover;" alt="Default Image" onerror="this.src='@Url.Content("~/assets/img/404.png")'">
+                        }
+                        <div class="text-start">
+                            <h6 class="mb-1 text-truncate" style="max-width: 200px;">@Model.Name</h6>
+                            <p class="mb-0 small text-muted">ID: @Model.Id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x me-1"></i>
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmFinalDeleteBtn-@Model.Id" data-id="@Model.Id">
+                    <i class="ti ti-trash me-1"></i>
+                    Yes, delete it permanently!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-show the modal when this partial is loaded
+    $(document).ready(function() {
+        var modal = new bootstrap.Modal(document.getElementById('deleteConfirmationModal-@Model.Id'));
+        modal.show();
+        
+        // Handle delete confirmation
+        $('#confirmFinalDeleteBtn-@Model.Id').click(function() {
+            var id = $(this).data('id');
+            proceedWithDeletion(id);
+        });
+    });
+
+    function proceedWithDeletion(id) {
+        // Close the modal first
+        var modal = bootstrap.Modal.getInstance(document.getElementById('deleteConfirmationModal-@Model.Id'));
+        modal.hide();
+        
+        // Show loading state on the button
+        var deleteBtn = $('#confirmFinalDeleteBtn-@Model.Id');
+        deleteBtn.prop('disabled', true).html('<i class="ti ti-loader me-1"></i> Deleting...');
+        
+        // Make AJAX call to delete
+        $.ajax({
+            url: '@Url.Action("Delete", "Advertisment")',
+            type: 'POST',
+            data: {
+                id: id
+                // ,__RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Show success message
+                    showAlert('Deleted!', response.message, 'success');
+                    
+                    // Refresh the page after delay
+                    setTimeout(function() {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    showAlert('Error!', response.message, 'error');
+                    deleteBtn.prop('disabled', false).html('<i class="ti ti-trash me-1"></i> Yes, delete it permanently!');
+                }
+            },
+            error: function(xhr, status, error) {
+                showAlert('Error!', 'An error occurred while deleting the advertisement. Please try again.', 'error');
+                deleteBtn.prop('disabled', false).html('<i class="ti ti-trash me-1"></i> Yes, delete it permanently!');
+            }
+        });
+    }
+
+    function showAlert(title, message, type) {
+        // Create a simple alert element
+        var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        var icon = type === 'success' ? 'ti ti-circle-check' : 'ti ti-alert-circle';
+        
+        var alertHtml = `
+            <div class="alert ${alertClass} alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+                <i class="${icon} me-2"></i>
+                <strong>${title}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+        
+        $('body').append(alertHtml);
+        
+        // Auto remove after 5 seconds
+        setTimeout(function() {
+            $('.alert').alert('close');
+        }, 5000);
+    }
+
+    // Remove modal from DOM when hidden
+    $('#deleteConfirmationModal-@Model.Id').on('hidden.bs.modal', function () {
+        $(this).remove();
+    });
+</script>
+
+<style>
+    .modal-header.bg-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    }
+</style>

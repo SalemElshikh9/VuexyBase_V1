@@ -1,0 +1,125 @@
+﻿@using VuexyBase.Application.Application.Contracts.Application.Dashboard.SubCategory
+@using VuexyBase.Application.Application.ViewModels.Category
+
+
+
+
+@model AddCategoryViewModel;
+
+<div id="form-create">
+    <form id="create-category-form" enctype="multipart/form-data" >
+
+        <div class="mb-3">
+            <label class="form-label">الصورة</label>
+            <input type="file" asp-for="Cover" class="form-control add-input" />
+            <span asp-validation-for="Cover"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">الأسم بالعربية</label>
+            <input asp-for="NameAr" type="text" class="form-control add-input" />
+            <span asp-validation-for="NameAr"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">الأسم بالإنجليزية</label>
+            <input asp-for="NameEn" class="form-control add-input" />
+            <span asp-validation-for="NameEn"></span>
+        </div>
+
+        <button id="submitbtn" type="submit" class="btn btn-primary me-sm-3 me-1"> @Localization["submit"]</button>
+
+        <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="offcanvas"> @Localization["cancel"]</button>
+
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Function to initialize validation for the form
+        function initializeValidation() {
+            if (window.jQuery && window.jQuery.validator && window.jQuery.validator.unobtrusive) {
+                // Remove any existing validation data
+                window.jQuery('#create-category-form').removeData('validator');
+                window.jQuery('#create-category-form').removeData('unobtrusiveValidation');
+                
+                // Parse validation for the form
+                window.jQuery.validator.unobtrusive.parse('#create-category-form');
+            }
+        }
+
+        // Initialize validation when the partial loads
+        initializeValidation();
+
+        // Re-initialize validation when the offcanvas is shown
+        const offcanvasElement = document.getElementById('offcanvasAddData');
+        if (offcanvasElement) {
+            offcanvasElement.addEventListener('shown.bs.offcanvas', function () {
+                // Small delay to ensure DOM is ready
+                setTimeout(initializeValidation, 100);
+            });
+        }
+
+        document.addEventListener("submit", async function (event) {
+            if (event.target && event.target.id === "create-category-form") {
+                event.preventDefault();
+
+                const form = event.target;
+                const submitButton = form.querySelector("button[type='submit']");
+
+                // Ensure validation is initialized
+                initializeValidation();
+
+                // run client-side validation; stop if invalid
+                if (window.jQuery && window.jQuery.fn && window.jQuery.fn.valid) {
+                    const isValid = window.jQuery(form).valid();
+                    if (!isValid) {
+                        console.log("Form validation failed");
+                        return;
+                    }
+                }
+
+                if (submitButton.disabled) return;
+
+                submitButton.disabled = true;
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch("@Url.Action("Create", "CategoryJs")", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Failed to submit the form");
+                    }
+                    
+                    // Refresh rows only using shared helper (keeps paging)
+                    if (window.ServerDataTable) {
+                        ServerDataTable.reload('#CategoriesTable');
+                    }
+
+                    if (typeof refreshCategoryStats === 'function') refreshCategoryStats();
+
+                    // Reset form and close offcanvas
+                    form.reset();
+                    
+                    // Clear image preview containers using generic function
+                    if (typeof clearImagePreviewsOnSuccess === 'function') {
+                        clearImagePreviewsOnSuccess('#create-category-form');
+                    }
+                    
+                    const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasAddData'));
+                    if (offcanvas) offcanvas.hide();
+
+                } catch (error) {
+                    console.error("Submission error:", error);
+                } finally {
+                    submitButton.disabled = false;
+                }
+            }
+        });
+    });
+</script>
+

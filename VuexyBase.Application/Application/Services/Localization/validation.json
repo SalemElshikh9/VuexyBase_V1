@@ -1,0 +1,72 @@
+﻿[
+  {
+    "Key": "Required",
+    "LocalizedValue": {
+      "ar": "الحقل '{0}' مطلوب",
+      "en": "The field '{0}' is required"
+    }
+  },
+  {
+    "Key": "MinLength",
+    "LocalizedValue": {
+      "ar": "الحقل '{0}' يجب أن لا يقل عن '{1}' أحرف",
+      "en": "The field {0} must be a string or array type with a minimum length of '{1}'"
+    }
+  },
+  {
+    "Key": "MaxLength",
+    "LocalizedValue": {
+      "ar": "الحقل '{0}' يجب أن لا يزيد عن '{1}' أحرف",
+      "en": "The field {0} must be a string or array type with a maximum length of '{1}'"
+    }
+  },
+  {
+    "Key": "GreaterThan",
+    "LocalizedValue": {
+      "ar": "الحقل '{0}' يجب أن يكون أكير من 0",
+      "en": "The field '{0}' must be greater than '0'"
+    }
+  },
+  {
+    "Key": "ExclusiveBetween",
+    "LocalizedValue": {
+      "ar": "الحقل '{0}' يجب أن يكون بين '{1}' و '{2}'",
+      "en": "The field '{0}' 'Postal Code' must be between '{1}' and '{2}'"
+    }
+  },
+  {
+    "Key": "SaudiPhone",
+    "LocalizedValue": {
+      "ar": "رقم الجوال غير صحيح",
+      "en": "Phone number is not valid"
+    }
+  },
+  {
+    "Key": "IdentityNumber",
+    "LocalizedValue": {
+      "ar": "رقم الهوية الوطنية غير صحيح",
+      "en": "Identity number is not valid"
+    }
+  },
+  {
+    "Key": "IBAN",
+    "LocalizedValue": {
+      "ar": "يرجي كتابة رقم الآي بان بصيغة صحيحة",
+      "en": "IBAN is not valid"
+    }
+  },
+  {
+    "Key": "BankAccountNo",
+    "LocalizedValue": {
+      "ar": "يرجي كتابة رقم حساب بنكي صحيح",
+      "en": "Bank account number is not valid"
+    }
+  },
+  {
+    "Key": "ConfirmNewPassowrd",
+    "LocalizedValue": {
+      "ar": "كلمتا المرور الجديدة غير متطابقة",
+      "en": "New passowrds don't match"
+    }
+  }
+]

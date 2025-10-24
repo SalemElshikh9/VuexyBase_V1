@@ -1,0 +1,16 @@
+@using VuexyBase.Application.Application.Contracts.Application.Dashboard.SidebarMenu
+@inject ISidebarMenuService SidebarMenuService
+@{
+    var currentPath = Context.Request.Path.ToString();
+    if (string.IsNullOrEmpty(currentPath) || currentPath == "/")
+    {
+        currentPath = "/Home";
+    }
+    
+    var feature = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = feature?.RequestCulture.UICulture.TwoLetterISOLanguageName ?? "en";
+    
+    var sidebarMenuHtml = await SidebarMenuService.GenerateSidebarMenuHtmlAsync(currentPath, currentCulture);
+}
+
+@Html.Raw(sidebarMenuHtml)

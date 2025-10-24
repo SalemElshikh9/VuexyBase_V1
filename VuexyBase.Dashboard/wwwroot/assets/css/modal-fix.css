@@ -1,0 +1,137 @@
+/* ========================================
+   نظام إدارة المودالات المتداخلة الاحترافي
+   ======================================== */
+
+/* إعدادات الـ z-index للمودالات */
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+.modal {
+    z-index: 1050 !important;
+}
+
+/* مودال الصورة - أعلى مستوى من الـ header */
+#imageModal {
+    z-index: 9999 !important; /* أعلى من الـ header */
+}
+
+#imageModal .modal-dialog {
+    z-index: 10000 !important;
+}
+
+#imageModal .modal-content {
+    z-index: 10001 !important;
+}
+
+/* التأكد من أن الـ header لا يتداخل مع المودالات */
+.navbar-fixed-top {
+    z-index: 1030 !important;
+}
+
+.layout-navbar-fixed .layout-navbar {
+    z-index: 1030 !important;
+}
+
+/* منع التداخل في الخلفية المظلمة */
+body.modal-open {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+}
+
+/* تحسين مظهر مودال الصورة */
+#imageModal .modal-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease-in-out;
+    /* منع تكرار الصورة */
+    display: block;
+    margin: 0 auto;
+}
+
+#imageModal .modal-body img:hover {
+    transform: scale(1.02);
+}
+
+/* منع تكرار الصور في المودال */
+#imageModal .modal-body {
+    position: relative;
+}
+
+#imageModal .modal-body img:not(:first-child) {
+    display: none !important;
+}
+
+/* زر الإغلاق في الـ footer */
+#imageModal .modal-footer .btn {
+    padding: 8px 20px;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+#imageModal .modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    background: rgba(248, 249, 250, 0.8);
+}
+
+/* تحسين مظهر العنوان */
+#imageModal .modal-title {
+    font-weight: 600;
+    color: #ddd3d3;
+}
+
+/* منع الوميض أثناء الانتقالات */
+.modal.fade {
+    transition: opacity 0.15s linear;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.15s ease-out;
+}
+
+/* إصلاح مشاكل التركيز */
+#imageModal:focus {
+    outline: none;
+}
+
+/* دعم inert attribute لإدارة إمكانية الوصول */
+[inert] {
+    pointer-events: none;
+    user-select: none;
+}
+
+[inert] * {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* إدارة aria-hidden بشكل صحيح */
+.modal[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+.modal[aria-hidden="true"] * {
+    pointer-events: none;
+}
+
+.modal:not([aria-hidden="true"]) {
+    pointer-events: auto;
+}
+
+.modal:not([aria-hidden="true"]) * {
+    pointer-events: auto;
+}
+
+/* تحسين الاستجابة للشاشات الصغيرة */
+@media (max-width: 768px) {
+    #imageModal .modal-dialog {
+        margin: 1rem;
+    }
+    
+    #imageModal .modal-body img {
+        max-height: 60vh;
+    }
+}

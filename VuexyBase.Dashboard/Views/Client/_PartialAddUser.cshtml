@@ -1,0 +1,101 @@
+﻿@using VuexyBase.Application.Application.Contracts.Application.Dashboard.SubCategory
+@using VuexyBase.Application.Application.ViewModels.User
+
+
+
+
+@model AddUserViewModel;
+
+<div id="form-create">
+    <form id="create-user-form" enctype="multipart/form-data" >
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Image"]</label>
+            <input type="file" asp-for="Image" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Name"]</label>
+            <input asp-for="Name" class="form-control add-input" />
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Email"]</label>
+            <input asp-for="Email" type="email" class="form-control add-input" />
+            <span asp-validation-for="Email"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["PhoneNumber"]</label>
+            <input asp-for="Phone" type="number" class="form-control add-input" />
+            <span asp-validation-for="Phone"></span>
+
+        </div>
+
+        <button id="submitbtn" type="submit" class="btn btn-primary me-sm-3 me-1"> @Localization["submit"]</button>
+
+        <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="offcanvas"> @Localization["cancel"]</button>
+
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("submit", async function (event) {
+
+            if (event.target && event.target.id === "create-user-form") {
+
+                event.preventDefault();
+
+                const form = event.target;
+                const submitButton = form.querySelector("button[type='submit']");
+
+                if (submitButton.disabled) return;
+
+                submitButton.disabled = true;
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch("@Url.Action("Create", "Client")", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Failed to submit the form");
+                    }
+
+                    const html = await response.text();
+                    document.getElementById("form-create").innerHTML = html;
+
+                    // Refresh table
+                    fetch('@Url.Action("GetTablePartial", "Client")')
+                        .then(res => res.text())
+                        .then(html => {
+                            document.getElementById("table-container").innerHTML = html;
+                            if (typeof bindEditButtons === 'function') bindEditButtons();
+                            if (typeof initUsersDataTable === 'function') initUsersDataTable();
+                        });
+
+                    // Refresh form
+                    fetch('@Url.Action("GetAddTablePartial", "Client")')
+                        .then(res => res.text())
+                        .then(html => document.getElementById("form-create").innerHTML = html);
+
+                    // Hide offcanvas
+                    const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasAddData'));
+                    if (offcanvas) offcanvas.hide();
+
+                } catch (error) {
+                    console.error("Submission error:", error);
+                } finally {
+                    submitButton.disabled = false;
+                }
+            }
+        });
+    });
+</script>
+

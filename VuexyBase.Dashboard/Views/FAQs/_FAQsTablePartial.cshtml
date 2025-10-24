@@ -1,0 +1,229 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Application.Application.ViewModels.FAQ
+
+@model ListResultViewModel<FAQViewModel>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+
+    @{
+        List<DashboardStat> stats = new List<DashboardStat>
+        {
+        new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = Localization["FAQsNumber"], Value = Model.TotalCount },
+        new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = Localization["ActiveFAQs"], Value = Model.ActiveCount },
+        new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = Localization["DisabledFAQs"], Value = Model.InactiveCount}
+        };
+    }
+
+    @await Html.PartialAsync("_Dashboardstats", stats)
+
+    <!-- DataTable Controls (search + export + length) -->
+    <div class="row me-2 align-items-center mb-3">
+        <div class="col-md-2">
+            <div id="datatable-length-placeholder"></div>
+        </div>
+        <div class="col-md-10 text-end d-flex flex-wrap justify-content-md-end justify-content-start gap-2">
+            <div class="dataTables_filter d-flex align-items-center">
+                @await Html.PartialAsync("_DataTableStatusFilterUsingJs")
+            </div>
+            <div id="datatable-buttons-placeholder" class="dt-action-buttons"></div>
+        </div>
+    </div>
+
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+
+                        <th>@Localization["QuestionAr"]</th>
+                        <th>@Localization["AnswerAr"]</th>
+                        <th>@Localization["QuestionEn"]</th>
+                        <th>@Localization["AnswerEn"]</th>
+                        <th>@Localization["Status"]</th>
+                        <th>@Localization["Action"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fAQ in Model.Items)
+                    {
+                        <tr>
+                            <td>@fAQ.QuestionAr</td>
+                            <td>@fAQ.AnswerAr</td>
+                            <td>@fAQ.QuestionEn</td>
+                            <td>@fAQ.AnswerEn</td>
+                            @{
+                                string badge = fAQ.IsActive ? "badge bg-label-success" : "badge bg-label-danger";
+                            }
+                            <td>
+
+                                @* <input type="button" value="تغيير الحالة" onclick="Validation('@category.Id')" class="btn btn-purple btn-rounded" /> *@
+
+                                <span id="status-@fAQ.Id"
+                                      class="@badge"
+                                      style="padding:10px 15px!important;cursor:pointer"
+                                      onclick="Validation('@fAQ.Id')">
+                                    @Localization[fAQ.IsActive.ToString()]
+                                </span> 
+
+                                @* <span id="status-@category.Id"
+                                      class="@badge"
+                                      style="padding:10px 15px!important;cursor:pointer"
+                                      hx-post="@Url.Action("Status", new { id = category.Id })"
+                                      hx-target="#table-container"
+                                      hx-swap="outerHTML">
+                                    @Localization[category.IsActive.ToString()]
+                                </span> *@
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item"
+                                        style="cursor:pointer;
+                                                text-decoration:none;"
+                                            data-bs-toggle="offcanvas"
+                                           data-bs-target="#offcanvasEditData"
+                                           data-id="@fAQ.Id"
+                                           data-question-en="@fAQ.QuestionEn"
+                                           data-question-ar="@fAQ.QuestionAr"
+                                           data-answer-en="@fAQ.AnswerEn"
+                                           data-answer-ar="@fAQ.AnswerAr">
+                                            <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                        </a>
+                                        <a class="dropdown-item"
+                                           style="cursor: pointer;
+                                                  text-decoration: none;"
+                                           onclick="Delete('@fAQ.Id')">
+                                            <i class="ti ti-trash me-1"></i> @Localization["Delete"]
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info + Pagination -->
+        <div class="row mx-2 mt-2">
+            <div class="col-sm-12 col-md-6">
+                <div id="datatable-info-placeholder"></div>
+            </div>
+            <div class="col-sm-12 col-md-6 text-end">
+                <div id="datatable-pagination-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<Script>
+            function bindEditButtons() {
+        document.querySelectorAll('.edit-fAQ-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.getAttribute('data-id');
+                const questionEn = this.getAttribute('data-question-en');
+                const questionAr = this.getAttribute('data-question-ar');
+                const answerEn = this.getAttribute('data-answer-en');
+                const answerAr = this.getAttribute('data-answer-ar');
+
+                document.getElementById('edit-id').value = id;
+                document.getElementById('edit-question-en').value = questionEn;
+                document.getElementById('edit-question-ar').value = questionAr;
+                document.getElementById('edit-answer-en').value = answerEn;
+                document.getElementById('edit-answer-ar').value = answerAr;
+            });
+        });
+    }
+
+    // Bind at first load
+    document.addEventListener('DOMContentLoaded', bindEditButtons);
+
+    // Bind again after table refresh
+    function reloadTable() {
+        fetch('@Url.Action("GetTablePartial", "FAQs")')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("table-container").innerHTML = html;
+                bindEditButtons(); // re-attach click events
+            });
+    }
+
+
+
+    function Validation(id) {
+            $.ajax({
+                url: "/FAQs/ChangeState",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    id: id
+                },
+                success: function (result) {
+                    fetch('@Url.Action("GetTablePartial", "FAQs")')
+                        .then(res => res.text())
+                        .then(html => document.getElementById("table-container").innerHTML = html);
+                   
+                },
+                failure: function (info) {
+
+                }
+            });
+
+        }
+
+     function Delete(id) {
+                Swal.fire({
+                    title: 'هل أنت متأكد؟',
+                    text: "!سوف يتم حذف السؤال ",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'نعم احذفه',
+                    cancelButtonText: 'تراجع '
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: "/FAQs/Delete",
+                            type: "PATCH",
+                            dataType: "json",
+                            data: { id: id },
+                            success: function (response) {
+                                if (response.success) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'تم الحذف',
+                                        text: 'تم حذف السؤال.',
+                                        timer: 2000,
+                                        showConfirmButton: false
+                                    }).then(() => {
+                                        // location.reload(); or update partial view
+                                              fetch('@Url.Action("GetTablePartial", "FAQs")')
+                                                .then(res => res.text())
+                                                .then(html => document.getElementById("table-container").innerHTML = html);
+                                    });
+                                } else {
+                                    Swal.fire('Error', response.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Error', 'حدث خطأ اثناء حذف السؤال', 'error');
+                            }
+                        });
+                    }
+                });
+    }
+</Script>

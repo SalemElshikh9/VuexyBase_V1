@@ -1,0 +1,1443 @@
+﻿@using VuexyBase.Dashboard.ViewModelTest
+@model List<ViewModelTest>
+
+@{
+    ViewData["Title"] = "Advertisment Management";
+}
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/assets/vendor/libs/select2/select2.dist.css" />
+    
+    <!-- Swiper -->
+    <link rel="stylesheet" href="~/assets/vendor/libs/swiper/swiper-bundle.css" />
+}
+
+@section VendorScripts {
+    <script src="~/assets/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></script>
+    <script src="~/assets/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    
+    <!-- Swiper -->
+    <script src="~/assets/vendor/libs/swiper/swiper-bundle.js"></script>
+}
+
+@section PageStyles {
+    <style>
+        .advertisement-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .advertisement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+        
+        .card-img-top {
+            border-radius: 0.375rem 0.375rem 0 0;
+        }
+        
+        .btn-group .btn {
+            border-radius: 0.25rem;
+        }
+        
+        .location-info {
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            padding: 0.75rem;
+        }
+        
+        .action-buttons .btn {
+            min-width: 70px;
+        }
+        
+        /* Thumbs Gallery Styles - Fixed */
+        [id^="swiper-gallery"] {
+            height: 500px;
+            width: 100%;
+        }
+        
+        [id^="swiper-gallery"] .gallery-top {
+            height: 80%;
+            width: 100%;
+        }
+        
+        [id^="swiper-gallery"] .gallery-top .swiper-slide {
+            width: 100%;
+            height: 100%;
+        }
+        
+        [id^="swiper-gallery"] .gallery-top .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Ensure skeleton wrapper doesn't interfere with modal/swiper images */
+        [id^="swiper-gallery"] .gallery-top .swiper-slide .skeleton-wrapper {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+        }
+        
+        [id^="swiper-gallery"] .gallery-top .swiper-slide .skeleton-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        [id^="swiper-gallery"] .gallery-thumbs {
+            height: 20%;
+            box-sizing: border-box;
+            padding: 10px 0;
+        }
+        
+        [id^="swiper-gallery"] .gallery-thumbs .swiper-slide {
+            width: 25%;
+            height: 100%;
+            opacity: 0.4;
+            cursor: pointer;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        [id^="swiper-gallery"] .gallery-thumbs .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Skeleton wrapper in thumbnails */
+        [id^="swiper-gallery"] .gallery-thumbs .swiper-slide .skeleton-wrapper {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+        }
+        
+        [id^="swiper-gallery"] .gallery-thumbs .swiper-slide .skeleton-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* General modal image sizing */
+        .modal .skeleton-wrapper {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        .modal .skeleton-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        [id^="swiper-gallery"] .gallery-thumbs .swiper-slide-thumb-active {
+            opacity: 1;
+            border: 2px solid #007bff;
+        }
+        
+        /* Responsive adjustments */
+        @@media (max-width: 767px) {
+            [id^="swiper-gallery"] {
+                height: 400px;
+            }
+            
+            [id^="swiper-gallery"] .gallery-thumbs .swiper-slide {
+                width: 30%;
+            }
+        }
+        
+        @@media (min-width: 1200px) {
+            [id^="swiper-gallery"] {
+                height: 600px;
+            }
+        }
+        
+        /* 3D Coverflow Styles */
+        [id^="swiper-3d-coverflow-effect"] {
+            height: 450px;
+            width: 100%;
+            padding: 50px 0;
+        }
+        
+        [id^="swiper-3d-coverflow-effect"] .swiper-slide {
+            width: 400px;
+            height: 300px;
+            background-color: #ecebed;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        [id^="swiper-3d-coverflow-effect"] .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        [id^="swiper-3d-coverflow-effect"] .swiper-wrapper {
+            align-items: center;
+        }
+        
+        /* Mobile responsive */
+        @@media (max-width: 767px) {
+            [id^="swiper-3d-coverflow-effect"] {
+                height: 350px;
+                padding: 30px 0;
+            }
+            
+            [id^="swiper-3d-coverflow-effect"] .swiper-slide {
+                width: 280px;
+                height: 210px;
+            }
+        }
+        
+        @@media (min-width: 1200px) {
+            [id^="swiper-3d-coverflow-effect"] {
+                height: 500px;
+                padding: 60px 0;
+            }
+            
+            [id^="swiper-3d-coverflow-effect"] .swiper-slide {
+                width: 450px;
+                height: 350px;
+            }
+        }
+        
+        .swiper-slide-content {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        /* VerticalFlipCard Styles - Flip Card Design */
+        .advertisement-flip-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            perspective: 1000px;
+        }
+        
+        .advertisement-flip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+        }
+
+        .card-flip-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s ease-in-out;
+            transform-style: preserve-3d;
+            min-height: 400px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.375rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-flip-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-flip-front, .card-flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.375rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            top: 0;
+            left: 0;
+        }
+
+        .card-flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Simple flip fallback - show/hide approach */
+        .card-flip-container.simple-flip .card-flip-front {
+            display: flex;
+        }
+
+        .card-flip-container.simple-flip .card-flip-back {
+            display: none;
+        }
+
+        .card-flip-container.simple-flip.flipped .card-flip-front {
+            display: none;
+        }
+
+        .card-flip-container.simple-flip.flipped .card-flip-back {
+            display: flex;
+        }
+
+        .card-image-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-img-full {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .card-details-content {
+            flex: 1;
+            padding: 0.75rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .details-header {
+            margin-bottom: 0.75rem;
+        }
+
+        .details-text {
+            line-height: 1.5;
+        }
+
+        .details-text-container {
+            position: relative;
+        }
+
+        .details-text-container .text-primary {
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .details-text-container:hover .text-primary {
+            text-decoration: underline;
+        }
+
+        .flip-btn {
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 20;
+            position: relative;
+        }
+
+        .flip-btn:hover {
+            transform: rotate(180deg);
+        }
+
+        .flip-btn-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-btn-overlay:hover {
+            background-color: rgba(255, 255, 255, 1);
+            border-color: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Ensure flip button in card header is clickable */
+        .card-flip-back .card-header .flip-btn {
+            z-index: 25;
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .card-flip-back .card-header {
+            z-index: 20;
+            position: relative;
+        }
+
+        /* Additional flip card fixes */
+        .advertisement-flip-card .card {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            height: 100%;
+        }
+
+        /* Responsive adjustments for flip cards */
+        @@media (max-width: 767px) {
+            .card-flip-container {
+                min-height: 350px;
+            }
+            
+            .card-details-content {
+                padding: 0.5rem;
+            }
+        }
+
+        @@media (min-width: 1200px) {
+            .card-flip-container {
+                min-height: 450px;
+            }
+        }
+
+        /* Enhanced Horizontal Card Layout for 2-per-row */
+        .col-lg-6 .advertisement-card {
+            min-height: 280px;
+            max-height: 320px;
+        }
+
+        .col-lg-6 .advertisement-card .card-body {
+            padding: 0.75rem !important;
+        }
+
+        .col-lg-6 .advertisement-card .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .col-lg-6 .advertisement-card .avatar {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .col-lg-6 .advertisement-card .avatar .avatar-initial {
+            font-size: 0.75rem;
+        }
+
+        .col-lg-6 .advertisement-card .badge {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.4rem;
+        }
+
+        .col-lg-6 .advertisement-card .details-text {
+            font-size: 0.8rem;
+            line-height: 1.3;
+            -webkit-line-clamp: 1;
+        }
+
+        .col-lg-6 .advertisement-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .col-lg-6 .advertisement-card .row.mb-3 {
+            margin-bottom: 0.75rem !important;
+        }
+
+        .col-lg-6 .advertisement-card .d-flex.gap-2 {
+            gap: 0.25rem !important;
+        }
+
+        .col-lg-6 .advertisement-card .d-flex.gap-2 .btn {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .col-lg-6 .advertisement-card .text-muted {
+            font-size: 0.7rem;
+        }
+
+        .col-lg-6 .advertisement-card .small {
+            font-size: 0.7rem;
+        }
+
+        /* Ensure proper spacing for 2-per-row layout */
+        @@media (min-width: 992px) {
+            .col-lg-6 .advertisement-card {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Optimize image section for 2-per-row */
+        .col-lg-6 .advertisement-card .col-md-4 {
+            min-height: 200px;
+        }
+
+        .col-lg-6 .advertisement-card .col-md-8 {
+            min-height: 200px;
+        }
+
+        /* Better responsive behavior for horizontal cards */
+        @@media (max-width: 991px) {
+            .col-lg-6 .advertisement-card {
+                min-height: auto;
+                max-height: none;
+            }
+            
+            .col-lg-6 .advertisement-card .details-text {
+                -webkit-line-clamp: 1;
+            }
+        }
+
+        /* Enhanced styling for full-width horizontal cards (1 per row) */
+        .col-12 .advertisement-card {
+            min-height: 200px;
+        }
+
+        .col-12 .advertisement-card .col-md-4 {
+            min-height: 200px;
+        }
+
+        .col-12 .advertisement-card .col-md-8 {
+            min-height: 200px;
+        }
+
+        /* Ensure horizontal cards maintain good proportions */
+        .advertisement-card .row.g-0 {
+            height: 100%;
+        }
+
+        .advertisement-card .col-md-4,
+        .advertisement-card .col-md-8 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .advertisement-card .card-body {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .advertisement-card .card-body .d-flex.gap-2:last-child {
+            margin-top: auto;
+        }
+
+        /* Optimize carousel for horizontal cards */
+        .advertisement-card .carousel {
+            height: 100%;
+        }
+
+        .advertisement-card .carousel-inner {
+            height: 100%;
+        }
+
+        .advertisement-card .carousel-item {
+            height: 100%;
+        }
+
+        .advertisement-card .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Fix skeleton wrapper height in carousel items */
+        .advertisement-card .carousel-item .skeleton-wrapper {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+        }
+        
+        .advertisement-card .carousel-item .skeleton-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Ensure carousel maintains fixed height for vertical cards */
+        .col-lg-4 .advertisement-card .carousel,
+        .col-md-6 .advertisement-card .carousel {
+            height: 200px !important;
+        }
+        
+        /* Fix horizontal card carousel height - ensure consistent height */
+        .col-12 .advertisement-card .row.g-0 {
+            min-height: 250px;
+        }
+        
+        .col-12 .advertisement-card .col-md-4 {
+            min-height: 250px;
+        }
+        
+        .col-12 .advertisement-card .carousel {
+            min-height: 250px;
+            height: 100%;
+        }
+        
+        .col-12 .advertisement-card .carousel-inner {
+            min-height: 250px;
+        }
+        
+        .col-12 .advertisement-card .carousel-item {
+            min-height: 250px;
+        }
+        
+        /* Skeleton wrapper in horizontal layout */
+        .col-12 .advertisement-card .carousel-item .skeleton-wrapper {
+            min-height: 250px !important;
+        }
+        
+        .col-12 .advertisement-card .carousel-item .skeleton-wrapper img {
+            min-height: 250px;
+        }
+        
+        /* Fix horizontal card half-width layout */
+        .col-lg-6 .advertisement-card .row.g-0 {
+            min-height: 250px;
+        }
+        
+        .col-lg-6 .advertisement-card .col-md-4 {
+            min-height: 250px;
+        }
+        
+        .col-lg-6 .advertisement-card .carousel {
+            min-height: 250px;
+            height: 100%;
+        }
+        
+        .col-lg-6 .advertisement-card .carousel-inner {
+            min-height: 250px;
+        }
+        
+        .col-lg-6 .advertisement-card .carousel-item {
+            min-height: 250px;
+        }
+        
+        .col-lg-6 .advertisement-card .carousel-item .skeleton-wrapper {
+            min-height: 250px !important;
+        }
+        
+        .col-lg-6 .advertisement-card .carousel-item .skeleton-wrapper img {
+            min-height: 250px;
+        }
+        
+        /* Fix flip card carousel height consistency */
+        .advertisement-flip-card .carousel {
+            height: 100% !important;
+        }
+        
+        .advertisement-flip-card .carousel-inner {
+            height: 100% !important;
+        }
+        
+        .advertisement-flip-card .carousel-item {
+            height: 100% !important;
+        }
+        
+        .advertisement-flip-card .carousel-item .skeleton-wrapper {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+        }
+        
+        .advertisement-flip-card .carousel-item .skeleton-wrapper img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .advertisement-flip-card .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <!-- Additional CSS for Enhanced Styling -->
+    <style>
+        /* Smooth transitions for button group */
+        .btn-group .btn {
+            transition: all 0.3s ease;
+        }
+
+            .btn-group .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            }
+
+        /* Active state enhancement */
+        .btn-check:checked + .btn-outline-primary {
+            box-shadow: 0 4px 12px rgba(var(--bs-primary-rgb), 0.3);
+        }
+
+        /* Page size selector enhancement */
+        #flt-pageSize {
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+            #flt-pageSize:hover {
+                border-color: var(--bs-primary);
+            }
+
+        /* Search button enhancement */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-primary::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.2);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s, height 0.6s;
+            }
+
+            .btn-primary:hover::before {
+                width: 300px;
+                height: 300px;
+            }
+
+        /* Responsive adjustments */
+        @@media (max-width: 767px) {
+            .btn-group {
+                width: 100%;
+            }
+
+                .btn-group .btn {
+                    flex: 1;
+                }
+        }
+    </style>
+
+}
+
+@inject IStringLocalizer Localization
+
+@{
+    string currentCulture = TempData["language"] as string;
+    ViewData["FilterActionUrl"] = Url.Action("Filter", "Advertisment");
+    ViewData["AddButtonText"] = Localization["AddNewAdvertisment"];
+    ViewData["AddButtonTarget"] = "#offcanvasAddData";
+    ViewData["ShowStatusFilter"] = true;
+}
+
+<div id="main-page-body">
+    <p style="display:none">@Localization["AddNewAdvertisment"]</p>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Layout container -->
+            <!-- Content wrapper -->
+            <div class="content-wrapper" id="main-content">
+                <!-- Advertisment table will be added here -->
+                <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Advertisment /</span> Management</h4>
+
+                
+                <!-- Toolbar: Search button (opens filters modal) + Page size -->
+                <!-- Enhanced Toolbar Section -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                @{
+                    var q = ViewContext.HttpContext.Request.Query;
+                    var currentPageSize = q["pageSize"].FirstOrDefault() ?? "10";
+                    var currentPage = q["page"].FirstOrDefault() ?? "1";
+                }
+                
+                <!-- Left Side: Search & Page Size -->
+                <div class="col-12 col-lg-auto">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <!-- Search Button -->
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#filtersModal">
+                            <i class="ti ti-search me-2"></i>
+                            <span class="d-none d-sm-inline">Search & Filters</span>
+                            <span class="d-inline d-sm-none">Search</span>
+                        </button>
+                        
+                        <!-- Page Size Selector -->
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="flt-pageSize" class="form-label mb-0 text-nowrap d-none d-md-inline">
+                                <i class="ti ti-list-numbers me-1"></i>
+                                Page size:
+                            </label>
+                            <select id="flt-pageSize" class="form-select" style="width: auto; min-width: 80px;">
+                                   <option value="1" selected="@(currentPageSize=="1"?"selected":null)">1</option>
+                                   <option value="10" selected="@(currentPageSize=="10"?"selected":null)">10</option>
+                                   <option value="25" selected="@(currentPageSize=="25"?"selected":null)">25</option>
+                                   <option value="50" selected="@(currentPageSize=="50"?"selected":null)">50</option>
+                                   <option value="100" selected="@(currentPageSize=="100"?"selected":null)">100</option>
+                               </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Spacer for larger screens -->
+                <div class="col-12 col-lg d-none d-lg-block"></div>
+                
+                <!-- Right Side: Card Type Toggle -->
+                <div class="col-12 col-lg-auto">
+                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
+                        <label class="form-label mb-0 text-nowrap fw-semibold">
+                            <i class="ti ti-layout me-1"></i>
+                            Card Type:
+                        </label>
+                        <div class="btn-group flex-wrap" role="group" aria-label="Card type toggle">
+                            <input type="radio" class="btn-check" name="cardType" id="cardType1" value="vertical" checked>
+                            <label class="btn btn-outline-primary" for="cardType1" data-bs-toggle="tooltip" title="Vertical Layout">
+                                <i class="ti ti-layout-grid me-1"></i>
+                                <span class="d-none d-md-inline">Vertical</span>
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="cardType" id="cardType2" value="flip">
+                            <label class="btn btn-outline-primary" for="cardType2" data-bs-toggle="tooltip" title="Flip Card">
+                                <i class="ti ti-refresh me-1"></i>
+                                <span class="d-none d-md-inline">Flip</span>
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="cardType" id="cardType3" value="horizontal">
+                            <label class="btn btn-outline-primary" for="cardType3" data-bs-toggle="tooltip" title="Horizontal Layout">
+                                <i class="ti ti-layout-rows me-1"></i>
+                                <span class="d-none d-md-inline">Horizontal</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Horizontal Layout Toggle (only visible when horizontal is selected) -->
+                <div class="col-12 col-lg-auto" id="horizontalLayoutToggle" style="display: none;">
+                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
+                        <label class="form-label mb-0 text-nowrap fw-semibold">
+                            <i class="ti ti-layout-columns me-1"></i>
+                            Layout:
+                        </label>
+                        <div class="btn-group flex-wrap" role="group" aria-label="Horizontal layout toggle">
+                            <input type="radio" class="btn-check" name="horizontalLayout" id="horizontalLayout1" value="full" checked>
+                            <label class="btn btn-outline-secondary" for="horizontalLayout1" data-bs-toggle="tooltip" title="One Card Per Row">
+                                <i class="ti ti-layout-rows me-1"></i>
+                                <span class="d-none d-md-inline">1 per row</span>
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="horizontalLayout" id="horizontalLayout2" value="half">
+                            <label class="btn btn-outline-secondary" for="horizontalLayout2" data-bs-toggle="tooltip" title="Two Cards Per Row">
+                                <i class="ti ti-layout-columns me-1"></i>
+                                <span class="d-none d-md-inline">2 per row</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                <!-- Filters Modal -->
+                @{
+                    var q2 = ViewContext.HttpContext.Request.Query;
+                    var fSearch = q2["search"].FirstOrDefault() ?? "";
+                    var fStatus = q2["status"].FirstOrDefault() ?? "";
+                    var fVisibility = q2["visibility"].FirstOrDefault() ?? "";
+                    var fFrom = q2["from"].FirstOrDefault() ?? "";
+                    var fTo = q2["to"].FirstOrDefault() ?? "";
+                }
+
+                <div class="modal fade" id="filtersModal" tabindex="-1" aria-labelledby="filtersModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="filtersModalLabel">Search & Filters</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Search</label>
+                                        <input type="text" class="form-control" id="flt-search" value="@fSearch" placeholder="Name or details">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Status</label>
+                                        <select class="form-select" id="flt-status">
+                                            <option value="" selected="@(string.IsNullOrEmpty(fStatus)?"selected":null)">All</option>
+                                            <option value="active" selected="@(fStatus=="active"?"selected":null)">Active</option>
+                                            <option value="inactive" selected="@(fStatus=="inactive"?"selected":null)">Inactive</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Visibility</label>
+                                        <select class="form-select" id="flt-visibility">
+                                            <option value="" selected="@(string.IsNullOrEmpty(fVisibility)?"selected":null)">All</option>
+                                            <option value="visible" selected="@(fVisibility=="visible"?"selected":null)">Visible</option>
+                                            <option value="hidden" selected="@(fVisibility=="hidden"?"selected":null)">Hidden</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">From</label>
+                                        <input type="date" class="form-control" id="flt-from" value="@fFrom">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">To</label>
+                                        <input type="date" class="form-control" id="flt-to" value="@fTo">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary" id="flt-apply">
+                                    <i class="ti ti-filter me-1"></i>Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advertisment Cards -->
+                <div class="row" id="advertisementCards">
+                    @{
+                        var cardType = ViewContext.HttpContext.Request.Query["cardType"].FirstOrDefault() ?? "vertical";
+                        var horizontalLayout = ViewContext.HttpContext.Request.Query["horizontalLayout"].FirstOrDefault() ?? "full";
+                    }
+                    @foreach (var advertisement in Model)
+                    {
+                        @if (cardType == "horizontal")
+                        {
+                            ViewBag.HorizontalLayout = horizontalLayout;
+                            @await Html.PartialAsync("_HorizontalCard", advertisement)
+                        }
+                        else if (cardType == "flip")
+                        {
+                            @await Html.PartialAsync("_VerticalFlipCard", advertisement)
+                        }
+                        else
+                        {
+                            @await Html.PartialAsync("_VerticalCard", advertisement)
+                        }
+                    }
+                </div>
+
+                <!-- Pagination -->
+                <div class="row mt-3">
+                    <div class="col-12 d-flex justify-content-center">
+                        @{
+                            var totalPages = ViewBag.TotalPages as int? ?? 1;
+                            var page = int.TryParse(currentPage, out var cp) ? Math.Max(1, cp) : 1;
+                        }
+                        <nav aria-label="Page navigation" id="paginationContainer" data-current-page="@(page)" data-total-pages="@totalPages">
+                            <ul class="pagination mb-0">
+                                <li class="page-item first">
+                                    <a class="page-link" href="javascript:void(0);" data-page="first"><i class="ti ti-chevrons-left ti-xs"></i></a>
+                                </li>
+                                <li class="page-item prev">
+                                    <a class="page-link" href="javascript:void(0);" data-page="prev"><i class="ti ti-chevron-left ti-xs"></i></a>
+                                </li>
+                                <!-- numeric items will be injected by JS -->
+                                <li class="page-item next">
+                                    <a class="page-link" href="javascript:void(0);" data-page="next"><i class="ti ti-chevron-right ti-xs"></i></a>
+                                </li>
+                                <li class="page-item last">
+                                    <a class="page-link" href="javascript:void(0);" data-page="last"><i class="ti ti-chevrons-right ti-xs"></i></a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                @if (!Model.Any())
+                {
+<div class="row">
+                        <div class="col-12">
+        <div class="card">
+                                <div class="card-body text-center py-5">
+                                    <i class="ti ti-ad-2 display-1 text-muted mb-3"></i>
+                                    <h5 class="text-muted">No Advertisements Found</h5>
+                                    <p class="text-muted">There are no advertisements to display at the moment.</p>
+                                    <button type="button" class="btn btn-primary">
+                                        <i class="ti ti-plus me-1"></i>
+                                        Add New Advertisement
+                                    </button>
+            </div>
+        </div>
+    </div>
+</div>
+                }
+
+
+                <div id="modalContainer"></div>
+        </div>
+            <div class="content-backdrop fade"></div>
+        </div>
+    </div>
+    @* <div id="modalContainer"></div> *@
+</div>
+
+@section PageScripts {
+    <script>
+
+        // Edit Advertisement functionality
+                // Edit Advertisement functionality - Modal Version
+        function editAdvertisement(id) {
+            // Show loading state
+            Swal.fire({
+                title: 'Loading...',
+                text: 'Please wait while we load the edit form.',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                willOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Load the edit modal via AJAX
+            $.get('@Url.Action("EditModal", "Advertisment")?id=' + id)
+                .done(function(data) {
+                    Swal.close();
+
+                    // Remove any existing modal
+                    $('#editAdvertisementModal').remove();
+
+                    // Add the modal to the container
+                    $('#modalContainer').html(data);
+
+                    // Show the modal
+                    var modal = new bootstrap.Modal(document.getElementById('editAdvertisementModal'));
+                    modal.show();
+
+                    // Clean up when modal is hidden
+                    $('#editAdvertisementModal').on('hidden.bs.modal', function () {
+                        $(this).remove();
+                    });
+                })
+                .fail(function(xhr, status, error) {
+                    Swal.close();
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Failed to load edit form. Please try again.',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                });
+        }
+
+        // Delete Advertisement functionality
+                // Delete Advertisement functionality - Modal Version
+        function deleteAdvertisement(id, name) {
+            // Show loading state
+            Swal.fire({
+                title: 'Loading...',
+                text: 'Please wait while we load the deletion confirmation.',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                willOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Load the delete modal via AJAX
+            $.get('@Url.Action("DeleteModal", "Advertisment")?id=' + id)
+                .done(function(data) {
+                    Swal.close();
+
+                    // Remove any existing delete modal
+                    $('#deleteAdvertisementModal').remove();
+
+                    // Add the modal to the container
+                    $('#modalContainer').append(data);
+
+                    // Show the modal
+                    var modal = new bootstrap.Modal(document.getElementById('deleteAdvertisementModal'));
+                    modal.show();
+
+                    // Clean up when modal is hidden
+                    $('#deleteAdvertisementModal').on('hidden.bs.modal', function () {
+                        $(this).remove();
+                    });
+                })
+                .fail(function(xhr, status, error) {
+                    Swal.close();
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Failed to load deletion confirmation. Please try again.',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                });
+        }
+
+                // Initialize tooltips for better UX
+                $(document).ready(function() {
+                    // Initialize Bootstrap tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                        return new bootstrap.Tooltip(tooltipTriggerEl);
+                    });
+
+                    // Add loading states to buttons
+                    $('.btn').on('click', function() {
+                        var $btn = $(this);
+                        if (!$btn.hasClass('disabled') && !$btn.prop('disabled')) {
+                            $btn.addClass('loading');
+                        }
+                    });
+
+                    // Set the correct radio button based on URL parameter
+                    var urlParams = new URLSearchParams(window.location.search);
+                    var currentCardType = urlParams.get('cardType') || 'vertical';
+                    var currentHorizontalLayout = urlParams.get('horizontalLayout') || 'full';
+                    $('input[name="cardType"][value="' + currentCardType + '"]').prop('checked', true);
+                    $('input[name="horizontalLayout"][value="' + currentHorizontalLayout + '"]').prop('checked', true);
+
+                    // Show/hide horizontal layout toggle based on card type
+                    function toggleHorizontalLayoutVisibility() {
+                        var isHorizontal = $('input[name="cardType"]:checked').val() === 'horizontal';
+                        $('#horizontalLayoutToggle').toggle(isHorizontal);
+                    }
+                    
+                    // Initial visibility check
+                    toggleHorizontalLayoutVisibility();
+
+                    // Card type toggle functionality
+                    $('input[name="cardType"]').on('change', function() {
+                        var selectedType = $(this).val();
+                        var cardsContainer = $('#advertisementCards');
+                        
+                        // Show/hide horizontal layout toggle
+                        toggleHorizontalLayoutVisibility();
+                        
+                        // Show loading state
+                        cardsContainer.html('<div class="col-12 text-center py-5"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+                        
+                        // Reload the page with the selected card type
+                        var url = new URL(window.location);
+                        url.searchParams.set('cardType', selectedType);
+                        // Preserve horizontal layout if switching to horizontal
+                        if (selectedType === 'horizontal') {
+                            var currentLayout = $('input[name="horizontalLayout"]:checked').val() || 'full';
+                            url.searchParams.set('horizontalLayout', currentLayout);
+                        } else {
+                            url.searchParams.delete('horizontalLayout');
+                        }
+                        window.location.href = url.toString();
+                    });
+
+                    // Horizontal layout toggle functionality
+                    $('input[name="horizontalLayout"]').on('change', function() {
+                        var selectedLayout = $(this).val();
+                        var cardsContainer = $('#advertisementCards');
+                        
+                        // Show loading state
+                        cardsContainer.html('<div class="col-12 text-center py-5"><div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+                        
+                        // Reload the page with the selected horizontal layout
+                        var url = new URL(window.location);
+                        url.searchParams.set('horizontalLayout', selectedLayout);
+                        window.location.href = url.toString();
+                    });
+
+                    // Apply filters => rebuild URL with params and reload
+                    $('#flt-apply').on('click', function () {
+                        var url = new URL(window.location);
+
+                        // preserve selected card type
+                        var ct = $('input[name="cardType"]:checked').val() || 'vertical';
+                        url.searchParams.set('cardType', ct);
+                        
+                        // preserve horizontal layout if horizontal card type is selected
+                        if (ct === 'horizontal') {
+                            var hl = $('input[name="horizontalLayout"]:checked').val() || 'full';
+                            url.searchParams.set('horizontalLayout', hl);
+                        } else {
+                            url.searchParams.delete('horizontalLayout');
+                        }
+
+                        var set = function(k, v){ if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); };
+
+                        set('search', $('#flt-search').val().trim());
+                        set('status', $('#flt-status').val());
+                        set('visibility', $('#flt-visibility').val());
+                        set('from', $('#flt-from').val());
+                        set('to', $('#flt-to').val());
+                        set('pageSize', $('#flt-pageSize').val());
+                        // reset page to 1 when applying filters
+                        url.searchParams.set('page', '1');
+
+                        window.location.href = url.toString();
+                    });
+
+                    // Change page size -> behave like Apply
+                    $('#flt-pageSize').on('change', function () {
+                        var url = new URL(window.location);
+
+                        // preserve selected card type
+                        var ct = $('input[name="cardType"]:checked').val() || 'vertical';
+                        url.searchParams.set('cardType', ct);
+                        
+                        // preserve horizontal layout if horizontal card type is selected
+                        if (ct === 'horizontal') {
+                            var hl = $('input[name="horizontalLayout"]:checked').val() || 'full';
+                            url.searchParams.set('horizontalLayout', hl);
+                        } else {
+                            url.searchParams.delete('horizontalLayout');
+                        }
+
+                        var set = function(k, v){ if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); };
+
+                        set('search', $('#flt-search').val().trim());
+                        set('status', $('#flt-status').val());
+                        set('visibility', $('#flt-visibility').val());
+                        set('from', $('#flt-from').val());
+                        set('to', $('#flt-to').val());
+                        set('pageSize', $('#flt-pageSize').val());
+                        // reset page to 1 when page size changes
+                        url.searchParams.set('page', '1');
+
+                        window.location.href = url.toString();
+                    });
+
+                });
+
+                // Global function to initialize Swiper gallery
+        window.initializeSwiperGallery = function(containerId, slideIndex) {
+            var galleryContainer = document.getElementById(containerId);
+            if (!galleryContainer) {
+                console.error('Gallery container not found:', containerId);
+                return;
+            }
+
+            // Destroy existing swiper if it exists
+            if (galleryContainer.galleryTop) {
+                try {
+                    galleryContainer.galleryTop.destroy(true, true);
+                } catch (e) {
+                    console.warn('Error destroying galleryTop:', e);
+                }
+                galleryContainer.galleryTop = null;
+            }
+            if (galleryContainer.galleryThumbs) {
+                try {
+                    galleryContainer.galleryThumbs.destroy(true, true);
+                } catch (e) {
+                    console.warn('Error destroying galleryThumbs:', e);
+                }
+                galleryContainer.galleryThumbs = null;
+            }
+
+            // Small delay to ensure DOM is ready
+            setTimeout(function() {
+                try {
+                    // Initialize Gallery Top
+                    var galleryTop = new Swiper('#' + containerId + ' .gallery-top', {
+                        spaceBetween: 10,
+                        navigation: {
+                            nextEl: '#' + containerId + ' .swiper-button-next',
+                            prevEl: '#' + containerId + ' .swiper-button-prev',
+                        },
+                        loop: false,
+                        initialSlide: slideIndex || 0,
+                        allowTouchMove: true,
+                        grabCursor: true,
+                        observer: true,
+                        observeParents: true,
+                        observeSlideChildren: true,
+                    });
+
+                    // Initialize Gallery Thumbs
+                    var galleryThumbs = new Swiper('#' + containerId + ' .gallery-thumbs', {
+                        spaceBetween: 10,
+                        centeredSlides: true,
+                        slidesPerView: 'auto',
+                        touchRatio: 0.2,
+                        slideToClickedSlide: true,
+                        loop: false,
+                        initialSlide: slideIndex || 0,
+                        allowTouchMove: true,
+                        grabCursor: true,
+                        observer: true,
+                        observeParents: true,
+                        observeSlideChildren: true,
+                    });
+
+                    // Connect the two swipers
+                    if (galleryTop && galleryThumbs) {
+                        galleryTop.controller.control = galleryThumbs;
+                        galleryThumbs.controller.control = galleryTop;
+
+                        // Store swiper instances for cleanup
+                        galleryContainer.galleryTop = galleryTop;
+                        galleryContainer.galleryThumbs = galleryThumbs;
+
+                        console.log('Swiper initialized successfully:', containerId);
+                    }
+                } catch (e) {
+                    console.error('Error initializing Swiper:', e);
+                }
+            }, 100);
+        };
+
+
+                // Global function to destroy Swiper gallery
+                window.destroySwiperGallery = function(containerId) {
+                    var galleryContainer = document.getElementById(containerId);
+                    if (galleryContainer) {
+                        // Destroy instances
+                        if (galleryContainer.galleryTop) {
+                            try {
+                                galleryContainer.galleryTop.destroy(true, true);
+                            } catch (e) {
+                                console.warn('Error destroying galleryTop:', e);
+                            }
+                            galleryContainer.galleryTop = null;
+                        }
+                        if (galleryContainer.galleryThumbs) {
+                            try {
+                                galleryContainer.galleryThumbs.destroy(true, true);
+                            } catch (e) {
+                                console.warn('Error destroying galleryThumbs:', e);
+                            }
+                            galleryContainer.galleryThumbs = null;
+                        }
+                        
+                        // CRITICAL: Clean up Swiper-added styles and classes
+                        var topSwiper = galleryContainer.querySelector('.gallery-top');
+                        var thumbSwiper = galleryContainer.querySelector('.gallery-thumbs');
+                        
+                        if (topSwiper) {
+                            // Remove all swiper-specific classes except gallery-top
+                            topSwiper.className = 'swiper gallery-top';
+                            var topWrapper = topSwiper.querySelector('.swiper-wrapper');
+                            if (topWrapper) {
+                                topWrapper.removeAttribute('style');
+                                // Reset all slides
+                                var topSlides = topWrapper.querySelectorAll('.swiper-slide');
+                                topSlides.forEach(function(slide) {
+                                    slide.removeAttribute('style');
+                                    slide.className = 'swiper-slide';
+                                });
+                            }
+                        }
+                        
+                        if (thumbSwiper) {
+                            thumbSwiper.className = 'swiper gallery-thumbs';
+                            var thumbWrapper = thumbSwiper.querySelector('.swiper-wrapper');
+                            if (thumbWrapper) {
+                                thumbWrapper.removeAttribute('style');
+                                // Reset all slides
+                                var thumbSlides = thumbWrapper.querySelectorAll('.swiper-slide');
+                                thumbSlides.forEach(function(slide) {
+                                    slide.removeAttribute('style');
+                                    slide.className = 'swiper-slide';
+                                });
+                            }
+                        }
+                        
+                        console.log('Swiper destroyed and cleaned:', containerId);
+                    }
+                };
+    </script>
+    <script>
+        // Pagination renderer and navigation
+        (function(){
+            function buildNumericPages(container, current, total){
+                // remove existing numeric items
+                container.find('li.page-number').remove();
+                var nextItem = container.find('li.next');
+
+                var windowSize = 5; // show up to 5 numbers
+                var start = Math.max(1, current - Math.floor(windowSize/2));
+                var end = Math.min(total, start + windowSize - 1);
+                start = Math.max(1, end - windowSize + 1);
+
+                var items = [];
+                if(start > 1){
+                    items.push(createPageItem(1, current));
+                    if(start > 2){ items.push(createEllipsis()); }
+                }
+                for(var i=start;i<=end;i++){
+                    items.push(createPageItem(i, current));
+                }
+                if(end < total){
+                    if(end < total - 1){ items.push(createEllipsis()); }
+                    items.push(createPageItem(total, current));
+                }
+
+                items.forEach(function(li){ li.insertBefore(nextItem); });
+
+                // update disabled state for prev/next/first/last
+                setDisabled(container.find('li.first, li.prev'), current === 1);
+                setDisabled(container.find('li.next, li.last'), current === total || total === 0);
+            }
+
+            function createPageItem(pageNum, current){
+                var li = $('<li/>', { 'class': 'page-item page-number' + (pageNum === current ? ' active' : '') });
+                var a = $('<a/>', { 'class': 'page-link', 'href': 'javascript:void(0);', 'text': pageNum, 'data-page': pageNum });
+                li.append(a);
+                return li;
+            }
+
+            function createEllipsis(){
+                var li = $('<li/>', { 'class': 'page-item page-number disabled' });
+                var a = $('<span/>', { 'class': 'page-link', 'text': '…' });
+                li.append(a);
+                return li;
+            }
+
+            function setDisabled(els, disabled){
+                els.toggleClass('disabled', disabled);
+            }
+
+            function navigateTo(page){
+                var url = new URL(window.location);
+                url.searchParams.set('page', String(page));
+                
+                // preserve horizontal layout if horizontal card type is selected
+                var ct = $('input[name="cardType"]:checked').val() || 'vertical';
+                if (ct === 'horizontal') {
+                    var hl = $('input[name="horizontalLayout"]:checked').val() || 'full';
+                    url.searchParams.set('horizontalLayout', hl);
+                }
+                
+                window.location.href = url.toString();
+            }
+
+            $(function(){
+                var $nav = $('#paginationContainer');
+                if(!$nav.length) return;
+                var total = parseInt($nav.data('total-pages')) || 1;
+                var current = parseInt($nav.data('current-page')) || 1;
+
+                buildNumericPages($nav.find('ul.pagination'), current, total);
+
+                // click handlers
+                $nav.on('click', 'a.page-link', function(){
+                    var kind = $(this).data('page');
+                    if($(this).closest('li').hasClass('disabled')) return;
+                    var target = current;
+                    if(kind === 'first') target = 1;
+                    else if(kind === 'prev') target = Math.max(1, current - 1);
+                    else if(kind === 'next') target = Math.min(total, current + 1);
+                    else if(kind === 'last') target = total;
+                    else if(!isNaN(parseInt(kind))) target = parseInt(kind);
+                    if(target !== current){ navigateTo(target); }
+                });
+            });
+        })();
+    </script>
+}
+

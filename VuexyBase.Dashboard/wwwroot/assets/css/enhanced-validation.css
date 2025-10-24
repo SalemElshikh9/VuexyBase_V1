@@ -1,0 +1,167 @@
+/* =================================================================================
+ * ENHANCED VALIDATION ERROR STYLING - تصميم محسن لرسائل التحقق من صحة البيانات
+ * ================================================================================= */
+
+/* Show ALL validation messages immediately - no hiding */
+.field-validation-error,
+[data-valmsg-for],
+.field-validation-error span,
+[data-valmsg-for] span {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Modern validation error styling with FontAwesome icons - Target only inner spans */
+.field-validation-error span.fv-error,
+[data-valmsg-for] span.fv-error,
+.fv-error {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    color: #ff6b6b !important;
+    background: rgba(255, 0, 0, 0.08) !important;
+    border: 1px solid rgba(255, 0, 0, 0.2) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.9rem !important;
+    margin-top: 0.35rem !important;
+    animation: fadeInUp 0.18s ease-out forwards !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Hide ONLY the inner elements that don't have our class, keep container visible */
+.field-validation-error,
+[data-valmsg-for] {
+    display: block !important;
+}
+
+/* Apply modern styling to ALL validation messages (old and new) */
+.field-validation-error > :not(.fv-error),
+[data-valmsg-for] > :not(.fv-error),
+.field-validation-error span,
+[data-valmsg-for] span {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    color: #ff6b6b !important;
+    background: rgba(255, 0, 0, 0.08) !important;
+    border: 1px solid rgba(255, 0, 0, 0.2) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.85rem !important;
+    margin-top: 0.4rem !important;
+    animation: fadeInUp 0.18s ease-out forwards !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Add FontAwesome icon to ALL validation messages */
+.field-validation-error > :not(.fv-error):before,
+[data-valmsg-for] > :not(.fv-error):before,
+.field-validation-error span:before,
+[data-valmsg-for] span:before {
+    content: "\f071" !important; /* FontAwesome triangle-exclamation icon */
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-size: 0.9rem !important;
+    flex-shrink: 0 !important;
+    margin-right: 0.2rem !important;
+}
+
+/* Reset outer container styling */
+.field-validation-error,
+[data-valmsg-for] {
+    display: block !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    animation: none !important;
+}
+
+/* FontAwesome icon styling - Target only inner spans */
+.field-validation-error span.fv-error i,
+[data-valmsg-for] span.fv-error i,
+.fv-error i {
+    font-size: 0.9rem !important;
+    flex-shrink: 0 !important;
+    margin-right: 0.2rem !important;
+}
+
+/* Animation for error appearance */
+@keyframes fadeInUp {
+    0% { 
+        opacity: 0; 
+        transform: translateY(4px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Animation for error disappearance */
+@keyframes fadeOutDown {
+    0% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateY(4px); 
+    }
+}
+
+/* Class for fade out animation */
+.fv-error.fade-out {
+    animation: fadeOutDown 0.2s ease-in forwards;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .fv-error {
+        color: #ff8a8a;
+        background: rgba(255, 0, 0, 0.12);
+        border-color: rgba(255, 0, 0, 0.3);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .fv-error {
+        font-size: 0.8rem;
+        padding: 0.35rem 0.5rem;
+        gap: 0.3rem;
+    }
+    
+    .fv-error i {
+        font-size: 0.85rem;
+    }
+}
+
+/* Form field validation states */
+.form-control.is-invalid,
+.form-select.is-invalid,
+.form-check-input.is-invalid {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+}
+
+.form-control.is-valid,
+.form-select.is-valid,
+.form-check-input.is-valid {
+    border-color: #28c76f;
+    box-shadow: 0 0 0 0.2rem rgba(40, 199, 111, 0.25);
+}

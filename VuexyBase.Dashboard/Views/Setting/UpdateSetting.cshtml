@@ -1,0 +1,100 @@
+﻿@using VuexyBase.Application.Application.ViewModels.Setting
+@model SettingViewModel
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+
+@section VendorStyles {
+
+    <link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css" />
+}
+@section VendorScripts {
+    <script src="~/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    <script src="~/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/vendor/libs/flatpickr/flatpickr.dist.js"></script>
+    <script src="~/vendor/libs/select2/select2.dist.js"></script>
+}
+@section PageScripts {
+    <script src="~/js/form-layouts.dist.js"></script>
+}
+
+<div class="card mb-4 shadow-sm border-0">
+    <div class="card-body p-4 p-md-5">
+        <form method="post" action="UpdateSetting">
+            <input asp-for="Id" hidden />
+            <!-- Contact Details Section -->
+            <div class="mb-5">
+                <h6 class="fw-semibold mb-4 d-flex align-items-center">
+                    <i class="bi bi-telephone me-2"></i>
+                    @Localization["ContactDetails"]
+                </h6>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-medium text-dark" for="multicol-username">@Localization["PhoneNumber"]</label>
+                        <div class="input-group">
+                            <input asp-for="Phone" type="number" id="multicol-username" class="form-control border-2 py-3"/>
+                            <span asp-validation-for="Phone" class="text-danger small mt-1 d-block w-100"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-medium text-dark" for="multicol-email">@Localization["ContactEmail"]</label>
+                        <div class="input-group">
+                            <input asp-for="Email" id="multicol-email" class="form-control border-2 py-3" aria-label="john.doe" aria-describedby="multicol-email2" />
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block w-100"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-12">
+                        <label asp-for="Address" class="form-label fw-medium text-dark" for="multicol-address">@Localization["Address"]</label>
+                        <div class="input-group">
+                            <input asp-for="Address" id="multicol-address" class="form-control border-2 py-3" aria-label="Address" />
+                            <span asp-validation-for="Address" class="text-danger small mt-1 d-block w-100"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Divider -->
+            <hr class="my-5 border-top border-3 opacity-25" />
+            
+            <!-- Personal Info Section -->
+            <div class="mb-5">
+                <h6 class=" mb-4 d-flex align-items-center">
+                    <i class="bi bi-person me-2"></i>
+                    @Localization["SenderInfo"]
+                </h6>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label asp-for="SenderName" class="form-label fw-medium text-dark" for="multicol-first-name">@Localization["SenderName"]</label>
+                        <div class="input-group">
+                            <input asp-for="SenderName" type="text" id="multicol-first-name" class="form-control border-2 py-3" placeholder="John" />
+                            <span asp-validation-for="SenderName" class="text-danger small mt-1 d-block w-100"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="pt-4 border-top">
+                <div class="d-flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary px-4 py-2 fw-medium shadow-sm">
+                        <i class="bi bi-check-circle me-2"></i>
+                        @Localization["submit"]
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary px-4 py-2 fw-medium">
+                        <i class="bi bi-x-circle me-2"></i>
+                        @Localization["cancel"]
+                    </button>
+                </div>
+            </div>
+            
+        </form>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+﻿@using VuexyBase.Application.Application.ViewModels.Profile
+@model UpdateProfileViewModel;
+
+@{
+    var image = Model.oldImage;
+    var image2 = Model.oldImage;
+}
+
+
+@section VendorStyles {
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/formvalidation/dist/css/formValidation.min.css" />
+    <link rel="stylesheet" href="~/vendor/libs/animate-css/animate.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/sweetalert2/sweetalert2.dist.css" />
+}
+
+@section VendorScripts {
+    <script src="~/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/vendor/libs/formvalidation/dist/js/FormValidation.min.js"></script>
+    <script src="~/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js"></script>
+    <script src="~/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js"></script>
+    <script src="~/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    <script src="~/vendor/libs/sweetalert2/sweetalert2.dist.js"></script>
+}
+
+@section PageScripts {
+    <script src="~/js/pages-account-settings-account.dist.js"></script>
+    <script src="~/main/script/Account/index.js"></script> <!--New Version-->
+    <script src="~/main/script/Account/Account-logic.js"></script> <!--Your Custom Scripts-->
+}
+
+@* ************** Content ************** *@
+<h4 class="fw-bold py-3 mb-4">
+    <span class="text-muted fw-light">@Localization["Account Settings"] /</span> @Localization["Account"]
+</h4>
+
+<div class="row">
+    <div class="col-md-12">
+
+        <ul class="nav nav-pills flex-column flex-md-row mb-4">
+            <li class="nav-item">
+                <a class="nav-link active" href="javascript:void(0);">
+                    <i class="ti-xs ti ti-users me-1"></i>
+                    @Localization["Account"]
+                </a>
+            </li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Security"><i class="ti-xs ti ti-lock me-1"></i> @Localization["Security"]</a></li>
+        </ul>
+
+        <div class="card mb-4">
+            <h5 class="card-header">@Localization["Profile Details"]</h5>
+            <!-- Account -->
+           
+            <hr class="my-0">
+            <div class="card-body">
+
+                <form enctype="multipart/form-data" asp-action="UpdateProfile" method="post">
+
+                    <div class="card-body">
+                        <div class="d-flex align-items-start align-items-sm-center gap-4">
+                            <img src="@($"/{Model.oldImage}")"/>
+                            <div class="button-wrapper">
+           
+                                <input type="file" id="upload" asp-for="newImage" accept="image/png, image/jpeg, image/jpg, image/webp" />
+
+                                <div class="text-muted">يُسمح بصيغ JPG أو GIF أو PNG فقط. الحد الأقصى للحجم هو 800 كيلوبايت.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label for="firstName" class="form-label">الأسم</label>
+                            <input class="form-control" type="text" id="firstName" asp-for="name" autofocus />
+                            <span asp-validation-for="name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label for="email" class="form-label">الإيميل</label>
+                            <input class="form-control" type="text" id="email" asp-for="email" placeholder="john.doe@example.com" />
+                            <span asp-validation-for="email" class="text-danger"></span>
+                        </div>
+
+                        @* <div class="mb-3 col-md-6">
+                            <label for="organization" class="form-label">Organization</label>
+                            <input type="text" class="form-control" id="organization" asp-for="organizationName" placeholder="Organization Name" />
+                            <span asp-validation-for="organizationName" class="text-danger"></span>
+                        </div> *@
+
+                        @* <div class="mb-3 col-md-6">
+                            <label class="form-label" for="phoneNumber">Phone Number</label>
+                            <div class="input-group input-group-merge">
+                                <span class="input-group-text">SA (+966)</span>
+                                <input type="text" id="phoneNumber" asp-for="phone" class="form-control" placeholder="202 555 0111" />
+                                <span asp-validation-for="phone" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="text" class="form-control" id="address" asp-for="address" placeholder="Address" />
+                            <span asp-validation-for="address" class="text-danger"></span>
+                        </div> *@
+
+                    </div>
+
+                    <div class="mt-2">
+                        <button type="submit" class="btn btn-primary me-2">@Localization["Save changes"]</button>
+                        <button type="reset" class="btn btn-label-secondary">@Localization["Cancel"]</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_ToastPartial")

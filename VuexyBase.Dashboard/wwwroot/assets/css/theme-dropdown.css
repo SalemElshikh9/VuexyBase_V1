@@ -1,0 +1,88 @@
+/* ========================================
+   Theme Dropdown Styles
+   ======================================== */
+
+/* Theme Dropdown Menu */
+.theme-dropdown-menu {
+    min-width: 160px;
+    padding: 8px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Theme Options */
+.theme-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    color: #6f6b7d;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    margin: 2px 8px;
+}
+
+.theme-option:hover {
+    background-color: #f8f7fa;
+    color: #7367f0;
+}
+
+.theme-option.active {
+    background-color: #7367f0;
+    color: white;
+}
+
+.theme-option.active:hover {
+    background-color: #5f52d5;
+    color: white;
+}
+
+/* Icons */
+.theme-option i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Dark Theme Styles */
+html.dark-style .theme-dropdown-menu {
+    background-color: #2b2c40;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-style .theme-option {
+    color: #b6bee3;
+}
+
+html.dark-style .theme-option:hover {
+    background-color: #3a3d5a;
+    color: #7367f0;
+}
+
+html.dark-style .theme-option.active {
+    background-color: #7367f0;
+    color: white;
+}
+
+html.dark-style .theme-option.active:hover {
+    background-color: #5f52d5;
+    color: white;
+}
+
+/* Animation */
+.theme-dropdown-menu {
+    animation: fadeInDown 0.2s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

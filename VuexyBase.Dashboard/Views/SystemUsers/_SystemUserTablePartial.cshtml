@@ -1,0 +1,161 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Client
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Application.Application.ViewModels.SystemUsers
+@using VuexyBase.Dashboard.ViewModels.User
+
+@model ListResultViewModel<SystemUserViewModel>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+
+    @{
+        List<DashboardStat> stats = new List<DashboardStat>
+	{
+	new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = @Localization["UserNumber"], Value = Model.TotalCount },
+	new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = @Localization["ActiveUsers"], Value = Model.ActiveCount },
+	new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = @Localization["DisabledUsers"], Value = Model.InactiveCount}
+	};
+    }
+
+    <div id="systemusers-stats">
+        @await Html.PartialAsync("_Dashboardstats", stats)
+    </div>
+
+    <div class="col-auto">
+        <button type="button"
+        class="btn btn-sm btn-primary mb-4"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasAddData">
+            <i class="ti ti-plus me-1"></i> @Localization["AddNewSystemUser"]
+        </button>
+    </div>
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table id="SystemUsersTable" class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Creation Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @foreach (var user in Model.Items)
+    {
+        <tr>
+            <td></td>
+            <td>
+                <div class="pe-4">
+                    @if (!string.IsNullOrEmpty(user.Image))
+                    {
+                        <img src="@($"/{user.Image}")" alt="@user.Name" style="max-width: 90px ; min-height:120px" onerror="this.src='/assets/img/avatars/1.png'" />
+                    }
+                    else
+                    {
+                        <img src="/assets/img/avatars/1.png" alt="@user.Name" style="max-width: 90px ; min-height:120px" />
+                    }
+                </div>
+            </td>
+        </tr>
+    }
+
+
+
+<script>
+    // Initialize SystemUsers DataTable using shared module
+    function initSystemUsersDataTable() {
+        // NOTE for teammates:
+        // - Only customize ajaxUrl, extraData (filters), columns, order.
+        // - Keep the shared ServerDataTable.init call the same to standardize behavior.
+        ServerDataTable.init({
+            tableSelector: '#SystemUsersTable',
+            ajaxUrl: '@Url.Action("GetSystemUsers","SystemUsers")',
+            ajaxMethod: 'POST',
+            // Attach extra request params (status filter)
+            extraData: function (d) {
+            },
+            // Map backend response to DataTables format
+            mapResponse: function (json) {
+                return {
+                    draw: json.pagination.draw,
+                    recordsTotal: json.pagination.recordsTotal,
+                    recordsFiltered: json.pagination.recordsFiltered,
+                    data: json.result
+                };
+            },
+            // Module-specific columns (SystemUsers)
+            columns: [
+                {
+                    data: 'image',
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        return data ? `<img src="/${data}" alt="${row.name || ''}" style="max-width: 90px; min-height: 120px" />` : '';
+                    }
+                },
+                { data: 'name' },
+                { data: 'email' },
+                { data: 'phone' },
+                {
+                    data: 'isActive',
+                    render: function (data, type, row) {
+                        var badge = data ? 'badge bg-label-success' : 'badge bg-label-danger';
+                        var text = data ? '@Localization["True"]' : '@Localization["False"]';
+                        return `<a href="javascript:void(0)" id="status-${row.id}" class="${badge}" style="padding:10px 15px!important;cursor:pointer; display:inline-block" onclick="Validation('${row.id}')">${text}</a>`;
+                    }
+                },
+                { data: 'creationDate' },
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        var img = row.image ? `/${row.image}` : '';
+                        return `
+                            <div class="dropdown">
+                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                <div class="dropdown-menu">
+                                                <a class="dropdown-item edit-systemuser-btn" href="javascript:void(0)" data-bs-toggle="offcanvas" data-bs-target="#offcanvasEditData" data-id="${row.id}" data-name="${row.name}" data-email="${row.email}" data-phone="${row.phone}" data-roleId="${row.roleName}" data-image="${img}" >
+                                        <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                    </a>
+                                    <a class="dropdown-item" href="javascript:void(0)" onclick="Delete('${row.id}')">
+                                        <i class="ti ti-trash me-1"></i> @Localization["Delete"]
+                                    </a>
+                                </div>
+                            </div>`;
+                    }
+                }
+            ],
+            order: [[5, 'desc']],
+            fixedHeaderSelector: '#layout-navbar'
+        });
+    }
+
+    // Bind at first load
+    document.addEventListener('DOMContentLoaded', function(){
+        setTimeout(initSystemUsersDataTable, 0);
+    });
+
+   
+
+    // Make functions available for inline onclick
+    window.Validation = Validation;
+    window.Delete = Delete;
+</script>
+

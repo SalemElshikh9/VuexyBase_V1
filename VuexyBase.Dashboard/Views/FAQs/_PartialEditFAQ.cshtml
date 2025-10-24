@@ -1,0 +1,100 @@
+﻿@using VuexyBase.Application.Application.ViewModels.FAQ
+
+
+
+
+@model UpdateFAQViewModel;
+
+<div id="form-edit">
+
+    <form id="Edit-fAQ-form" enctype="multipart/form-data">
+
+
+        <input type="hidden" id="edit-id" name="Id" />
+
+        <div class="mb-3">
+            <label for="edit-question-ar" class="form-label">@Localization["QuestionAr"]</label>
+            <input type="text" class="form-control" id="edit-question-ar" name="QuestionAr" />
+                <span asp-validation-for="QuestionAr"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-answer-ar" class="form-label">@Localization["AnswerAr"]</label>
+            <input type="text" class="form-control" id="edit-answer-ar" name="AnswerAr" />
+            <span asp-validation-for="AnswerAr"></span>
+
+            <div class="mb-3">
+                <label for="edit-question-en" class="form-label"> @Localization["QuestionEn"] </label>
+                <input type="text" class="form-control" id="edit-question-en" name="QuestionEn" />
+                <span asp-validation-for="QuestionEn"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="edit-answer-en" class="form-label">@Localization["AnswerEn"]</label>
+                <input type="text" class="form-control" id="edit-answer-en" name="AnswerEn" />
+                <span asp-validation-for="AnswerEn"></span>
+
+        </div>
+        <button type="submit" class="btn btn-primary">@Localization["save"]</button>
+    </form>
+</div>
+
+<script>
+
+        const editOffcanvas = document.getElementById("offcanvasEditData");
+
+    editOffcanvas.addEventListener("show.bs.offcanvas", function (event) {
+        const button = event.relatedTarget; // The button that triggered it
+
+        if (!button) return;
+
+        const id = button.getAttribute("data-id");
+        const questionAr = button.getAttribute("data-question-ar");
+        const answerAr = button.getAttribute("data-answer-ar");
+        const questionEn = button.getAttribute("data-question-en");
+        const answerEn = button.getAttribute("data-answer-en");
+
+        document.getElementById('edit-id').value = id;
+        document.getElementById('edit-question-ar').value = questionAr;
+        document.getElementById('edit-answer-ar').value = answerAr;
+        document.getElementById('edit-question-en').value = questionEn;
+        document.getElementById('edit-answer-en').value = answerEn;
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("Edit-fAQ-form");
+
+        form.addEventListener("submit", async function (event) {
+
+            // Prevents the browser's default form submission (which would reload the page).
+            event.preventDefault();
+
+            const submitButton = form.querySelector("button[type='submit']");
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Edit", "FAQs")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                reloadTable();
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasEditData'));
+                if (offcanvas) offcanvas.hide();
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    });
+</script>
+

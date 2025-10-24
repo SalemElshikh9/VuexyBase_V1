@@ -1,0 +1,2467 @@
+﻿[
+
+  {
+    "Key": "ForgotPasswordTitle",
+    "LocalizedValue": {
+      "ar": "نسيت كلمة المرور",
+      "en": "Forgot Password"
+    }
+  },
+  {
+    "Key": "ForgotPasswordHeading",
+    "LocalizedValue": {
+      "ar": "نسيت كلمة المرور؟ 🔒",
+      "en": "Forgot your password? 🔒"
+    }
+  },
+  {
+    "Key": "ForgotPasswordSubtitle",
+    "LocalizedValue": {
+      "ar": "أدخل بريدك الإلكتروني وسنرسل لك تعليمات لإعادة تعيين كلمة المرور.",
+      "en": "Enter your email and we'll send instructions to reset it."
+    }
+  },
+  {
+    "Key": "EmailTab",
+    "LocalizedValue": {
+      "ar": "بريد إلكتروني",
+      "en": "Email"
+    }
+  },
+  {
+    "Key": "SmsTab",
+    "LocalizedValue": {
+      "ar": "رسالة نصية",
+      "en": "SMS"
+    }
+  },
+  {
+    "Key": "EnterYourEmail",
+    "LocalizedValue": {
+      "ar": "أدخل الإيميل الخاص بك",
+      "en": "Enter your email"
+    }
+  },
+  {
+    "Key": "SendCodeByEmail",
+    "LocalizedValue": {
+      "ar": "إرسال كود عبر البريد",
+      "en": "Send code via Email"
+    }
+  },
+  {
+    "Key": "PhoneNumber",
+    "LocalizedValue": {
+      "ar": "رقم الجوال",
+      "en": "Phone Number"
+    }
+  },
+  {
+    "Key": "PhonePlaceholder",
+    "LocalizedValue": {
+      "ar": "5XXXXXXXX",
+      "en": "5XXXXXXXX"
+    }
+  },
+  {
+    "Key": "PhoneValidationMessage",
+    "LocalizedValue": {
+      "ar": "أدخل رقم جوال صالح يبدأ بـ 5XXXXXXXX",
+      "en": "Enter a valid phone starting with 5XXXXXXXX"
+    }
+  },
+  {
+    "Key": "SendCodeBySms",
+    "LocalizedValue": {
+      "ar": "إرسال كود عبر الرسائل",
+      "en": "Send code via SMS"
+    }
+  },
+  {
+    "Key": "BackToLogin",
+    "LocalizedValue": {
+      "ar": "العودة إلى تسجيل الدخول",
+      "en": "Back to Login"
+    }
+  },
+  {
+    "Key": "Home",
+    "LocalizedValue": {
+      "ar": "الرئيسية",
+      "en": "Home"
+    }
+  },
+  {
+    "Key": "Email",
+    "LocalizedValue": {
+      "ar": "البريد الإلكتروني",
+      "en": "Email"
+    }
+  },
+  {
+    "Key": "Name",
+    "LocalizedValue": {
+      "ar": "الأسم",
+      "en": "Name"
+    }
+  },
+  {
+    "Key": "Sliders",
+    "LocalizedValue": {
+      "ar": "الشرائح",
+      "en": "Sliders"
+    }
+  },
+  {
+    "Key": "eCommerce",
+    "LocalizedValue": {
+      "ar": "التجارة الإلكترونية",
+      "en": "eCommerce"
+    }
+  },
+  {
+    "Key": "category",
+    "LocalizedValue": {
+      "ar": "الأقسام الرئيسية",
+      "en": "category"
+    }
+  },
+  {
+    "Key": "menuCategory",
+    "LocalizedValue": {
+      "ar": "الأقسام",
+      "en": "category"
+    }
+  },
+  {
+    "Key": "True",
+    "LocalizedValue": {
+      "ar": "مفعل",
+      "en": "true"
+    }
+  },
+  {
+    "Key": "False",
+    "LocalizedValue": {
+      "ar": "غير مفعل",
+      "en": "false"
+    }
+  },
+  {
+    "Key": "Status",
+    "LocalizedValue": {
+      "ar": "الحاله",
+      "en": "Status"
+    }
+  },
+  {
+    "Key": "submit",
+    "LocalizedValue": {
+      "ar": "ارسال",
+      "en": "submit"
+    }
+  },
+  {
+    "Key": "cancel",
+    "LocalizedValue": {
+      "ar": "الغاء",
+      "en": "cancel"
+    }
+  },
+  {
+    "Key": "CreationDate",
+    "LocalizedValue": {
+      "ar": "تاريخ الانشاء",
+      "en": "Creation Date"
+    }
+  },
+  {
+    "Key": "save",
+    "LocalizedValue": {
+      "ar": "حفظ",
+      "en": "save"
+    }
+  },
+  {
+    "Key": "Action",
+    "LocalizedValue": {
+      "ar": "الاجرائات",
+      "en": "Action"
+    }
+  },
+  {
+    "Key": "Delete",
+    "LocalizedValue": {
+      "ar": "حذف",
+      "en": "Delete"
+    }
+  },
+  {
+    "Key": "subcategory",
+    "LocalizedValue": {
+      "ar": "الأقسام الفرعية",
+      "en": "sub category"
+    }
+  },
+  {
+    "Key": "Products",
+    "LocalizedValue": {
+      "ar": "المنتجات",
+      "en": "Products"
+    }
+  },
+  {
+    "Key": "Product list",
+    "LocalizedValue": {
+      "ar": "قائمة المنتجات",
+      "en": "Product list"
+    }
+  },
+  {
+    "Key": "Add Product",
+    "LocalizedValue": {
+      "ar": "إضافة منتج",
+      "en": "Add Product"
+    }
+  },
+  {
+    "Key": "Category List",
+    "LocalizedValue": {
+      "ar": "قائمة التصنيفات",
+      "en": "Category List"
+    }
+  },
+  {
+    "Key": "Order",
+    "LocalizedValue": {
+      "ar": "الطلبات",
+      "en": "Order"
+    }
+  },
+  {
+    "Key": "AddNewCategory",
+    "LocalizedValue": {
+      "ar": "اضافه قسم جديد",
+      "en": "Add New Category"
+    }
+  },
+  {
+    "Key": "Order list",
+    "LocalizedValue": {
+      "ar": "قائمة الطلبات",
+      "en": "Order list"
+    }
+  },
+  {
+    "Key": "Order Details",
+    "LocalizedValue": {
+      "ar": "تفاصيل الطلب",
+      "en": "Order Details"
+    }
+  },
+  {
+    "Key": "Customer",
+    "LocalizedValue": {
+      "ar": "العميل",
+      "en": "Customer"
+    }
+  },
+  {
+    "Key": "All Customers",
+    "LocalizedValue": {
+      "ar": "جميع العملاء",
+      "en": "All Customers"
+    }
+  },
+  {
+    "Key": "Customer Details",
+    "LocalizedValue": {
+      "ar": "تفاصيل العميل",
+      "en": "Customer Details"
+    }
+  },
+  {
+    "Key": "Security",
+    "LocalizedValue": {
+      "ar": "الأمان",
+      "en": "Security"
+    }
+  },
+  {
+    "Key": "Address & Billing",
+    "LocalizedValue": {
+      "ar": "العنوان والفوترة",
+      "en": "Address & Billing"
+    }
+  },
+  {
+    "Key": "Notifications",
+    "LocalizedValue": {
+      "ar": "الإشعارات",
+      "en": "Notifications"
+    }
+  },
+  {
+    "Key": "Referrals",
+    "LocalizedValue": {
+      "ar": "الإحالات",
+      "en": "Referrals"
+    }
+  },
+  {
+    "Key": "Settings",
+    "LocalizedValue": {
+      "ar": "الإعدادات",
+      "en": "Settings"
+    }
+  },
+  {
+    "Key": "Academy",
+    "LocalizedValue": {
+      "ar": "الأكاديمية",
+      "en": "Academy"
+    }
+  },
+  {
+    "Key": "Overview",
+    "LocalizedValue": {
+      "ar": "نظرة عامة",
+      "en": "Overview"
+    }
+  },
+  {
+    "Key": "My Course",
+    "LocalizedValue": {
+      "ar": "كورساتي",
+      "en": "My Course"
+    }
+  },
+  {
+    "Key": "Course Details",
+    "LocalizedValue": {
+      "ar": "تفاصيل الدورة",
+      "en": "Course Details"
+    }
+  },
+  {
+    "Key": "Logistics",
+    "LocalizedValue": {
+      "ar": "الخدمات اللوجستية",
+      "en": "Logistics"
+    }
+  },
+  {
+    "Key": "Fleet",
+    "LocalizedValue": {
+      "ar": "الأسطول",
+      "en": "Fleet"
+    }
+  },
+  {
+    "Key": "Invoice",
+    "LocalizedValue": {
+      "ar": "الفاتورة",
+      "en": "Invoice"
+    }
+  },
+  {
+    "Key": "List",
+    "LocalizedValue": {
+      "ar": "القائمة",
+      "en": "List"
+    }
+  },
+  {
+    "Key": "Preview",
+    "LocalizedValue": {
+      "ar": "معاينة",
+      "en": "Preview"
+    }
+  },
+  {
+    "Key": "Edit",
+    "LocalizedValue": {
+      "ar": "تعديل",
+      "en": "Edit"
+    }
+  },
+  {
+    "Key": "Add",
+    "LocalizedValue": {
+      "ar": "إضافة",
+      "en": "Add"
+    }
+  },
+  {
+    "Key": "Users",
+    "LocalizedValue": {
+      "ar": "المستخدمين",
+      "en": "Users"
+    }
+  },
+  {
+    "Key": "View",
+    "LocalizedValue": {
+      "ar": "عرض",
+      "en": "View"
+    }
+  },
+  {
+    "Key": "Profile",
+    "LocalizedValue": {
+      "ar": "الملف الشخصي",
+      "en": "Profile"
+    }
+  },
+  {
+    "Key": "Connections",
+    "LocalizedValue": {
+      "ar": "الاتصالات",
+      "en": "Connections"
+    }
+  },
+  {
+    "Key": "Roles & Permissions",
+    "LocalizedValue": {
+      "ar": "الأدوار والصلاحيات",
+      "en": "Roles & Permissions"
+    }
+  },
+  {
+    "Key": "Roles",
+    "LocalizedValue": {
+      "ar": "الأدوار",
+      "en": "Roles"
+    }
+  },
+  {
+    "Key": "Permission",
+    "LocalizedValue": {
+      "ar": "الصلاحية",
+      "en": "Permission"
+    }
+  },
+  {
+    "Key": "Dashboard",
+    "LocalizedValue": {
+      "ar": "لوحة التحكم",
+      "en": "Dashboard"
+    }
+  },
+  {
+    "Key": "Logout",
+    "LocalizedValue": {
+      "ar": "تسجيل الخروج",
+      "en": "Log Out"
+    }
+  },
+  {
+    "Key": "AddNewSubCategory",
+    "LocalizedValue": {
+      "ar": "أضافة قسم فرعي ",
+      "en": "AddNewSubCategory"
+    }
+  },
+  {
+    "Key": "CategoriesNumber",
+    "LocalizedValue": {
+      "ar": "عدد الأقسام",
+      "en": "Categories Number"
+    }
+  },
+  {
+    "Key": "ActiveCategories",
+    "LocalizedValue": {
+      "ar": "الأقسام المفعلة ",
+      "en": "Active Categories"
+    }
+  },
+  {
+    "Key": "DisabledCategories",
+    "LocalizedValue": {
+      "ar": "الأقسام  غير المفعلة ",
+      "en": "Disabled Categories"
+    }
+  },
+  {
+    "Key": "AddNewMusule",
+    "LocalizedValue": {
+      "ar": "إضافة عضلة جديدة",
+      "en": "Add New Muscle"
+    }
+  },
+  {
+    "Key": "MuscleGroups",
+    "LocalizedValue": {
+      "ar": "مجموعة العضلات",
+      "en": "Muscle Groups"
+    }
+  },
+  {
+    "Key": "Duration",
+    "LocalizedValue": {
+      "ar": "المدة",
+      "en": "Duration"
+    }
+  },
+  {
+    "Key": "DescriptionEn",
+    "LocalizedValue": {
+      "ar": "الوصف (بالإنجليزية)",
+      "en": "Description (EN)"
+    }
+  },
+  {
+    "Key": "DescriptionAr",
+    "LocalizedValue": {
+      "ar": "الوصف (بالعربية)",
+      "en": "Description (AR)"
+    }
+  },
+  {
+    "Key": "NameEn",
+    "LocalizedValue": {
+      "ar": "الاسم (بالإنجليزية)",
+      "en": "Name (EN)"
+    }
+  },
+  {
+    "Key": "NameAr",
+    "LocalizedValue": {
+      "ar": "الاسم (بالعربية)",
+      "en": "Name (AR)"
+    }
+  },
+  {
+    "Key": "DisabledPackage",
+    "LocalizedValue": {
+      "ar": "الباقات المعطلة",
+      "en": "Disabled Packages"
+    }
+  },
+  {
+    "Key": "ActivePackage",
+    "LocalizedValue": {
+      "ar": "الباقات المفعلة",
+      "en": "Active Packages"
+    }
+  },
+  {
+    "Key": "TrainingPackageNumber",
+    "LocalizedValue": {
+      "ar": "عدد الباقات التدريبية",
+      "en": "Training Package Number"
+    }
+  },
+  {
+    "Key": "DisabledMuscles",
+    "LocalizedValue": {
+      "ar": "العضلات المعطلة",
+      "en": "Disabled Muscles"
+    }
+  },
+  {
+    "Key": "ActiveMuscles",
+    "LocalizedValue": {
+      "ar": "العضلات المفعلة",
+      "en": "Active Muscles"
+    }
+  },
+  {
+    "Key": "MuscleNumber",
+    "LocalizedValue": {
+      "ar": "عدد العضلات",
+      "en": "Muscle Number"
+    }
+  },
+  {
+    "Key": "DisabledNationalities",
+    "LocalizedValue": {
+      "ar": "الجنسيات المعطلة",
+      "en": "Disabled Nationalities"
+    }
+  },
+  {
+    "Key": "ActiveNationalities",
+    "LocalizedValue": {
+      "ar": "الجنسيات المفعلة",
+      "en": "Active Nationalities"
+    }
+  },
+  {
+    "Key": "NationalityNumber",
+    "LocalizedValue": {
+      "ar": "عدد الجنسيات",
+      "en": "Nationality Number"
+    }
+  },
+  {
+    "Key": "Image",
+    "LocalizedValue": {
+      "ar": "الصورة",
+      "en": "Image"
+    }
+  },
+  {
+    "Key": "AddNewMuscle",
+    "LocalizedValue": {
+      "ar": "إضافة عضلة جديدة",
+      "en": "Add New Muscle"
+    }
+  },
+  {
+    "Key": "AddNewPackage",
+    "LocalizedValue": {
+      "ar": "إضافة باقة جديدة",
+      "en": "Add New Package"
+    }
+  },
+  {
+    "Key": "AddNewNationality",
+    "LocalizedValue": {
+      "ar": "إضافة جنسية جديدة",
+      "en": "Add New Nationality"
+    }
+  },
+  {
+    "Key": "TrainingPackages",
+    "LocalizedValue": {
+      "ar": "الباقات التدريبية",
+      "en": "Training Packages"
+    }
+  },
+  {
+    "Key": "Nationalities",
+    "LocalizedValue": {
+      "ar": "الجنسيات",
+      "en": "Nationalities"
+    }
+  },
+  {
+    "Key": "Add New Role",
+    "LocalizedValue": {
+      "ar": "أضافة صلاحية جديدة",
+      "en": "Add New Role"
+    }
+  },
+  {
+    "Key": "Roles",
+    "LocalizedValue": {
+      "ar": "صلاحيات النظام",
+      "en": "Roles"
+    }
+  },
+  {
+    "Key": "Save Changes",
+    "LocalizedValue": {
+      "ar": "حفظ",
+      "en": "Save Changes"
+    }
+  },
+  {
+    "Key": "Cancel",
+    "LocalizedValue": {
+      "ar": "رجوع",
+      "en": "Cancel"
+    }
+  },
+  {
+    "Key": "SystemRole",
+    "LocalizedValue": {
+      "ar": "صلاحيات النظام",
+      "en": "SystemRole"
+    }
+  },
+  {
+    "Key": "SystemUsers",
+    "LocalizedValue": {
+      "ar": "أدمن التطبيق",
+      "en": "SystemUsers"
+    }
+  },
+  {
+    "Key": "AddNewSystemUser",
+    "LocalizedValue": {
+      "ar": "أضافة مستخدم جديد",
+      "en": "Add New System User"
+    }
+  },
+  {
+    "Key": "UserNumber",
+    "LocalizedValue": {
+      "ar": "عدد المستخدمين",
+      "en": "Users Number"
+    }
+  },
+  {
+    "Key": "DisabledUsers",
+    "LocalizedValue": {
+      "ar": " المستخدمين غير المفعلين",
+      "en": "Disabled Users"
+    }
+  },
+  {
+    "Key": "ActiveUsers",
+    "LocalizedValue": {
+      "ar": " المستخدمين  المفعلين",
+      "en": "Active Users"
+    }
+  },
+  {
+    "Key": "All",
+    "LocalizedValue": {
+      "ar": "الكل",
+      "en": "All"
+    }
+  },
+  {
+    "Key": "Active",
+    "LocalizedValue": {
+      "ar": "مفعل",
+      "en": "Active"
+    }
+  },
+  {
+    "Key": "Disabled",
+    "LocalizedValue": {
+      "ar": "غير مفعل",
+      "en": "Disabled"
+    }
+
+  },
+  {
+    "Key": "DisabledFAQs",
+    "LocalizedValue": {
+      "ar": "الأسئلة الشائعة المعطّلة",
+      "en": "Disabled FAQs"
+    }
+  },
+  {
+    "Key": "ActiveFAQs",
+    "LocalizedValue": {
+      "ar": "الأسئلة الشائعة المفعّلة",
+      "en": "Active FAQs"
+    }
+  },
+  {
+    "Key": "FAQsNumber",
+    "LocalizedValue": {
+      "ar": "عدد الأسئلة الشائعة",
+      "en": "FAQs Number"
+    }
+  },
+  {
+    "Key": "Setting",
+    "LocalizedValue": {
+      "ar": "الإعدادات",
+      "en": "Setting"
+    }
+  },
+  {
+    "Key": "StaticPages",
+    "LocalizedValue": {
+      "ar": "الصفحات الثابتة",
+      "en": "Static Pages"
+    }
+  },
+  {
+    "Key": "FAQs",
+    "LocalizedValue": {
+      "ar": "الأسئلة الشائعة",
+      "en": "FAQs"
+    }
+  },
+  {
+    "Key": "AddNewFAQ",
+    "LocalizedValue": {
+      "ar": "إضافة سؤال شائع جديد",
+      "en": "Add New FAQ"
+    }
+  },
+  {
+    "Key": "Date",
+    "LocalizedValue": {
+      "ar": "التاريخ",
+      "en": "Date"
+    }
+  },
+  {
+    "Key": "Message",
+    "LocalizedValue": {
+      "ar": "الرسالة",
+      "en": "Message"
+    }
+  },
+  {
+    "Key": "CountUsers",
+    "LocalizedValue": {
+      "ar": "عدد المستخدمين",
+      "en": "Users Count"
+    }
+  },
+  {
+    "Key": "SendNewNotification",
+    "LocalizedValue": {
+      "ar": "إرسال إشعار جديد",
+      "en": "Send New Notification"
+    }
+  },
+  {
+    "Key": "Search",
+    "LocalizedValue": {
+      "ar": "بحث",
+      "en": "Search"
+    }
+  },
+  {
+    "Key": "PhoneNumber",
+    "LocalizedValue": {
+      "ar": "رقم الهاتف",
+      "en": "Phone Number"
+    }
+  },
+  {
+    "Key": "ContactEmail",
+    "LocalizedValue": {
+      "ar": "البريد الإلكتروني",
+      "en": "Email"
+    }
+  },
+  {
+    "Key": "Address",
+    "LocalizedValue": {
+      "ar": "العنوان",
+      "en": "Address"
+    }
+  },
+  {
+    "Key": "SenderName",
+    "LocalizedValue": {
+      "ar": "اسم المرسل",
+      "en": "Sender Name"
+    }
+  },
+  {
+    "Key": "ContactDetails",
+    "LocalizedValue": {
+      "ar": "بيانات التواصل",
+      "en": "Contact Details"
+    }
+  },
+  {
+    "Key": "SenderInfo",
+    "LocalizedValue": {
+      "ar": "معلومات المرسل",
+      "en": "Sender Info"
+    }
+  },
+  {
+    "Key": "UpdateAppInfo",
+    "LocalizedValue": {
+      "ar": "تحديث معلومات التطبيق",
+      "en": "Update App Info"
+    }
+  },
+  {
+    "Key": "AboutUsAr",
+    "LocalizedValue": {
+      "ar": "من نحن (عربي)",
+      "en": "About Us (Ar)"
+    }
+  },
+  {
+    "Key": "AboutUsEn",
+    "LocalizedValue": {
+      "ar": "من نحن (إنجليزي)",
+      "en": "About Us (En)"
+    }
+  },
+  {
+    "Key": "TermsAndConditionsAr",
+    "LocalizedValue": {
+      "ar": "الشروط والأحكام (عربي)",
+      "en": "Terms and Conditions (Ar)"
+    }
+  },
+  {
+    "Key": "TermsAndConditionsEn",
+    "LocalizedValue": {
+      "ar": "الشروط والأحكام (إنجليزي)",
+      "en": "Terms and Conditions (En)"
+    }
+  },
+  {
+    "Key": "PrivacyPolicyAr",
+    "LocalizedValue": {
+      "ar": "سياسة الخصوصية (عربي)",
+      "en": "Privacy Policy (Ar)"
+    }
+  },
+  {
+    "Key": "PrivacyPolicyEn",
+    "LocalizedValue": {
+      "ar": "سياسة الخصوصية (إنجليزي)",
+      "en": "Privacy Policy (En)"
+    }
+  },
+  {
+    "Key": "CancellationPolicyAr",
+    "LocalizedValue": {
+      "ar": "سياسة الإلغاء (عربي)",
+      "en": "Cancellation Policy (Ar)"
+    }
+  },
+  {
+    "Key": "CancellationPolicyEn",
+    "LocalizedValue": {
+      "ar": "سياسة الإلغاء (إنجليزي)",
+      "en": "Cancellation Policy (En)"
+    }
+  },
+  {
+    "Key": "Send",
+    "LocalizedValue": {
+      "ar": "إرسال",
+      "en": "Send"
+    }
+  },
+  {
+    "Key": "View all notifications",
+    "LocalizedValue": {
+      "ar": "إظهار كل الأشعارات",
+      "en": "View all notifications"
+    }
+  },
+  {
+    "Key": "Read",
+    "LocalizedValue": {
+      "ar": "المقرؤة",
+      "en": "Read"
+    }
+  },
+  {
+    "Key": "Unread",
+    "LocalizedValue": {
+      "ar": "الغير المقرؤة",
+      "en": "Unread"
+    }
+  },
+  {
+    "Key": "AllNotifications",
+    "LocalizedValue": {
+      "ar": " كل الأشعارات",
+      "en": "AllNotifications"
+    }
+  },
+  {
+    "Key": "FinancialTransactions",
+    "LocalizedValue": {
+      "ar": "المعاملات المالية",
+      "en": "Financial Transactions"
+    }
+  },
+  {
+    "Key": "TransferRequests",
+    "LocalizedValue": {
+      "ar": "طلبات التحويل",
+      "en": "Transfer Requests"
+    }
+  },
+  {
+    "Key": "FinishedRequests",
+    "LocalizedValue": {
+      "ar": "الطلبات المنتهية",
+      "en": "Finished Requests"
+    }
+  },
+  {
+    "Key": "AmountDue",
+    "LocalizedValue": {
+      "ar": "المبلغ المستحق",
+      "en": "Amount Due"
+    }
+  },
+  {
+    "Key": "AppTax",
+    "LocalizedValue": {
+      "ar": "ضريبة التطبيق",
+      "en": "App Tax"
+    }
+  },
+  {
+    "Key": "Total",
+    "LocalizedValue": {
+      "ar": "الإجمالي",
+      "en": "Total"
+    }
+  },
+  {
+    "Key": "ProviderName",
+    "LocalizedValue": {
+      "ar": "اسم المزود",
+      "en": "Provider Name"
+    }
+  },
+  {
+    "Key": "Status",
+    "LocalizedValue": {
+      "ar": "الحالة",
+      "en": "Status"
+    }
+  },
+  {
+    "Key": "ReceiptImage",
+    "LocalizedValue": {
+      "ar": "صورة الإيصال",
+      "en": "Receipt Image"
+    }
+  },
+  {
+    "Key": "RejectReasone",
+    "LocalizedValue": {
+      "ar": "سبب الرفض",
+      "en": "Rejection Reason"
+    }
+  },
+  {
+    "Key": "TotalRequests",
+    "LocalizedValue": {
+      "ar": "إجمالي الطلبات",
+      "en": "Total Requests"
+    }
+  },
+  {
+    "Key": "AcceptedRequest",
+    "LocalizedValue": {
+      "ar": "الطلبات المقبولة",
+      "en": "Accepted Requests"
+    }
+  },
+  {
+    "Key": "RejectedRequest",
+    "LocalizedValue": {
+      "ar": "الطلبات المرفوضة",
+      "en": "Rejected Requests"
+    }
+  },
+  {
+    "Key": "Rejected",
+    "LocalizedValue": {
+      "ar": "مرفوض",
+      "en": "Rejected"
+    }
+  },
+  {
+    "Key": "Accepted",
+    "LocalizedValue": {
+      "ar": "مقبول",
+      "en": "Accepted"
+    }
+  },
+  {
+    "Key": "All",
+    "LocalizedValue": {
+      "ar": "الإجمالي",
+      "en": "All"
+    }
+  },
+  {
+    "Key": "NoFinishedRecords",
+    "LocalizedValue": {
+      "ar": "لا توجد سجلات منتهية",
+      "en": "No finished records"
+    }
+  },
+  {
+    "Key": "Reject",
+    "LocalizedValue": {
+      "ar": "رفض",
+      "en": "Reject"
+    }
+  },
+  {
+    "Key": "Accept",
+    "LocalizedValue": {
+      "ar": "قبول",
+      "en": "Accept"
+    }
+  },
+  {
+    "Key": "NoNewRequests",
+    "LocalizedValue": {
+      "ar": "لا توجد طلبات جديدة",
+      "en": "No new requests"
+    }
+  },
+  {
+    "Key": "ConfirmAcceptance",
+    "LocalizedValue": {
+      "ar": "تأكيد القبول",
+      "en": "Confirm Acceptance"
+    }
+  },
+  {
+    "Key": "Cancel",
+    "LocalizedValue": {
+      "ar": "إلغاء",
+      "en": "Cancel"
+    }
+  },
+  {
+    "Key": "Close",
+    "LocalizedValue": {
+      "ar": "إغلاق",
+      "en": "Close"
+    }
+  },
+  {
+    "Key": "UploadTransferReceipt",
+    "LocalizedValue": {
+      "ar": "رفع صورة الحوالة",
+      "en": "Upload Transfer Receipt"
+    }
+  },
+  {
+    "Key": "Edit Role",
+    "LocalizedValue": {
+      "ar": "تعديل صلاحية",
+      "en": "Edit Role"
+    }
+  },
+  {
+    "Key": "Total users",
+    "LocalizedValue": {
+      "ar": "عدد المستخدمين",
+      "en": "Total users"
+    }
+  },
+  {
+    "Key": "Log Out",
+    "LocalizedValue": {
+      "ar": "تسجيل الخروج",
+      "en": "Log Out"
+    }
+  },
+  {
+    "Key": "My Profile",
+    "LocalizedValue": {
+      "ar": "ملفي الشخصي",
+      "en": "My Profile"
+    }
+  },
+  {
+    "Key": "Account Settings",
+    "LocalizedValue": {
+      "ar": "إعدادات الحساب",
+      "en": "Account Settings"
+    }
+  },
+  {
+    "Key": "Account",
+    "LocalizedValue": {
+      "ar": "الحساب",
+      "en": "Account"
+    }
+  },
+  {
+    "Key": "Security",
+    "LocalizedValue": {
+      "ar": "الأمان",
+      "en": "Security"
+    }
+  },
+  {
+    "Key": "Profile Details",
+    "LocalizedValue": {
+      "ar": "تفاصيل الملف الشخصي",
+      "en": "Profile Details"
+    }
+  },
+  {
+    "Key": "Upload new photo",
+    "LocalizedValue": {
+      "ar": "أضافة صورة جديدة",
+      "en": "Upload new photo"
+    }
+  },
+  {
+    "Key": "Save changes",
+    "LocalizedValue": {
+      "ar": "حفظ التغييرات",
+      "en": "Save changes"
+    }
+  },
+  {
+    "Key": "Change Password",
+    "LocalizedValue": {
+      "ar": "تغيير الرقم السري",
+      "en": "Change Password"
+    }
+  },
+  {
+    "Key": "Password Requirements:",
+    "LocalizedValue": {
+      "ar": "متطلبات الرقم السري :",
+      "en": "Password Requirements:"
+    }
+  },
+  {
+    "Key": "Minimum 6 characters long",
+    "LocalizedValue": {
+      "ar": "علي الأقل يتكون من 6 حروف",
+      "en": "Minimum 6 characters long"
+    }
+  },
+  {
+    "Key": "At least one lowercase letter",
+    "LocalizedValue": {
+      "ar": "على الأقل حرف صغير واحد",
+      "en": "At least one lowercase letter"
+    }
+  },
+  {
+    "Key": "At least one number or whitespace character",
+    "LocalizedValue": {
+      "ar": "على الأقل رقم واحد أو مسافة فارغة",
+      "en": "At least one number or whitespace character"
+    }
+  },
+  {
+    "Key": "AddCity",
+    "LocalizedValue": {
+      "ar": "أضافة مدينة",
+      "en": "AddCity"
+    }
+  },
+  {
+    "Key": "Cities",
+    "LocalizedValue": {
+      "ar": "المدن",
+      "en": "Cities"
+    }
+  },
+  {
+    "Key": "DisabledCities",
+    "LocalizedValue": {
+      "ar": "المدن غير المفعلة",
+      "en": "DisabledCities"
+    }
+  },
+  {
+    "Key": "ActiveCities",
+    "LocalizedValue": {
+      "ar": "المدن المفعلة",
+      "en": "ActiveCities"
+    }
+  },
+
+  {
+    "Key": "CitiesNumber",
+    "LocalizedValue": {
+      "ar": "عدد المدن",
+      "en": "CitiesNumber"
+    }
+  },
+
+
+  {
+    "Key": "AddNewSlider",
+    "LocalizedValue": {
+      "ar": "إضافة إعلان جديد",
+      "en": "Add New Slider"
+    }
+  },
+  {
+    "Key": "AddSlider",
+    "LocalizedValue": {
+      "ar": "إضافة إعلان",
+      "en": "Add Slider"
+    }
+  },
+  {
+    "Key": "EditSlider",
+    "LocalizedValue": {
+      "ar": "تعديل الإعلان",
+      "en": "Edit Slider"
+    }
+  },
+  {
+    "Key": "SliderNumber",
+    "LocalizedValue": {
+      "ar": "رقم الإعلان",
+      "en": "Slider Number"
+    }
+  },
+  {
+    "Key": "ActiveSliders",
+    "LocalizedValue": {
+      "ar": "الإعلانات النشطة",
+      "en": "Active Sliders"
+    }
+  },
+  {
+    "Key": "DisabledSliders",
+    "LocalizedValue": {
+      "ar": "الإعلانات المعطلة",
+      "en": "Disabled Sliders"
+    }
+  },
+  {
+    "Key": "ExpirationDate",
+    "LocalizedValue": {
+      "ar": "تاريخ الانتهاء",
+      "en": "Expiration Date"
+    }
+  },
+  {
+    "Key": "Send",
+    "LocalizedValue": {
+      "ar": "إرسال",
+      "en": "Send"
+    }
+  },
+  {
+    "Key": "UsersList",
+    "LocalizedValue": {
+      "ar": "قائمة المستخدمين",
+      "en": "Users List"
+    }
+  },
+  {
+    "Key": "ProvidersList",
+    "LocalizedValue": {
+      "ar": "قائمة مقدمين الخدمة",
+      "en": "Providers List"
+    }
+  },
+  {
+    "Key": "NotificationText",
+    "LocalizedValue": {
+      "ar": "نص الإشعار",
+      "en": "Notification Text"
+    }
+  },
+  {
+    "Key": "WriteTextHere",
+    "LocalizedValue": {
+      "ar": "اكتب النص هنا",
+      "en": "Write text here"
+    }
+  },
+  {
+    "Key": "EnterYourEmail",
+    "LocalizedValue": {
+      "ar": "أدخل بريدك الإلكتروني",
+      "en": "Enter your email"
+    }
+  },
+  {
+    "Key": "Email",
+    "LocalizedValue": {
+      "ar": "البريد الإلكتروني",
+      "en": "Email"
+    }
+  },
+  {
+    "Key": "SigninMessage",
+    "LocalizedValue": {
+      "ar": "من فضلك سجّل الدخول إلى حسابك وابدأ المغامرة",
+      "en": "Please sign-in to your account and start the adventure"
+    }
+  },
+  {
+    "Key": "WelcomeToAwamerAlshabaka",
+    "LocalizedValue": {
+      "ar": "مرحبًا بك في أوامر الشبكة 👋",
+      "en": "Welcome to Awamer Alshabaka 👋"
+    }
+  },
+  {
+    "Key": "InvalidEmail",
+    "LocalizedValue": {
+      "ar": "من فضلك أدخل بريدًا إلكترونيًا صالحًا.",
+      "en": "Please enter a valid email address."
+    }
+  },
+  {
+    "Key": "Password",
+    "LocalizedValue": {
+      "ar": "كلمة المرور",
+      "en": "Password"
+    }
+  },
+  {
+    "Key": "ForgotPassword",
+    "LocalizedValue": {
+      "ar": "هل نسيت كلمة المرور؟",
+      "en": "Forgot Password?"
+    }
+  },
+  {
+    "Key": "PasswordMinLength",
+    "LocalizedValue": {
+      "ar": "يجب أن تكون كلمة المرور 6 أحرف على الأقل.",
+      "en": "Password must be at least 6 characters long."
+    }
+  },
+  {
+    "Key": "RememberMe",
+    "LocalizedValue": {
+      "ar": "تذكرني",
+      "en": "Remember Me"
+    }
+  },
+  {
+    "Key": "SignIn",
+    "LocalizedValue": {
+      "ar": "تسجيل الدخول",
+      "en": "Sign in"
+    }
+  },
+  {
+    "Key": "Administrator Access",
+    "LocalizedValue": {
+      "ar": "صلاحيات الأدمن",
+      "en": "Administrator Access"
+    }
+  },
+  {
+    "Key": "Select All",
+    "LocalizedValue": {
+      "ar": "تحديد الكل",
+      "en": "Select All"
+    }
+  },
+
+  {
+    "Key": "QuestionsNumber",
+    "LocalizedValue": {
+      "ar": "عدد الأسئلة",
+      "en": "Questions Number"
+    }
+  },
+  {
+    "Key": "ActiveQuestions",
+    "LocalizedValue": {
+      "ar": "الأسئلة النشطة",
+      "en": "Active Questions"
+    }
+  },
+  {
+    "Key": "DisabledQuestions",
+    "LocalizedValue": {
+      "ar": "الأسئلة المعطّلة",
+      "en": "Disabled Questions"
+    }
+  },
+
+  {
+    "Key": "NameAr",
+    "LocalizedValue": {
+      "ar": "الإسم بالعربية",
+      "en": "Arabic Name"
+    }
+  },
+  {
+    "Key": "NameEn",
+    "LocalizedValue": {
+      "ar": "الإسم بالانجليزية ",
+      "en": "English Name "
+    }
+  },
+  {
+    "Key": "AddQuestion",
+    "LocalizedValue": {
+      "ar": "إضافة سؤال",
+      "en": "Add Question"
+    }
+  },
+  {
+    "Key": "HealthQuestions",
+    "LocalizedValue": {
+      "ar": "الأسئلة الصحية",
+      "en": "Health Questions"
+    }
+  },
+  {
+    "Key": "AddQuestion",
+    "LocalizedValue": {
+      "ar": "إضافة سؤال",
+      "en": "Add Question"
+    }
+  },
+  {
+    "Key": "AddNewHealthQuestion",
+    "LocalizedValue": {
+      "ar": "إضافة سؤال صحي جديد",
+      "en": "Add New Health Question"
+    }
+  },
+  {
+    "Key": "AddUser",
+    "LocalizedValue": {
+      "ar": "إضافة مستخدم",
+      "en": "Add User"
+    }
+  },
+  {
+    "Key": "EditUser",
+    "LocalizedValue": {
+      "ar": "تعديل مستخدم",
+      "en": "Edit User"
+    }
+  },
+  {
+    "Key": "AddNewUser",
+    "LocalizedValue": {
+      "ar": "إضافة مستخدم جديد",
+      "en": "Add New User"
+    }
+  },
+
+  {
+    "Key": "UsersList",
+    "LocalizedValue": {
+      "ar": "قائمة المستخدمين",
+      "en": "Users List"
+    }
+  },
+  {
+    "Key": "NameArRequired",
+    "LocalizedValue": {
+      "ar": "قائمة المستخدمين",
+      "en": "NameArRequired"
+    }
+  },
+  {
+    "Key": "Disabled Category",
+    "LocalizedValue": {
+      "ar": "الأقسام غير المفعلة",
+      "en": "Disabled Category"
+    }
+  },
+  {
+    "Key": "Active Category",
+    "LocalizedValue": {
+      "ar": "الأقسام المفعلة",
+      "en": "Active Category"
+    }
+  },
+  {
+    "Key": "Category Number",
+    "LocalizedValue": {
+      "ar": "عدد الأقسام",
+      "en": "Category Number"
+    }
+  },
+  {
+    "Key": "DisabledSubCategories",
+    "LocalizedValue": {
+      "ar": "الأقسام الفرعية غير المفعلة",
+      "en": "Disabled SubCategories"
+    }
+  },
+  {
+    "Key": "ActiveSubCategories",
+    "LocalizedValue": {
+      "ar": "الأقسام الفرعية المفعلة",
+      "en": "Active SubCategories"
+    }
+  },
+  {
+    "Key": "SubCategoriesNumber",
+    "LocalizedValue": {
+      "ar": "عدد الأقسام الفرعية",
+      "en": "SubCategories Number"
+    }
+  },
+  {
+    "Key": "Inactive",
+    "LocalizedValue": {
+      "ar": "غير نشط",
+      "en": "Inactive"
+    }
+  },
+  {
+    "Key": "ConfirmStatusChange",
+    "LocalizedValue": {
+      "ar": "تأكيد تغيير الحالة",
+      "en": "Confirm Status Change"
+    }
+  },
+  {
+    "Key": "DoYouWantToDeactivate",
+    "LocalizedValue": {
+      "ar": "هل تريد إلغاء التفعيل؟",
+      "en": "Do you want to deactivate?"
+    }
+  },
+  {
+    "Key": "DoYouWantToActivate",
+    "LocalizedValue": {
+      "ar": "هل تريد التفعيل؟",
+      "en": "Do you want to activate?"
+    }
+  },
+  {
+    "Key": "Yes",
+    "LocalizedValue": {
+      "ar": "نعم",
+      "en": "Yes"
+    }
+  },
+  {
+    "Key": "Processing",
+    "LocalizedValue": {
+      "ar": "جاري المعالجة...",
+      "en": "Processing..."
+    }
+  },
+  {
+    "Key": "ShowEntries",
+    "LocalizedValue": {
+      "ar": "عرض _MENU_ إدخال",
+      "en": "Show _MENU_ entries"
+    }
+  },
+  {
+    "Key": "NoRecordsFound",
+    "LocalizedValue": {
+      "ar": "لم يتم العثور على سجلات",
+      "en": "No records found"
+    }
+  },
+  {
+    "Key": "ShowingEntries",
+    "LocalizedValue": {
+      "ar": "عرض _START_ إلى _END_ من _TOTAL_ إدخال",
+      "en": "Showing _START_ to _END_ of _TOTAL_ entries"
+    }
+  },
+  {
+    "Key": "ShowingEntriesEmpty",
+    "LocalizedValue": {
+      "ar": "عرض 0 إلى 0 من 0 إدخال",
+      "en": "Showing 0 to 0 of 0 entries"
+    }
+  },
+  {
+    "Key": "FilteredFrom",
+    "LocalizedValue": {
+      "ar": "(منتقاة من _MAX_ إجمالي)",
+      "en": "(filtered from _MAX_ total entries)"
+    }
+  },
+  {
+    "Key": "Search",
+    "LocalizedValue": {
+      "ar": "بحث:",
+      "en": "Search:"
+    }
+  },
+  {
+    "Key": "Loading",
+    "LocalizedValue": {
+      "ar": "جاري التحميل...",
+      "en": "Loading..."
+    }
+  },
+  {
+    "Key": "First",
+    "LocalizedValue": {
+      "ar": "الأول",
+      "en": "First"
+    }
+  },
+  {
+    "Key": "Last",
+    "LocalizedValue": {
+      "ar": "الأخير",
+      "en": "Last"
+    }
+  },
+  {
+    "Key": "Next",
+    "LocalizedValue": {
+      "ar": "التالي",
+      "en": "Next"
+    }
+  },
+  {
+    "Key": "Previous",
+    "LocalizedValue": {
+      "ar": "السابق",
+      "en": "Previous"
+    }
+  },
+  {
+    "Key": "DataLoadError",
+    "LocalizedValue": {
+      "ar": "خطأ في تحميل البيانات",
+      "en": "Data load error"
+    }
+  },
+  {
+    "Key": "FailedToLoadContent",
+    "LocalizedValue": {
+      "ar": "فشل في تحميل المحتوى",
+      "en": "Failed to load content"
+    }
+  },
+  {
+    "Key": "DeleteWarning",
+    "LocalizedValue": {
+      "ar": "هل أنت متأكد؟",
+      "en": "Are you sure?"
+    }
+  },
+  {
+    "Key": "PleaseSelectValidImage",
+    "LocalizedValue": {
+      "ar": "يرجى اختيار صورة صالحة",
+      "en": "Please select a valid image"
+    }
+  },
+  {
+    "Key": "ImageSizeTooLarge",
+    "LocalizedValue": {
+      "ar": "حجم الصورة كبير جداً",
+      "en": "Image size too large"
+    }
+  },
+  {
+    "Key": "Close",
+    "LocalizedValue": {
+      "ar": "إغلاق",
+      "en": "Close"
+    }
+  },
+  {
+    "Key": "OpenInNewTab",
+    "LocalizedValue": {
+      "ar": "فتح في تبويب جديد",
+      "en": "Open in new tab"
+    }
+  },
+  {
+    "Key": "Details",
+    "LocalizedValue": {
+      "ar": "تفاصيل",
+      "en": "Details"
+    }
+  },
+  {
+    "Key": "CurrentImage",
+    "LocalizedValue": {
+      "ar": "الصورة الحالية",
+      "en": "Current Image"
+    }
+  },
+  {
+    "Key": "EditCategory",
+    "LocalizedValue": {
+      "ar": "تعديل القسم",
+      "en": "Edit Category"
+    }
+  },
+  {
+    "Key": "Status_Pending",
+    "LocalizedValue": {
+      "ar": "في الانتظار",
+      "en": "Pending"
+    }
+  },
+  {
+    "Key": "Status_Approved",
+    "LocalizedValue": {
+      "ar": "موافق عليه",
+      "en": "Approved"
+    }
+  },
+  {
+    "Key": "Status_Rejected",
+    "LocalizedValue": {
+      "ar": "مرفوض",
+      "en": "Rejected"
+    }
+  },
+  {
+    "Key": "Status_Unknown",
+    "LocalizedValue": {
+      "ar": "غير معروف",
+      "en": "Unknown"
+    }
+  },
+  {
+    "Key": "ConfirmCycleStatus",
+    "LocalizedValue": {
+      "ar": "تأكيد حالة الدورة",
+      "en": "Confirm Cycle Status"
+    }
+  },
+  {
+    "Key": "InvalidFileExtension",
+    "LocalizedValue": {
+      "ar": "امتداد الملف غير صالح",
+      "en": "Invalid file extension"
+    }
+  },
+  {
+    "Key": "FileSizeTooLarge",
+    "LocalizedValue": {
+      "ar": "حجم الملف كبير جداً",
+      "en": "File size too large"
+    }
+  },
+  {
+    "Key": "InvalidFileName",
+    "LocalizedValue": {
+      "ar": "اسم الملف غير صالح",
+      "en": "Invalid file name"
+    }
+  },
+  {
+    "Key": "ValidationError",
+    "LocalizedValue": {
+      "ar": "خطأ في التحقق",
+      "en": "Validation Error"
+    }
+  },
+  {
+    "Key": "Now",
+    "LocalizedValue": {
+      "ar": "الآن",
+      "en": "Now"
+    }
+  },
+  {
+    "Key": "Success",
+    "LocalizedValue": {
+      "ar": "نجح",
+      "en": "Success"
+    }
+  },
+  {
+    "Key": "Error",
+    "LocalizedValue": {
+      "ar": "خطأ",
+      "en": "Error"
+    }
+  },
+  {
+    "Key": "InvalidData",
+    "LocalizedValue": {
+      "ar": "بيانات غير صالحة",
+      "en": "Invalid Data"
+    }
+  },
+  {
+    "Key": "ImageManagement",
+    "LocalizedValue": {
+      "ar": "إدارة الصور",
+      "en": "Image Management"
+    }
+  },
+  {
+    "Key": "NewImage",
+    "LocalizedValue": {
+      "ar": "صورة جديدة",
+      "en": "New Image"
+    }
+  },
+  {
+    "Key": "NoNewImageSelected",
+    "LocalizedValue": {
+      "ar": "لم يتم اختيار صورة جديدة",
+      "en": "No new image selected"
+    }
+  },
+  {
+    "Key": "ChooseNewImage",
+    "LocalizedValue": {
+      "ar": "اختر صورة جديدة",
+      "en": "Choose New Image"
+    }
+  },
+  {
+    "Key": "SupportedFormats",
+    "LocalizedValue": {
+      "ar": "الصيغ المدعومة",
+      "en": "Supported Formats"
+    }
+  },
+  {
+    "Key": "NoCurrentImage",
+    "LocalizedValue": {
+      "ar": "لا توجد صورة حالية",
+      "en": "No current image"
+    }
+  },
+  {
+    "Key": "NameArRequired",
+    "LocalizedValue": {
+      "ar": "الاسم بالعربية مطلوب",
+      "en": "Arabic name is required"
+    }
+  },
+  {
+    "Key": "NameEnRequired",
+    "LocalizedValue": {
+      "ar": "الاسم بالإنجليزية مطلوب",
+      "en": "English name is required"
+    }
+  },
+  {
+    "Key": "InvalidName",
+    "LocalizedValue": {
+      "ar": "اسم غير صالح",
+      "en": "Invalid name"
+    }
+  },
+  {
+    "Key": "Category_Created_Successfully",
+    "LocalizedValue": {
+      "ar": "تم إنشاء القسم بنجاح",
+      "en": "Category created successfully"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Creating_Category",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء إنشاء القسم",
+      "en": "An error occurred while creating category"
+    }
+  },
+  {
+    "Key": "Category_Not_Found",
+    "LocalizedValue": {
+      "ar": "القسم غير موجود",
+      "en": "Category not found"
+    }
+  },
+  {
+    "Key": "Category_Updated_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تحديث القسم بنجاح",
+      "en": "Category updated successfully"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Updating_Category",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء تحديث القسم",
+      "en": "An error occurred while updating category"
+    }
+  },
+  {
+    "Key": "Category_Deleted_Successfully",
+    "LocalizedValue": {
+      "ar": "تم حذف القسم بنجاح",
+      "en": "Category deleted successfully"
+    }
+  },
+  {
+    "Key": "Error_Deleting_Category",
+    "LocalizedValue": {
+      "ar": "خطأ في حذف القسم",
+      "en": "Error deleting category"
+    }
+  },
+  {
+    "Key": "Status_Changed_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تغيير الحالة بنجاح",
+      "en": "Status changed successfully"
+    }
+  },
+  {
+    "Key": "Error_Changing_Status",
+    "LocalizedValue": {
+      "ar": "خطأ في تغيير الحالة",
+      "en": "Error changing status"
+    }
+  },
+  {
+    "Key": "Error_Fetching_Category_Details",
+    "LocalizedValue": {
+      "ar": "خطأ في جلب تفاصيل القسم",
+      "en": "Error fetching category details"
+    }
+  },
+  {
+    "Key": "Required",
+    "LocalizedValue": {
+      "ar": "حقل {0} مطلوب",
+      "en": "The field {0} is required"
+    }
+  },
+  {
+    "Key": "MinLength",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون على الأقل {1} أحرف",
+      "en": "The field {0} must be at least {1} characters"
+    }
+  },
+  {
+    "Key": "MaxLength",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون أقل من {1} أحرف",
+      "en": "The field {0} must be less than {1} characters"
+    }
+  },
+  {
+    "Key": "Email",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون بريد إلكتروني صالح",
+      "en": "The field {0} must be a valid email"
+    }
+  },
+  {
+    "Key": "SaudiPhone",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون رقم جوال سعودي صالح",
+      "en": "The field {0} must be a valid Saudi phone number"
+    }
+  },
+  {
+    "Key": "IdentityNumber",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون رقم هوية صالح",
+      "en": "The field {0} must be a valid identity number"
+    }
+  },
+  {
+    "Key": "IBAN",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون رقم IBAN صالح",
+      "en": "The field {0} must be a valid IBAN"
+    }
+  },
+  {
+    "Key": "BankAccountNo",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون رقم حساب بنكي صالح",
+      "en": "The field {0} must be a valid bank account number"
+    }
+  },
+  {
+    "Key": "GreaterThan",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون أكبر من {1}",
+      "en": "The field {0} must be greater than {1}"
+    }
+  },
+  {
+    "Key": "ExclusiveBetween",
+    "LocalizedValue": {
+      "ar": "حقل {0} يجب أن يكون بين {1} و {2}",
+      "en": "The field {0} must be between {1} and {2}"
+    }
+  },
+  {
+    "Key": "ConfirmNewPassowrd",
+    "LocalizedValue": {
+      "ar": "تأكيد كلمة المرور الجديدة غير متطابق",
+      "en": "New password confirmation does not match"
+    }
+  },
+  {
+    "Key": "InvalidFormat",
+    "LocalizedValue": {
+      "ar": "صيغة حقل {0} غير صحيحة",
+      "en": "The format of field {0} is invalid"
+    }
+  },
+  {
+    "Key": "Loading",
+    "LocalizedValue": {
+      "ar": "جاري التحميل",
+      "en": "Loading"
+    }
+  },
+  {
+    "Key": "LoadingData",
+    "LocalizedValue": {
+      "ar": "جاري تحميل البيانات...",
+      "en": "Loading data..."
+    }
+  },
+  {
+    "Key": "DataLoadError",
+    "LocalizedValue": {
+      "ar": "خطأ في تحميل البيانات",
+      "en": "Error loading data"
+    }
+  },
+  {
+    "Key": "Processing",
+    "LocalizedValue": {
+      "ar": "جاري المعالجة...",
+      "en": "Processing..."
+    }
+  },
+  {
+    "Key": "Customizer",
+    "LocalizedValue": {
+      "ar": "المخصص",
+      "en": "Customizer"
+    }
+  },
+  {
+    "Key": "MainCategory",
+    "LocalizedValue": {
+      "ar": "القسم الرئيسي",
+      "en": "Main Category"
+    }
+  },
+  {
+    "Key": "CategoryName",
+    "LocalizedValue": {
+      "ar": " اسم القسم الرئيسي",
+      "en": "Mainategory Name"
+    }
+  },
+  {
+    "Key": "SelectMainCategory",
+    "LocalizedValue": {
+      "ar": "اختر القسم الرئيسي",
+      "en": "Select Main Category"
+    }
+  },
+  {
+    "Key": "SubCategory_Created_Successfully",
+    "LocalizedValue": {
+      "ar": "تم إنشاء القسم الفرعي بنجاح",
+      "en": "Sub category created successfully"
+    }
+  },
+  {
+    "Key": "SubCategory_Updated_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تحديث القسم الفرعي بنجاح",
+      "en": "Sub category updated successfully"
+    }
+  },
+  {
+    "Key": "SubCategory_Deleted_Successfully",
+    "LocalizedValue": {
+      "ar": "تم حذف القسم الفرعي بنجاح",
+      "en": "Sub category deleted successfully"
+    }
+  },
+  {
+    "Key": "SubCategory_Not_Found",
+    "LocalizedValue": {
+      "ar": "القسم الفرعي غير موجود",
+      "en": "Sub category not found"
+    }
+  },
+  {
+    "Key": "EditSubCategory",
+    "LocalizedValue": {
+      "ar": "تعديل القسم الفرعي",
+      "en": "Edit Sub Category"
+    }
+  },
+  {
+    "Key": "City",
+    "LocalizedValue": {
+      "ar": "المدينة",
+      "en": "City"
+    }
+  },
+  {
+    "Key": "Cities",
+    "LocalizedValue": {
+      "ar": "المدن",
+      "en": "Cities"
+    }
+  },
+  {
+    "Key": "AddNewCity",
+    "LocalizedValue": {
+      "ar": "إضافة مدينة جديدة",
+      "en": "Add New City"
+    }
+  },
+  {
+    "Key": "EditCity",
+    "LocalizedValue": {
+      "ar": "تعديل المدينة",
+      "en": "Edit City"
+    }
+  },
+  {
+    "Key": "District",
+    "LocalizedValue": {
+      "ar": "الحي",
+      "en": "District"
+    }
+  },
+  {
+    "Key": "Districts",
+    "LocalizedValue": {
+      "ar": "الأحياء",
+      "en": "Districts"
+    }
+  },
+  {
+    "Key": "AddNewDistrict",
+    "LocalizedValue": {
+      "ar": "إضافة حي جديد",
+      "en": "Add New District"
+    }
+  },
+  {
+    "Key": "EditDistrict",
+    "LocalizedValue": {
+      "ar": "تعديل الحي",
+      "en": "Edit District"
+    }
+  },
+  {
+    "Key": "SelectCity",
+    "LocalizedValue": {
+      "ar": "اختر المدينة",
+      "en": "Select City"
+    }
+  },
+  {
+    "Key": "City_Created_Successfully",
+    "LocalizedValue": {
+      "ar": "تم إنشاء المدينة بنجاح",
+      "en": "City created successfully"
+    }
+  },
+  {
+    "Key": "City_Updated_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تحديث المدينة بنجاح",
+      "en": "City updated successfully"
+    }
+  },
+  {
+    "Key": "City_Deleted_Successfully",
+    "LocalizedValue": {
+      "ar": "تم حذف المدينة بنجاح",
+      "en": "City deleted successfully"
+    }
+  },
+  {
+    "Key": "City_Not_Found",
+    "LocalizedValue": {
+      "ar": "المدينة غير موجودة",
+      "en": "City not found"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Creating_City",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء إنشاء المدينة",
+      "en": "An error occurred while creating city"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Updating_City",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء تحديث المدينة",
+      "en": "An error occurred while updating city"
+    }
+  },
+  {
+    "Key": "Error_Deleting_City",
+    "LocalizedValue": {
+      "ar": "خطأ في حذف المدينة",
+      "en": "Error deleting city"
+    }
+  },
+  {
+    "Key": "Error_Fetching_City_Details",
+    "LocalizedValue": {
+      "ar": "خطأ في جلب تفاصيل المدينة",
+      "en": "Error fetching city details"
+    }
+  },
+  {
+    "Key": "Error_Changing_City_Status",
+    "LocalizedValue": {
+      "ar": "خطأ في تغيير حالة المدينة",
+      "en": "Error changing city status"
+    }
+  },
+  {
+    "Key": "District_Created_Successfully",
+    "LocalizedValue": {
+      "ar": "تم إنشاء الحي بنجاح",
+      "en": "District created successfully"
+    }
+  },
+  {
+    "Key": "District_Updated_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تحديث الحي بنجاح",
+      "en": "District updated successfully"
+    }
+  },
+  {
+    "Key": "District_Deleted_Successfully",
+    "LocalizedValue": {
+      "ar": "تم حذف الحي بنجاح",
+      "en": "District deleted successfully"
+    }
+  },
+  {
+    "Key": "District_Not_Found",
+    "LocalizedValue": {
+      "ar": "الحي غير موجود",
+      "en": "District not found"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Creating_District",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء إنشاء الحي",
+      "en": "An error occurred while creating district"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Updating_District",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء تحديث الحي",
+      "en": "An error occurred while updating district"
+    }
+  },
+  {
+    "Key": "Error_Deleting_District",
+    "LocalizedValue": {
+      "ar": "خطأ في حذف الحي",
+      "en": "Error deleting district"
+    }
+  },
+  {
+    "Key": "Error_Fetching_District_Details",
+    "LocalizedValue": {
+      "ar": "خطأ في جلب تفاصيل الحي",
+      "en": "Error fetching district details"
+    }
+  },
+  {
+    "Key": "Error_Changing_District_Status",
+    "LocalizedValue": {
+      "ar": "خطأ في تغيير حالة الحي",
+      "en": "Error changing district status"
+    }
+  },
+  {
+    "Key": "Country",
+    "LocalizedValue": {
+      "ar": "الدولة",
+      "en": "Country"
+    }
+  },
+  {
+    "Key": "SelectCountry",
+    "LocalizedValue": {
+      "ar": "اختر الدولة",
+      "en": "Select Country"
+    }
+  },
+  {
+    "Key": "AddNewCountry",
+    "LocalizedValue": {
+      "ar": "إضافة دولة جديدة",
+      "en": "Add New Country"
+    }
+  },
+  {
+    "Key": "EditCountry",
+    "LocalizedValue": {
+      "ar": "تعديل الدولة",
+      "en": "Edit Country"
+    }
+  },
+  {
+    "Key": "Countries",
+    "LocalizedValue": {
+      "ar": "الدول",
+      "en": "Countries"
+    }
+  },
+  {
+    "Key": "Code",
+    "LocalizedValue": {
+      "ar": "الكود",
+      "en": "Code"
+    }
+  },
+  {
+    "Key": "Country_Created_Successfully",
+    "LocalizedValue": {
+      "ar": "تم إنشاء الدولة بنجاح",
+      "en": "Country created successfully"
+    }
+  },
+  {
+    "Key": "Country_Updated_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تحديث الدولة بنجاح",
+      "en": "Country updated successfully"
+    }
+  },
+  {
+    "Key": "Country_Deleted_Successfully",
+    "LocalizedValue": {
+      "ar": "تم حذف الدولة بنجاح",
+      "en": "Country deleted successfully"
+    }
+  },
+  {
+    "Key": "Country_Not_Found",
+    "LocalizedValue": {
+      "ar": "الدولة غير موجودة",
+      "en": "Country not found"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Creating_Country",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء إنشاء الدولة",
+      "en": "An error occurred while creating country"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Updating_Country",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء تحديث الدولة",
+      "en": "An error occurred while updating country"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Deleting_Country",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء حذف الدولة",
+      "en": "An error occurred while deleting country"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Retrieving_Country",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء جلب الدولة",
+      "en": "An error occurred while retrieving country"
+    }
+  },
+  {
+    "Key": "An_Error_Occurred_While_Changing_Country_State",
+    "LocalizedValue": {
+      "ar": "حدث خطأ أثناء تغيير حالة الدولة",
+      "en": "An error occurred while changing country state"
+    }
+  },
+  {
+    "Key": "Country_State_Changed_Successfully",
+    "LocalizedValue": {
+      "ar": "تم تغيير حالة الدولة بنجاح",
+      "en": "Country state changed successfully"
+    }
+  }
+]

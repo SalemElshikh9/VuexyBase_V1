@@ -1,0 +1,109 @@
+﻿@using VuexyBase.Application.Application.ViewModels.TrainingPackages
+
+
+
+
+@model AddTrainingPackageViewModel;
+
+<div id="form-create">
+    <form id="create-package-form" enctype="multipart/form-data" >
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Image"]</label>
+            <input type="file" asp-for="Image" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["NameAr"]</label>
+            <input asp-for="NameAr" type="text" class="form-control add-input" />
+            <span asp-validation-for="NameAr"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["NameEn"]</label>
+            <input asp-for="NameEn" class="form-control add-input" />
+            <span asp-validation-for="NameEn"></span>
+        </div>
+
+        
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["DescriptionAr"]</label>
+            <input asp-for="DescriptionAr" type="text" class="form-control add-input" />
+            <span asp-validation-for="DescriptionAr"></span>
+
+        </div>
+        <div class="mb-3">
+            <label class="form-label">@Localization["DescriptionEn"]</label>
+            <input asp-for="DescriptionEn" class="form-control add-input" />
+            <span asp-validation-for="DescriptionEn"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Duration"]</label>
+            <input asp-for="Duration" class="form-control add-input" />
+            <span asp-validation-for="Duration"></span>
+        </div>
+
+        <button id="submitbtn" type="submit" class="btn btn-primary me-sm-3 me-1"> @Localization["submit"]</button>
+
+        <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="offcanvas"> @Localization["cancel"]</button>
+
+    </form>
+</div>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+                document.addEventListener("submit", async function (event) {
+
+    if (event.target && event.target.id === "create-package-form") {
+
+        event.preventDefault();
+
+        const form = event.target;
+        const submitButton = form.querySelector("button[type='submit']");
+
+        if (submitButton.disabled) return;
+
+        submitButton.disabled = true;
+        const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Create", "TrainingPackages")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                const html = await response.text();
+
+                document.getElementById("form-create").innerHTML = html;
+
+                    fetch('@Url.Action("GetTablePartial", "TrainingPackages")')
+                        .then(res => res.text())
+                        .then(html => document.getElementById("table-container").innerHTML = html);
+
+                    // Refresh form
+                    fetch('@Url.Action("GetAddTablePartial", "TrainingPackages")')
+                        .then(res => res.text())
+                        .then(html => document.getElementById("form-create").innerHTML = html);
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasAddData'));
+                if (offcanvas) offcanvas.hide();
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+            }
+        });
+    });
+</script>
+

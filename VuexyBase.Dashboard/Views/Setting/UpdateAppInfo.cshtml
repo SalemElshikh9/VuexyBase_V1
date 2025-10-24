@@ -1,0 +1,140 @@
+﻿@using VuexyBase.Application.Application.ViewModels.Setting
+@model AppInfoViewModel
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+
+@section VendorStyles {
+
+    <link rel="stylesheet" href="~/assets/vendor/libs/flatpickr/flatpickr.dist.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/select2/select2.dist.css" />
+    <link href="~/assets/vendor/libs/quill/editor.dist.css" rel="stylesheet" />
+    <link href="~/assets/vendor/libs/quill/katex.dist.css" rel="stylesheet" />
+    <link href="~/assets/vendor/libs/quill/typography.dist.css" rel="stylesheet" />
+}
+
+@section VendorScripts {
+    <script src="~/assets/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/assets/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    <script src="~/assets/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/assets/vendor/libs/flatpickr/flatpickr.dist.js"></script>
+    <script src="~/assets/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/assets/vendor/libs/quill/katex.dist.js"></script>
+    <script src="~/assets/vendor/libs/quill/quill.dist.js"></script>
+}
+
+@section PageScripts {
+    <script src="~/assets/js/form-layouts.dist.js"></script>
+    <script>
+        $(function () {
+            if (!window.Quill) {
+                console.error('Quill not loaded');
+                return;
+            }
+
+            const fullToolbar = [
+                [{ 'font': [] }, { 'size': [] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'script': 'sub' }, { 'script': 'super' }],
+                [{ 'header': '1' }, { 'header': '2' }, 'blockquote', 'code-block'],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'indent': '-1' }, { 'indent': '+1' }],
+                [{ 'direction': 'rtl' }, { 'align': [] }],
+                ['link', 'image', 'video'],
+                ['clean']
+            ];
+
+            const editors = [
+                { id: '#AboutUsArEditor', input: '#AboutUsAr', rtl: true },
+                { id: '#AboutUsEnEditor', input: '#AboutUsEn', rtl: false },
+                { id: '#TermsAndConditionsArEditor', input: '#TermsAndConditionsAr', rtl: true },
+                { id: '#TermsAndConditionsEnEditor', input: '#TermsAndConditionsEn', rtl: false },
+                { id: '#PrivacyPolicyArEditor', input: '#PrivacyPolicyAr', rtl: true },
+                { id: '#PrivacyPolicyEnEditor', input: '#PrivacyPolicyEn', rtl: false },
+                { id: '#CancellationPolicyArEditor', input: '#CancellationPolicyAr', rtl: true },
+                { id: '#CancellationPolicyEnEditor', input: '#CancellationPolicyEn', rtl: false }
+            ];
+
+            const quills = [];
+
+            editors.forEach(({ id, input, rtl }) => {
+                const q = new Quill(id, {
+                    theme: 'snow',
+                    modules: { toolbar: fullToolbar }
+                });
+                if (rtl) q.root.setAttribute('dir', 'rtl');
+
+                const initial = $(input).val();
+                if (initial) q.root.innerHTML = initial;
+
+                quills.push({ q, input });
+            });
+
+            $('form').on('submit', function () {
+                quills.forEach(({ q, input }) => {
+                    $(input).val(q.root.innerHTML);
+                });
+            });
+        });
+    </script>
+}
+
+<div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">@Localization["UpdateAppInfo"]</h5>
+</div>
+<br />
+<div class="card-body">
+    <form method="post" action="UpdateAppInfo">
+        <input asp-for="Id" hidden />
+        <div class="mb-3">
+            <label asp-for="AboutUsAr" class="form-label">@Localization["AboutUsAr"]</label>
+            <div id="AboutUsArEditor" class="form-control"></div>
+            <input type="hidden"  asp-for="AboutUsAr" />
+            <span asp-validation-for="AboutUsAr" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AboutUsEn" class="form-label">@Localization["AboutUsEn"]</label>
+            <div id="AboutUsEnEditor" class="form-control"></div>
+            <input type="hidden" asp-for="AboutUsEn" />
+            <span asp-validation-for="AboutUsEn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TermsAndConditionsAr" class="form-label">@Localization["TermsAndConditionsAr"]</label>
+            <div id="TermsAndConditionsArEditor" class="form-control"></div>
+            <input type="hidden" asp-for="TermsAndConditionsAr" />
+            <span asp-validation-for="TermsAndConditionsAr" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TermsAndConditionsEn" class="form-label">@Localization["TermsAndConditionsEn"]</label>
+            <div id="TermsAndConditionsEnEditor" class="form-control"></div>
+            <input type="hidden" asp-for="TermsAndConditionsEn" />
+            <span asp-validation-for="TermsAndConditionsEn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PrivacyPolicyAr" class="form-label">@Localization["PrivacyPolicyAr"]</label>
+            <div id="PrivacyPolicyArEditor" class="form-control"></div>
+            <input type="hidden" asp-for="PrivacyPolicyAr" />
+            <span asp-validation-for="PrivacyPolicyAr" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PrivacyPolicyEn" class="form-label">@Localization["PrivacyPolicyEn"]</label>
+            <div id="PrivacyPolicyEnEditor" class="form-control"></div>
+            <input type="hidden" asp-for="PrivacyPolicyEn" />
+            <span asp-validation-for="PrivacyPolicyEn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CancellationPolicyAr" class="form-label">@Localization["CancellationPolicyAr"]</label>
+            <div id="CancellationPolicyArEditor" class="form-control"></div>
+            <input type="hidden" asp-for="CancellationPolicyAr" />
+            <span asp-validation-for="CancellationPolicyAr" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CancellationPolicyEn" class="form-label">@Localization["CancellationPolicyEn"]</label>
+            <div id="CancellationPolicyEnEditor" class="form-control"></div>
+            <input type="hidden" asp-for="CancellationPolicyEn" />
+            <span asp-validation-for="CancellationPolicyEn" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">@Localization["Send"]</button>
+    </form>
+</div>

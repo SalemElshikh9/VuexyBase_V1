@@ -1,0 +1,262 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer Localization
+@{
+    Layout = "~/views/shared/_AuthLayout.cshtml";
+    var email = ViewBag.Email as string ?? Context.Request.Query["email"].ToString();
+    var phone = ViewBag.PhoneNumber as string ?? Context.Request.Query["phoneNumber"].ToString();
+}
+
+<head>
+    <title>@Localization["ForgotPasswordTitle"]</title>
+</head>
+
+<div class="authentication-wrapper authentication-cover authentication-bg">
+    <div class="authentication-inner row">
+        <!-- Left Illustration -->
+        <div class="d-none d-lg-flex col-lg-7 p-0 order-lg-2">
+            <div class="auth-cover-bg auth-cover-bg-color d-flex justify-content-center align-items-center">
+                <img src="~/assets/img/illustrations/auth-two-step-illustration-light.png"
+                     alt="two-step-cover"
+                     class="img-fluid my-5 auth-illustration"
+                     data-app-light-img="illustrations/auth-two-step-illustration-light.png"
+                     data-app-dark-img="illustrations/auth-two-step-illustration-dark.png" />
+                <img src="~/assets/img/illustrations/bg-shape-image-light.png"
+                     alt="shape"
+                     class="platform-bg"
+                     data-app-light-img="illustrations/bg-shape-image-light.png"
+                     data-app-dark-img="illustrations/bg-shape-image-dark.png" />
+            </div>
+        </div>
+        <!-- /Left Illustration -->
+
+        <!-- Verify Code -->
+        <div class="d-flex col-12 col-lg-5 align-items-center p-sm-5 p-4 order-lg-1">
+            <div class="w-px-400 mx-auto">
+                <h3 class="mb-1 fw-bold">@Localization["ForgotPasswordHeading"] 💬</h3>
+                <p class="text-start mb-4">
+                    @if (!string.IsNullOrEmpty(email) && string.IsNullOrEmpty(phone))
+                    {
+                        <text>We sent a verification code to your email. Enter the code from the email in the field below.</text>
+                        
+                         var emailParts = email?.Split('@');
+                         var localPart = emailParts?.Length > 0 ? emailParts[0] : "";
+                         var domainPart = emailParts?.Length > 1 ? emailParts[1] : "";
+                         var maskedLocalPart = localPart?.Length > 3 ? localPart.Substring(localPart.Length - 3) : localPart;
+                        
+                        <span class="fw-bold d-block mt-2">***@(maskedLocalPart)@@*****</span>
+                    }
+                    else if (!string.IsNullOrEmpty(phone))
+                    {
+                        <text>We sent a verification code to your mobile. Enter the code from the mobile in the field below.</text>
+                        <span class="fw-bold d-block mt-2">******@(phone?.Length > 3 ? phone.Substring(phone.Length - 3) : "***")</span>
+                    }
+                    else
+                    {
+                        <text>We sent a verification code to your device. Enter the code in the field below.</text>
+                        <span class="fw-bold d-block mt-2">******</span>
+                    }
+                </p>
+                <p class="mb-0 fw-semibold">Type your 4 digit security code</p>
+
+                <form asp-controller="DashboardAuth" asp-action="VerifyCode" method="post" id="twoStepsForm" class="needs-validation" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@email" />
+                    <input type="hidden" name="phoneNumber" value="@phone" />
+
+                    <div class="mb-3">
+                        <div class="auth-input-wrapper d-flex align-items-center justify-content-sm-between numeral-mask-wrapper">
+                            <input type="text" class="form-control auth-input h-px-50 text-center numeral-mask text-center h-px-50 mx-1 my-2" maxlength="1" autofocus>
+                            <input type="text" class="form-control auth-input h-px-50 text-center numeral-mask text-center h-px-50 mx-1 my-2" maxlength="1">
+                            <input type="text" class="form-control auth-input h-px-50 text-center numeral-mask text-center h-px-50 mx-1 my-2" maxlength="1">
+                            <input type="text" class="form-control auth-input h-px-50 text-center numeral-mask text-center h-px-50 mx-1 my-2" maxlength="1">
+                        </div>
+                        <!-- Create a hidden field which is combined by 4 fields above -->
+                        <input type="hidden" name="code" id="otp" />
+                    </div>
+
+                    <button class="btn btn-primary d-grid w-100 mb-3" type="submit">
+                        Verify my account
+                    </button>
+
+                    <div class="text-center">
+                        Didn't get the code?
+                        <a href="javascript:void(0);" id="resendCode">
+                            Resend
+                        </a>
+                    </div>
+                </form>
+
+                <div class="text-center pt-3">
+                    <a asp-controller="DashboardAuth" asp-action="ForgetPassword" class="d-flex align-items-center justify-content-center">
+                        <i class="ti ti-chevron-left scaleX-n1-rtl"></i>
+                        @Localization["BackToLogin"]
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- /Verify Code -->
+    </div>
+</div>
+
+@Html.Partial("_ToastPartial")
+
+@section PageScripts {
+    <script>
+        (function () {
+            'use strict';
+            
+            // Get all OTP input fields
+            const otpInputs = document.querySelectorAll('.auth-input');
+            const otpHiddenField = document.getElementById('otp');
+            const form = document.getElementById('twoStepsForm');
+            
+            // Handle OTP input navigation and validation
+            otpInputs.forEach((input, index) => {
+                // Only allow numeric input
+                input.addEventListener('input', function(e) {
+                    // Remove non-numeric characters
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    
+                    // Move to next input if current is filled
+                    if (this.value.length === 1 && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                    
+                    // Update hidden field
+                    updateOTPValue();
+                });
+                
+                // Handle backspace navigation
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+                
+                // Handle paste
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '');
+                    
+                    if (pastedData.length >= 4) {
+                        for (let i = 0; i < 4; i++) {
+                            if (otpInputs[i]) {
+                                otpInputs[i].value = pastedData[i] || '';
+                            }
+                        }
+                        updateOTPValue();
+                        otpInputs[3].focus();
+                    }
+                });
+            });
+            
+            // Update the hidden OTP field with combined values
+            function updateOTPValue() {
+                const otpValue = Array.from(otpInputs).map(input => input.value).join('');
+                otpHiddenField.value = otpValue;
+            }
+            
+            // Form validation
+            form.addEventListener('submit', function(event) {
+                updateOTPValue();
+                
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            });
+            
+            // Resend code functionality
+            document.getElementById('resendCode').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const resendButton = this;
+                const originalText = resendButton.textContent;
+                
+                // Disable button and show loading state
+                resendButton.disabled = true;
+                resendButton.textContent = 'Sending...';
+                
+                // Get email and phone from hidden inputs
+                const email = document.querySelector('input[name="email"]').value;
+                const phoneNumber = document.querySelector('input[name="phoneNumber"]').value;
+                
+                // Make AJAX request to resend code
+                fetch('@Url.Action("ResendCode", "DashboardAuth")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                    },
+                    body: `email=${encodeURIComponent(email || '')}&phoneNumber=${encodeURIComponent(phoneNumber || '')}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message
+                        showToast(data.message, 'success');
+                        
+                        // Reset OTP inputs
+                        otpInputs.forEach(input => input.value = '');
+                        updateOTPValue();
+                        otpInputs[0].focus();
+                        
+                        // Start countdown timer (optional)
+                        startResendCountdown(resendButton, 60);
+                    } else {
+                        // Show error message
+                        showToast(data.message, 'error');
+                        resendButton.disabled = false;
+                        resendButton.textContent = originalText;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('An error occurred while resending the code', 'error');
+                    resendButton.disabled = false;
+                    resendButton.textContent = originalText;
+                });
+            });
+            
+            // Function to show toast messages using the same system as Home page
+            function showToast(message, type) {
+                const toastEl = $("#customToast");
+                const bgClass = type === "success" ? "bg-success" : "bg-danger";
+                
+                // Update toast content
+                toastEl.find("#toastBody").text(message);
+                toastEl.find("strong").text(type === "success" ? "Success" : "Error");
+                
+                // Remove existing classes and add new ones
+                toastEl.removeClass("bg-success bg-danger text-white animate__lightSpeedInRight");
+                toastEl.find(".toast-header").removeClass("bg-success bg-danger text-white");
+                
+                // Add new classes
+                toastEl.addClass(bgClass + " text-white animate__lightSpeedInRight");
+                toastEl.find(".toast-header").addClass(bgClass + " text-white");
+                
+                // Trigger reflow and show toast
+                void toastEl[0].offsetWidth;
+                new bootstrap.Toast(toastEl[0]).show();
+            }
+            
+            // Function to start countdown timer for resend button
+            function startResendCountdown(button, seconds) {
+                let countdown = seconds;
+                const interval = setInterval(() => {
+                    button.textContent = `Resend in ${countdown}s`;
+                    countdown--;
+                    
+                    if (countdown < 0) {
+                        clearInterval(interval);
+                        button.disabled = false;
+                        button.textContent = 'Resend';
+                    }
+                }, 1000);
+            }
+            
+        })();
+    </script>
+}
+
+

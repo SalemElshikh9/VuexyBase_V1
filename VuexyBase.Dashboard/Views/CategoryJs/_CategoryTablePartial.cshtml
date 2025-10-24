@@ -1,0 +1,148 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Category
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+
+@model ListResultViewModel<CategorisList>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+
+    @{
+        List<DashboardStat> stats = new List<DashboardStat>
+        {
+        new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = @Localization["Category Number"], Value = Model.TotalCount },
+        new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = @Localization["Active Category"], Value = Model.ActiveCount },
+        new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = @Localization["Disabled Category"], Value = Model.InactiveCount}
+        };
+    }
+
+    <div id="category-stats">
+        @await Html.PartialAsync("_Dashboardstats", stats)
+    </div>
+
+
+    <div class="col-auto">
+        <button type="button"
+                class="btn btn-sm btn-primary mb-4"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasAddData">
+            <i class="ti ti-plus me-1"></i> @Localization["AddNewCategory"]
+        </button>
+    </div>
+
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table id="CategoriesTable" class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+                        <th>@Localization["Image"]</th>
+                        <th>@Localization["NameAr"]</th>
+                        <th>@Localization["NameEn"]</th>
+                        <th>@Localization["Status"]</th>
+                        <th>@Localization["CreationDate"]</th>
+                        <th>@Localization["Action"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+      
+    </div>
+
+
+
+
+</div>
+
+<script>
+    // Initialize Categories DataTable using shared module
+    function initCategoriesDataTable() {
+        // NOTE for teammates:
+        // - Only customize ajaxUrl, extraData (filters), columns, order.
+        // - Keep the shared ServerDataTable.init call the same to standardize behavior.
+        ServerDataTable.init({
+            tableSelector: '#CategoriesTable',
+            ajaxUrl: '@Url.Action("GetCategories","CategoryJs")',
+            ajaxMethod: 'POST',
+            // Attach extra request params (status filter)
+            extraData: function (d) {
+            },
+            // Map backend response to DataTables format
+            mapResponse: function (json) {
+                return {
+                    draw: json.pagination.draw,
+                    recordsTotal: json.pagination.recordsTotal,
+                    recordsFiltered: json.pagination.recordsFiltered,
+                    data: json.result
+                };
+            },
+            // Module-specific columns (Category)
+            columns: [
+                {
+                    data: 'image',
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        if (data) {
+                            return `<img src="/${data}" alt="${row.nameEn || ''}" style="max-width: 90px; min-height: 120px" onerror="this.src='/assets/img/avatars/1.png'" />`;
+                        } else {
+                            return `<img src="/assets/img/avatars/1.png" alt="${row.nameEn || ''}" style="max-width: 90px; min-height: 120px" />`;
+                        }
+                    }
+                },
+                { data: 'nameAr' },
+                { data: 'nameEn' },
+                {
+                    data: 'isActive',
+                    render: function (data, type, row) {
+                        var badge = data ? 'badge bg-label-success' : 'badge bg-label-danger';
+                        var text = data ? '@Localization["True"]' : '@Localization["False"]';
+                        return `<a href="javascript:void(0)" id="status-${row.id}" class="${badge}" style="padding:10px 15px!important;cursor:pointer; display:inline-block" onclick="Validation('${row.id}')">${text}</a>`;
+                    }
+                },
+                { data: 'creationDate' },
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        var img = row.image ? `/${row.image}` : '/assets/img/avatars/1.png';
+                        return `
+                            <div class="dropdown">
+                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item edit-category-btn" href="javascript:void(0)" data-bs-toggle="offcanvas" data-bs-target="#offcanvasEditData" data-id="${row.id}" data-name-ar="${row.nameAr}" data-name-en="${row.nameEn}" data-image="${img}">
+                                        <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                    </a>
+                                        <a class="dropdown-item" href="javascript:void(0)" onclick="Delete('${row.id}')">
+                                        <i class="ti ti-trash me-1"></i> @Localization["Delete"]
+                                    </a>
+                                </div>
+                            </div>`;
+                    }
+                }
+            ],
+            order: [[4, 'desc']],
+            fixedHeaderSelector: '#layout-navbar'
+        });
+    }
+
+    // Bind at first load
+    document.addEventListener('DOMContentLoaded', function(){
+        setTimeout(initCategoriesDataTable, 0);
+    });
+
+   
+
+    // Make functions available for inline onclick
+    window.Validation = Validation;
+    window.Delete = Delete;
+</script>

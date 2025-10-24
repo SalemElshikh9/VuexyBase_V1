@@ -1,0 +1,175 @@
+﻿@using VuexyBase.Application.Application.ViewModels.SystemUsers
+
+@model AddSystemUserViewModel;
+
+<div id="form-create">
+    <form id="create-user-form" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" asp-for="Image" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input asp-for="Name" class="form-control add-input" />
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control add-input" />
+            <span asp-validation-for="Email"></span>
+
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password"></span>
+
+        </div>
+
+        @* <div class="mb-3">
+            <label class="form-label"> أختر طبيعة عمل المسؤول</label>
+            <select class="form-select" asp-for="RoleId" asp-items="@ViewBag.Roles">
+                <option value="0">أختر  طبيعة العمل</option>
+            </select>
+        </div> *@
+        <div class="mb-3">
+            <label class="form-label" for="RoleName">أختر طبيعة عمل المسؤول</label>
+            <select asp-for="RoleName" asp-items="ViewBag.Roles" class="form-control">
+                <option value="">-- أختر  طبيعة العمل --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input asp-for="Phone" type="number" class="form-control add-input" />
+            <span asp-validation-for="Phone"></span>
+
+        </div>
+
+        <button id="submitbtn" type="submit" class="btn btn-primary me-sm-3 me-1"> @Localization["submit"]</button>
+
+        <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="offcanvas"> @Localization["cancel"]</button>
+
+    </form>
+</div>
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // ensure unobtrusive validation is parsed for dynamically loaded partial
+        if (window.jQuery && window.jQuery.validator && window.jQuery.validator.unobtrusive) {
+            window.jQuery.validator.unobtrusive.parse(document.getElementById('form-create'));
+        }
+
+        document.addEventListener("submit", async function (event) {
+
+            if (event.target && event.target.id === "create-user-form") {
+
+                event.preventDefault();
+
+                const form = event.target;
+                const submitButton = form.querySelector("button[type='submit']");
+
+                // run client-side validation; stop if invalid
+                if (window.jQuery && window.jQuery.fn && window.jQuery.fn.valid) {
+                    const isValid = window.jQuery(form).valid();
+                    if (!isValid) {
+                        return;
+                    }
+                }
+
+                if (submitButton.disabled) return;
+
+                submitButton.disabled = true;
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch("@Url.Action("Create", "SystemUsers")", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Failed to submit the form");
+                    }
+                    
+                    // Small delay to ensure the response is processed
+                    setTimeout(() => {
+                        // Refresh rows only using shared helper (keeps paging)
+                        if (window.ServerDataTable) {
+                            ServerDataTable.reload('#SystemUsersTable');
+                        }
+
+                        if (typeof refreshSystemUsersStats === 'function') refreshSystemUsersStats();
+                    }, 100);
+
+                    // Reset form and close offcanvas
+                    form.reset();
+                    const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasAddData'));
+                    if (offcanvas) offcanvas.hide();
+
+                } catch (error) {
+                    console.error("Submission error:", error);
+                } finally {
+                    submitButton.disabled = false;
+                }
+            }
+        });
+    });
+
+    // document.addeventlistener("domcontentloaded", function () {
+    //     const form = document.getelementbyid("create-user-form");
+
+    //     form.addeventlistener("submit", async function (event) {
+    //         console.log("sumbit");
+
+    //         event.preventdefault();
+
+    //         const submitbutton = form.queryselector("button[type='submit']");
+    //         submitbutton.disabled = true;
+
+    //         const formdata = new formdata(form);
+
+    //         try {
+                // const response = await fetch("url.action("create", "systemusers")", {
+    //                 method: "post",
+    //                 body: formdata
+    //             });
+
+    //             if (!response.ok) {
+    //                 throw new error("failed to submit the form");
+    //             }
+
+    //             const html = await response.text();
+
+    //             document.getelementbyid("form-create").innerhtml = html;
+
+    //                 fetch('url.action("gettablepartial", "systemusers")')
+    //                     .then(res => res.text())
+    //                     .then(html => {
+    //                         document.getelementbyid("table-container").innerhtml = html;
+    //                         if (typeof bindeditbuttons === 'function') bindeditbuttons();
+    //                         if (typeof initusersdatatable === 'function') initusersdatatable();
+    //                     });
+
+    //                 fetch('url.action("getaddtablepartial", "systemusers")')
+    //                     .then(res => res.text())
+    //                     .then(html => document.getelementbyid("form-create").innerhtml = html);
+
+    //             const offcanvas = bootstrap.offcanvas.getinstance(document.getelementbyid('offcanvasadddata'));
+    //             if (offcanvas) offcanvas.hide();
+
+    //         } catch (error) {
+    //             console.error("submission error:", error);
+    //         } finally {
+    //             submitbutton.disabled = false;
+    //         }
+    //     });
+    // });
+</script>
+

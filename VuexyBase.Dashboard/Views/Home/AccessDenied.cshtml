@@ -1,0 +1,125 @@
+﻿@{
+    ViewBag.Title = "Access Denied";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f0fb;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 90%;
+            padding: 20px;
+        }
+
+        .image-container {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #1A1F2C;
+            margin: 20px 0;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        p {
+            font-size: 18px;
+            color: #8E9196;
+            margin-bottom: 25px;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 30px;
+            background: linear-gradient(to right, #ff6b6b, #d9534f);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            transform: scale(1);
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+            .btn-home:hover {
+                background: linear-gradient(to right, #d9534f, #ff6b6b);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+                transform: scale(1.05);
+                animation: none;
+            }
+
+            .btn-home:active {
+                transform: scale(0.95);
+            }
+
+        .lock-icon {
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-home:hover .lock-icon {
+            transform: rotate(12deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="~/assets/img/access-denied.png" alt="Access Denied" />
+        </div>
+        <h2>Access Denied</h2>
+        <p>You do not have permission to access this page. Please contact your administrator if you believe this is a mistake.</p>
+
+        <a href="@Url.Action("Index", "Home")" class="btn-home">
+            <span class="lock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </span>
+            <span>Back to Home</span>
+        </a>
+    </div>
+</body>
+</html>

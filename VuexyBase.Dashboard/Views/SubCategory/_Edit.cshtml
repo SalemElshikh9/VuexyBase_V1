@@ -1,0 +1,44 @@
+@model VuexyBase.Application.Application.ViewModels.SubCategory.EditSubCategoryViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer Localizer
+
+<form asp-action="Edit" onsubmit="handleFormSubmit(event, this)">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+
+    <div class="modal-header">
+        <h5 class="modal-title">@Localizer["EditSubCategory"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameAr" class="form-label"></label>
+                <input asp-for="NameAr" class="form-control" />
+                <span asp-validation-for="NameAr" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameEn" class="form-label"></label>
+                <input asp-for="NameEn" class="form-control" />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- القسم الرئيسي -->
+        <div class="mb-3">
+            <label asp-for="CategoryId" class="form-label">@Localizer["MainCategory"]</label>
+            <select asp-for="CategoryId" asp-items="Model.MainCategories" class="form-select">
+                <option value="">@Localizer["SelectMainCategory"]</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["save"]</button>
+    </div>
+</form>

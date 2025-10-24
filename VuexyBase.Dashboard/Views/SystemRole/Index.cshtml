@@ -1,0 +1,235 @@
+﻿@using VuexyBase.Application.Application.Common.Helpers
+@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.SystemRoles
+@using VuexyBase.Application.Persistence
+@using VuexyBase.Domain.Enums.Authorization
+@inject IStringLocalizer Localization
+
+
+@model ListResultViewModel<RoleViewModel>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@Localization["Roles"]</h2>
+    <a asp-action="Add" asp-controller="SystemRole" class="btn btn-primary">
+        <i class="ti ti-plus me-1"></i>@Localization["Add New Role"]
+    </a>
+</div>
+
+@* Display success/error messages *@
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="ti ti-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="ti ti-alert-circle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row g-4">
+
+    @foreach (var item in Model.Items)
+    {
+        <div class="col-xl-4 col-lg-6 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-normal mb-2">@Localization["Total users"] : @item.UserCount </h6>
+                        <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                            @foreach (var user in item.Users)
+                            {
+                                <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" title="@user.Name" class="avatar avatar-sm pull-up">
+                                    <img class="rounded-circle" src=@($"/{user.Image}") alt="Avatar">
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end mt-1">
+                        <div class="role-heading">
+                            <h4 class="mb-1">@item.Name</h4>
+
+                            @* <a href="javascript:;"
+                               class="role-edit-modal"
+                               data-id="@item.Id"
+                               data-bs-toggle="modal"
+                               data-bs-target="#addRoleModal">
+                                <span>Edit Role</span>
+                            </a> *@
+                            <a asp-action="Edit"
+                               asp-controller="SystemRole"
+                               asp-route-id="@item.Id">
+
+                                <span>@Localization["Edit Role"]</span>
+                            </a>
+
+                        </div>
+                        <a href="javascript:void(0);" class="text-muted"><i class="ti ti-copy ti-md"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-users table border-top">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>الأسم</th>
+                        <th></th>
+                        <th>الاجراءات</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td></td>
+                            <td>@item.Name</td>
+                            <td></td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                    <div class="dropdown-menu">
+
+                                        <a asp-action="Edit" asp-route-id="@item.Id">
+                                            <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                        </a>
+                                      
+
+                                    </div>
+                                </div>
+
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+<div id="modal-placeholder"></div>
+
+
+@* 
+ @using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.SystemRoles
+@using VuexyBase.Application.Persistence
+
+@model ListResultViewModel<RoleViewModel>
+
+<h2>Roles</h2>
+
+<div class="row g-4">
+
+    @foreach(var item in Model.Items)
+    {
+        <div class="col-xl-4 col-lg-6 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-normal mb-2">Total @item.UserCount users</h6>
+                        <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                            @foreach(var user in item.Users)
+                            {
+                                <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" title="@user.Name" class="avatar avatar-sm pull-up">
+                                    <img class="rounded-circle" src=@($"~/{user.Image}") alt="Avatar">
+                                </li>
+                            }
+                           
+                            
+                          
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end mt-1">
+                        <div class="role-heading">
+                            <h4 class="mb-1">@item.Name</h4>
+
+                            <a href="javascript:;"
+                               class="role-edit-modal"
+                               data-id="@item.Id"
+                               data-bs-toggle="modal"
+                               data-bs-target="#addRoleModal">
+                                <span>Edit Role</span>
+                            </a>
+
+                        </div>
+                        <a href="javascript:void(0);" class="text-muted"><i class="ti ti-copy ti-md"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+
+
+    <div class="card">
+        <div class="card-datatable table-responsive">
+            <table class="datatables-users table border-top">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>الأسم</th>
+                        <th></th>
+                        <th>الاجراءات</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var item in Model.Items)
+                    {
+                        <tr>
+                            <td></td>
+                            <td>@item.Name</td>
+                            <td></td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+                                    <div class="dropdown-menu">
+
+                                        <button class="dropdown-item edit-category-btn"
+                                                style="cursor:pointer; text-decoration:none;"
+                                              >
+                                            <i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+                                        </button>
+                                        <button class="dropdown-item"
+                                                style="cursor: pointer; text-decoration: none;"
+                                               >
+                                            <i class="ti ti-trash me-1"></i> @Localization["Delete"]
+                                        </button>
+
+                                    </div>
+                                </div>
+
+                            </td>
+                            <td></td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+<div id="modal-placeholder"></div>
+
+ @await Html.PartialAsync("_PartialEdit")
+
+
+
+
+
+
+
+ *@

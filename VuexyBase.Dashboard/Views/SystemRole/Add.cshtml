@@ -1,0 +1,343 @@
+@using VuexyBase.Application.Application.Common.Helpers
+@using VuexyBase.Application.Application.ViewModels.SystemRoles
+@using VuexyBase.Domain.Enums.Authorization
+@inject IStringLocalizer Localization
+
+@model AddRoleViewModel
+
+<div class="container mt-4">
+    <div class="card p-4">
+        <div class="text-center mb-4">
+            <h3 class="role-title mb-2">@Localization["Add New Role"]</h3>
+            <p class="text-muted">Create a new role with permissions</p>
+        </div>
+
+        @* Display validation summary *@
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <form method="post" asp-action="AddRole" asp-controller="SystemRole" id="addRoleForm">
+
+            <div class="col-12 mb-4">
+                <label class="form-label" for="roleName">أسم الصلاحية</label>
+                <input type="text" id="roleName" asp-for="RoleName" class="form-control" />
+                <span asp-validation-for="RoleName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <h5>Role Permissions</h5>
+                <div class="table-responsive">
+                    <table class="table table-flush-spacing">
+                        <tbody>
+                            <tr>
+                                <td class="text-nowrap fw-semibold">
+                                    @Localization["Administrator Access"] <i class="ti ti-info-circle" data-bs-toggle="tooltip" title="Allows full access to the system"></i>
+                                </td>
+                                <td>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="selectAll" />
+                                        <label class="form-check-label" for="selectAll">
+                                            @Localization["Select All"]
+                                        </label>
+                                    </div>
+                                </td>
+                            </tr>
+                            @foreach (var item in Model.Modules)
+                            {
+                                <tr>
+                                    <td class="text-nowrap fw-semibold">@item.GetDisplayName()</td>
+                                    <td>
+                                        <div class="d-flex">
+                                            @foreach (var action in Enum.GetValues(typeof(ActionType)).Cast<ActionType>())
+                                            {
+                                                var value = $"{item}-{action}";
+                                                var isChecked = Model.SelectedPermissions.Contains(value);
+
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox"
+                                                           name="SelectedPermissions"
+                                                           value="@value"
+                                                           id="@($"{item}-{action}")"
+                                                           @(isChecked ? "checked" : "") />
+                                                    <label class="form-check-label" for="@($"{item}-{action}")">
+                                                        @action.GetDisplayName()
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <span asp-validation-for="SelectedPermissions" class="text-danger"></span>
+                <button type="submit" class="btn btn-primary me-sm-3 me-1">@Localization["Save Changes"]</button>
+                <a asp-action="Index" class="btn btn-label-secondary">@Localization["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const permissionCheckboxes = document.querySelectorAll('.permission-checkbox');
+        const form = document.getElementById('addRoleForm');
+
+        // Function to update select all checkbox state
+        function updateSelectAllState() {
+            const checkedCount = document.querySelectorAll('.permission-checkbox:checked').length;
+            const totalCount = permissionCheckboxes.length;
+
+            if (checkedCount === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+            } else if (checkedCount === totalCount) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.indeterminate = false;
+            } else {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = true;
+            }
+        }
+
+        // Select All checkbox event
+        selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            permissionCheckboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+        });
+
+        // Individual permission checkbox events
+        permissionCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectAllState);
+        });
+
+        // Form validation
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const checkedPermissions = document.querySelectorAll('.permission-checkbox:checked');
+                const permissionsError = document.querySelector('[data-valmsg-for="SelectedPermissions"]');
+
+                if (checkedPermissions.length === 0) {
+                    e.preventDefault();
+                    if (permissionsError) {
+                        permissionsError.textContent = 'يجب اختيار صلاحية واحدة على الأقل';
+                        permissionsError.style.display = 'block';
+                    }
+                    return false;
+                } else {
+                    if (permissionsError) {
+                        permissionsError.textContent = '';
+                        permissionsError.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Initialize select all state
+        updateSelectAllState();
+    });
+</script>
+
+
+
+@* @using VuexyBase.Application.Application.Common.Helpers
+@using VuexyBase.Application.Application.ViewModels.SystemRoles
+@using VuexyBase.Domain.Enums.Authorization
+@inject IStringLocalizer Localization
+
+@model AddRoleViewModel
+
+<div class="container mt-4">
+    <div class="card p-4">
+        <div class="text-center mb-4">
+            <h3 class="role-title mb-2">@Localization["Add New Role"]</h3>
+            <p class="text-muted">Create a new role with permissions</p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <form method="post" asp-action="AddRole" asp-controller="SystemRole" id="addRoleForm">
+            <div class="col-12 mb-4">
+                <label class="form-label" for="roleName">أسم الصلاحية</label>
+                <input type="text" id="roleName" asp-for="RoleName" class="form-control" placeholder="أدخل اسم الصلاحية" />
+                <span asp-validation-for="RoleName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <h5>Role Permissions</h5>
+                <div class="table-responsive">
+                    <table class="table table-flush-spacing">
+                        <tbody>
+                            <tr>
+                                <td class="text-nowrap fw-semibold">
+                                    @Localization["Administrator Access"] <i class="ti ti-info-circle" data-bs-toggle="tooltip" title="Allows full access to the system"></i>
+                                </td>
+                                <td>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="selectAll" />
+                                        <label class="form-check-label" for="selectAll">
+                                            @Localization["Select All"]
+                                        </label>
+                                    </div>
+                                </td>
+                            </tr>
+                            @{
+                                try
+                                {
+                                    <tr>
+                                        <td class="text-nowrap fw-semibold">الأقسام الرئيسية</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="Category-Read" id="Category-Read" />
+                                                    <label class="form-check-label" for="Category-Read">قراءة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="Category-Add" id="Category-Add" />
+                                                    <label class="form-check-label" for="Category-Add">أضافة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="Category-Update" id="Category-Update" />
+                                                    <label class="form-check-label" for="Category-Update">تحديث</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="Category-Delete" id="Category-Delete" />
+                                                    <label class="form-check-label" for="Category-Delete">حذف</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-nowrap fw-semibold">الأقسام الفرعية</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="SubCategory-Read" id="SubCategory-Read" />
+                                                    <label class="form-check-label" for="SubCategory-Read">قراءة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="SubCategory-Add" id="SubCategory-Add" />
+                                                    <label class="form-check-label" for="SubCategory-Add">أضافة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="SubCategory-Update" id="SubCategory-Update" />
+                                                    <label class="form-check-label" for="SubCategory-Update">تحديث</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="SubCategory-Delete" id="SubCategory-Delete" />
+                                                    <label class="form-check-label" for="SubCategory-Delete">حذف</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-nowrap fw-semibold">المدن</td>
+                                        <td>
+                                            <div class="d-flex">
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="City-Read" id="City-Read" />
+                                                    <label class="form-check-label" for="City-Read">قراءة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="City-Add" id="City-Add" />
+                                                    <label class="form-check-label" for="City-Add">أضافة</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="City-Update" id="City-Update" />
+                                                    <label class="form-check-label" for="City-Update">تحديث</label>
+                                                </div>
+                                                <div class="form-check me-3 me-lg-5">
+                                                    <input class="form-check-input permission-checkbox" type="checkbox" name="SelectedPermissions" value="City-Delete" id="City-Delete" />
+                                                    <label class="form-check-label" for="City-Delete">حذف</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                                catch (Exception ex)
+                                {
+                                    <tr>
+                                        <td colspan="2" class="text-danger">
+                                            Error rendering permissions: @ex.Message
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <span asp-validation-for="SelectedPermissions" class="text-danger"></span>
+                <button type="submit" class="btn btn-primary me-sm-3 me-1">@Localization["Save Changes"]</button>
+                <a asp-action="Index" class="btn btn-label-secondary">@Localization["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const permissionCheckboxes = document.querySelectorAll('.permission-checkbox');
+    const form = document.getElementById('addRoleForm');
+    
+    function updateSelectAllState() {
+        const checkedCount = document.querySelectorAll('.permission-checkbox:checked').length;
+        const totalCount = permissionCheckboxes.length;
+        
+        if (checkedCount === 0) {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = false;
+        } else if (checkedCount === totalCount) {
+            selectAllCheckbox.checked = true;
+            selectAllCheckbox.indeterminate = false;
+        } else {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+    
+    selectAllCheckbox.addEventListener('change', function() {
+        const isChecked = this.checked;
+        permissionCheckboxes.forEach(checkbox => {
+            checkbox.checked = isChecked;
+        });
+    });
+    
+    permissionCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateSelectAllState);
+    });
+    
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const checkedPermissions = document.querySelectorAll('.permission-checkbox:checked');
+            const permissionsError = document.querySelector('[data-valmsg-for="SelectedPermissions"]');
+            
+            if (checkedPermissions.length === 0) {
+                e.preventDefault();
+                if (permissionsError) {
+                    permissionsError.textContent = 'يجب اختيار صلاحية واحدة على الأقل';
+                    permissionsError.style.display = 'block';
+                }
+                return false;
+            } else {
+                if (permissionsError) {
+                    permissionsError.textContent = '';
+                    permissionsError.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    updateSelectAllState();
+});
+</script>
+ *@

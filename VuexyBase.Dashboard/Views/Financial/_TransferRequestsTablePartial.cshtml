@@ -1,0 +1,247 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Application.Application.ViewModels.Financial
+
+@model List<TransferRequestViewModel>
+
+@inject IStringLocalizer Localization
+@{
+    string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+    <!-- DataTable Controls (search + export + length) -->
+    <div class="row me-2 align-items-center mb-3">
+        <div class="col-md-2">
+            <div id="datatable-length-placeholder"></div>
+        </div>
+        <div class="col-md-10 text-end d-flex flex-wrap justify-content-md-end justify-content-start gap-2">
+            <div class="dataTables_filter d-flex align-items-center">
+                @await Html.PartialAsync("_DataTableStatusFilterForNewUsingJs")
+            </div>
+            <div id="datatable-buttons-placeholder" class="dt-action-buttons"></div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card" id="table-data-filter">
+        <div class="card-datatable table-responsive pt-0">
+            <table class="datatables-table table">
+                <thead class="border-top">
+                    <tr>
+                        <th>@Localization["ProviderName"]</th>
+                        <th>@Localization["Total"]</th>
+                        <th>@Localization["AppTax"]</th>
+                        <th>@Localization["AmountDue"]</th>
+                        <th>@Localization["Action"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var transferRequest in Model)
+                        {
+                            <tr>
+                                <td>@transferRequest.ProviderName</td>
+                                <td>@transferRequest.Total</td>
+                                <td>@transferRequest.AppTax</td>
+                                <td>@transferRequest.AmountDue</td>
+
+                                <td>
+                                    <button class="btn btn-primary" onclick="showAcceptModal(@transferRequest.Id)">@Localization["Accept"]</button>
+                                    <button class="btn btn-danger" onclick="showRejectModal(@transferRequest.Id)">@Localization["Reject"]</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">@Localization["NoNewRequests"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info + Pagination -->
+        <div class="row mx-2 mt-2">
+            <div class="col-sm-12 col-md-6">
+                <div id="datatable-info-placeholder"></div>
+            </div>
+            <div class="col-sm-12 col-md-6 text-end">
+                <div id="datatable-pagination-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+    <!--model accept upload image-->
+    <div id="acceptModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="acceptModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="acceptForm" enctype="multipart/form-data">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="acceptModalLabel">@Localization["UploadTransferReceipt"]</h5>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label=@Localization["Close"]>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="acceptRequestId" name="id" />
+                        <input type="file" name="receiptImage" id="receiptImage" class="form-control" accept="image/*" required />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localization["Cancel"]</button>
+                        <button type="submit" class="btn btn-success">@Localization["ConfirmAcceptance"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!--model reject and reason-->
+    <div id="reasonModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="reasonModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">سبب الرفض</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="إغلاق">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="rejectionReason" class="form-control" rows="4" placeholder="اكتب سبب الرفض هنا..." required></textarea>
+                    <input type="hidden" id="requestId" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-danger" onclick="submitRejection()">تأكيد الرفض</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // دالة لإعادة تحميل الجدول مع الاحتفاظ بالفلاتر
+    function reloadTableWithFilters() {
+        const lengthFilter = document.getElementById("length-filter");
+        const searchInput = document.getElementById("datatable-search");
+
+        const length = lengthFilter ? lengthFilter.value : "10";
+        const search = searchInput ? searchInput.value : "";
+
+        const params = new URLSearchParams({
+            length: length,
+            search: search,
+        });
+
+        fetch(`/Financial/FilterTransferRequest?${params.toString()}`)
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("table-container").innerHTML = html;
+                // إعادة تفعيل الـ event listeners بعد التحديث
+                if (window.setupEventListeners) {
+                    window.setupEventListeners();
+                }
+            })
+            .catch(error => {
+                console.error("Error reloading table:", error);
+                toastr.error("حدث خطأ أثناء إعادة تحميل الجدول");
+            });
+    }
+
+    function showAcceptModal(id) {
+        $('#acceptRequestId').val(id);
+        $('#receiptImage').val('');
+        $('#acceptModal').modal('show');
+    }
+
+    // إعادة ربط الـ form submit عند كل تحميل
+    $(document).off('submit', '#acceptForm').on('submit', '#acceptForm', function (e) {
+        e.preventDefault();
+        
+        var formData = new FormData(this);
+
+        $.ajax({
+            url: '/Financial/AcceptRequest',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                $('#acceptModal').modal('hide');
+                
+                // إظهار رسالة نجاح جميلة
+                toastr.success("تم قبول الطلب بنجاح! 🎉", "تم القبول");
+                
+                // إعادة تحميل الجدول مع الاحتفاظ بالفلاتر
+                reloadTableWithFilters();
+            },
+            error: function (xhr, status, error) {
+                console.error("Accept request failed:", error);
+                
+                // إظهار رسالة خطأ مفيدة
+                let errorMessage = "حدث خطأ أثناء إرسال البيانات";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                toastr.error(errorMessage, "خطأ في العملية");
+            }
+        });
+    });
+
+    function showRejectModal(id) {
+        $('#requestId').val(id);
+        $('#rejectionReason').val('');
+        $('#reasonModal').modal('show');
+    }
+
+    function submitRejection() {
+        const reason = $('#rejectionReason').val().trim();
+        const id = $('#requestId').val();
+
+        if (!reason) {
+            toastr.warning("يرجى إدخال سبب الرفض", "بيانات ناقصة");
+            return;
+        }
+
+        $.ajax({
+            url: '/Financial/RejectRequest',
+            type: 'POST',
+            data: {
+                id: id,
+                reason: reason
+            },
+            success: function (response) {
+                $('#reasonModal').modal('hide');
+                
+                // إظهار رسالة نجاح جميلة
+                toastr.success("تم رفض الطلب بنجاح", "تم الرفض");
+                
+                // إعادة تحميل الجدول مع الاحتفاظ بالفلاتر
+                reloadTableWithFilters();
+            },
+            error: function (xhr, status, error) {
+                console.error("Reject request failed:", error);
+                
+                // إظهار رسالة خطأ مفيدة
+                let errorMessage = "حدث خطأ أثناء معالجة الطلب";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                toastr.error(errorMessage, "خطأ في العملية");
+            }
+        });
+    }
+
+    // تشغيل الـ event listeners عند تحميل هذا الـ partial view
+    $(document).ready(function() {
+        console.log("Partial view loaded, setting up event listeners...");
+        if (window.setupEventListeners) {
+            window.setupEventListeners();
+        }
+    });
+</script>

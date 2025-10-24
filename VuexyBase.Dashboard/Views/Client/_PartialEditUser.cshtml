@@ -1,0 +1,107 @@
+﻿@using VuexyBase.Application.Application.ViewModels.User
+
+
+
+
+@model UpdateUserViewModel;
+
+<div id="form-edit">
+
+    <form id="Edit-user-form" enctype="multipart/form-data">
+
+
+        <input type="hidden" id="edit-id" name="id" />
+
+        <div class="mb-3">
+            <label class="form-label">@Localization["Image"]</label>
+            <input type="file" asp-for="Image" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name" class="form-label">@Localization["Name"]</label>
+                <input type="text" class="form-control" id="edit-name" name="Name"  />
+                <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-email" class="form-label">@Localization["Email"]</label>
+            <input type="email" class="form-control" id="edit-email" name="Email"  />
+            <span asp-validation-for="Email"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-phone" class="form-label">@Localization["PhoneNumber"]</label>
+            <input type="number" class="form-control" id="edit-phone" name="Phone" />
+            <span asp-validation-for="Phone"></span>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">@Localization["save"]</button>
+    </form>
+
+
+
+
+</div>
+
+<script>
+
+        const editOffcanvas = document.getElementById("offcanvasEditData");
+
+    editOffcanvas.addEventListener("show.bs.offcanvas", function (event) {
+        const button = event.relatedTarget; // The button that triggered it
+
+        if (!button) return;
+
+        const id = button.getAttribute("data-id");
+        const name = button.getAttribute("data-name");
+        const email = button.getAttribute("data-email");
+        const phone = button.getAttribute("data-phone");
+        const ImageSrc = this.getAttribute('data-image');
+
+        document.getElementById('edit-id').value = id;
+        document.getElementById('edit-name').value = name;
+        document.getElementById('edit-email').value = email;
+        document.getElementById('edit-phone').value = phone;
+        document.getElementById('edit-image').value = ImageSrc;
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("Edit-user-form");
+
+        form.addEventListener("submit", async function (event) {
+
+            // Prevents the browser's default form submission (which would reload the page).
+            event.preventDefault();
+
+            const submitButton = form.querySelector("button[type='submit']");
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Edit", "Client")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                reloadTable();
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasEditData'));
+                if (offcanvas) offcanvas.hide();
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    });
+</script>
+

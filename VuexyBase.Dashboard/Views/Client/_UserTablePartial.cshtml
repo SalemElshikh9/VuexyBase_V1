@@ -1,0 +1,259 @@
+﻿@using VuexyBase.Application.Application.Common.Results
+@using VuexyBase.Application.Application.ViewModels.Client
+@using VuexyBase.Application.Application.ViewModels.Dashboard
+@using VuexyBase.Dashboard.ViewModels.User
+
+@model UserIndexViewModel
+
+@inject IStringLocalizer Localization
+@{
+	string currentCulture = TempData["language"] as string;
+}
+<div id="table-container">
+
+
+	@{
+		List<DashboardStat> stats = new List<DashboardStat>
+		{
+		new DashboardStat { Icon = "ti ti-user", BadgeColor = "bg-label-secondary", Label = Localization["UserNumber"], Value = Model.statics.totalUserCount },
+		new DashboardStat { Icon = "ti ti-user-plus", BadgeColor = "bg-label-success", Label = Localization["ActiveUsers"], Value = Model.statics.totalActiveUsers },
+		new DashboardStat { Icon = "ti ti-user-check", BadgeColor = "bg-label-danger", Label = Localization["DisabledUsers"], Value = Model.statics.totalUnActiveUsers}
+		};
+	}
+
+	@await Html.PartialAsync("_Dashboardstats", stats)
+
+	<div class="mb-3">
+		@await Html.PartialAsync("_DataTableStatusFilterUsingJs")
+	</div>
+
+
+	<!-- Table -->
+	<div class="card" id="table-data-filter">
+		<div class="card-datatable table-responsive">
+			<table class="dt-fixedheader table">
+				<thead>
+					<tr>
+						<th></th>
+						<th>@Localization["Image"]</th>
+						<th>@Localization["Name"]</th>
+						<th>@Localization["Email"]</th>
+						<th>@Localization["PhoneNumber"]</th>
+						<th>@Localization["Status"]</th>
+						<th>@Localization["Date"]</th>
+						<th>@Localization["Action"]</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var user in Model.users)
+					{
+						<tr>
+							<td></td>
+							<td>
+								<div class="pe-4">
+									@if (!string.IsNullOrEmpty(user.Image))
+									{
+										<img src="@($"/{user.Image}")" alt="@user.Name" style="max-width: 90px ; min-height:90px" onerror="this.src='/assets/img/avatars/1.png'" />
+									}
+									else
+									{
+										<img src="/assets/img/avatars/1.png" alt="@user.Name" style="max-width: 90px ; min-height:120px" />
+									}
+								</div>
+							</td>
+
+							<td>@user.Name</td>
+							<td>@user.Email</td>
+							<td>@user.Phone</td>
+							@{
+								string badge = user.IsActive ? "badge bg-label-success" : "badge bg-label-danger";
+							}
+							<td>
+
+								<span id="status-@user.Id"
+									  class="@badge"
+									  style="padding:10px 15px!important;cursor:pointer"
+									  onclick="Validation('@user.Id')">
+									@Localization[user.IsActive.ToString()]
+								</span>
+							</td>
+							<td>@user.CreationDate.ToString("yyyy-MM-dd")</td>
+							<td>
+								<div class="dropdown">
+									<button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
+									<div class="dropdown-menu">
+										<a class="dropdown-item"
+										   style="cursor:pointer; text-decoration:none;"
+										   data-bs-toggle="offcanvas"
+										   data-bs-target="#offcanvasEditData"
+										   data-id="@user.Id"
+										   data-name="@user.Name"
+										   data-email="@user.Email"
+										   data-phone="@user.Phone"
+										   data-image="@(!string.IsNullOrEmpty(user.Image) ? $"/{user.Image}" : "/assets/img/avatars/1.png")">
+											<i class="ti ti-pencil me-1"></i> @Localization["Edit"]
+										</a>
+										<a class="dropdown-item"
+										   style="cursor: pointer; text-decoration: none;"
+										   onclick="Delete('@user.Id')">
+											<i class="ti ti-trash me-1"></i> @Localization["Delete"]
+										</a>
+									</div>
+								</div>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+
+
+
+
+<Script>
+	function getHeaderOffset() {
+		var $nav = $('#layout-navbar');
+		return $nav.length ? $nav.outerHeight() : 0;
+	}
+
+	function initUsersDataTable() {
+		$('.dt-fixedheader').each(function () {
+			var $t = $(this);
+			if ($.fn.DataTable.isDataTable($t)) {
+				$t.DataTable().clear().destroy();
+			}
+			$t.DataTable({
+				destroy: true,
+				fixedHeader: {
+					header: true,
+					headerOffset: getHeaderOffset()
+				},
+				responsive: {
+					details: {
+						type: 'column',
+						target: 0
+					}
+				},
+				columnDefs: [
+					{ className: 'control', orderable: false, targets: 0, width: '32px' },
+					{ targets: 1, width: '90px' },
+					{ targets: 2, className: 'text-nowrap' },
+					{ targets: 3, className: 'text-nowrap' },
+					{ targets: 4, className: 'text-nowrap' },
+					{ targets: 5, className: 'text-center', width: '110px' },
+					{ targets: 6, className: 'text-nowrap', width: '120px' },
+					{ targets: 7, orderable: false, className: 'text-center', width: '70px' }
+				],
+				order: [[2, 'asc']]
+			});
+		});
+	}
+
+	function bindEditButtons() {
+		document.querySelectorAll('.edit-user-btn').forEach(button => {
+			button.addEventListener('click', function () {
+				const id = this.getAttribute('data-id');
+				const name = this.getAttribute('data-name');
+				const email = this.getAttribute('data-email');
+				const phone = this.getAttribute('data-phone');
+				const ImageSrc = this.getAttribute('data-image');
+
+				document.getElementById('edit-id').value = id;
+				document.getElementById('edit-name').value = name;
+				document.getElementById('edit-email').value = email;
+				document.getElementById('edit-phone').value = phone;
+				document.getElementById('edit-image').value = ImageSrc;
+			});
+		});
+	}
+
+	// Bind at first load
+	document.addEventListener('DOMContentLoaded', function(){
+		bindEditButtons();
+		setTimeout(initUsersDataTable, 0);
+	});
+
+	// Bind again after table refresh
+	function reloadTable() {
+		fetch('@Url.Action("GetTablePartial", "Client")')
+			.then(res => res.text())
+			.then(html => {
+				document.getElementById("table-container").innerHTML = html;
+				bindEditButtons();
+				setTimeout(initUsersDataTable, 0);
+			});
+	}
+
+	function Validation(id) {
+			$.ajax({
+				url: "/Client/ChangeState",
+				type: "POST",
+				dataType: "json",
+				data: {
+					id: id
+				},
+				success: function (result) {
+					fetch('@Url.Action("GetTablePartial", "Client")')
+						.then(res => res.text())
+						.then(html => {
+                            document.getElementById("table-container").innerHTML = html;
+                            bindEditButtons();
+                            initUsersDataTable();
+                        });
+				},
+				failure: function (info) {
+
+				}
+			});
+
+		}
+
+	 function Delete(id) {
+				Swal.fire({
+					title: 'هل أنت متأكد؟',
+					text: "!سوف يتم حذف المستخدم ",
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#d33',
+					cancelButtonColor: '#6c757d',
+					confirmButtonText: 'نعم احذفه',
+					cancelButtonText: 'تراجع '
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$.ajax({
+							url: "/Client/Delete",
+							type: "PATCH",
+							dataType: "json",
+							data: { id: id },
+							success: function (response) {
+								if (response.success) {
+									Swal.fire({
+										icon: 'success',
+										title: 'تم الحذف',
+										text: 'تم حذف المستخدم.',
+										timer: 2000,
+										showConfirmButton: false
+									}).then(() => {
+										fetch('@Url.Action("GetTablePartial", "Client")')
+											.then(res => res.text())
+											.then(html => {
+												document.getElementById("table-container").innerHTML = html;
+												bindEditButtons();
+												setTimeout(initUsersDataTable, 0);
+											});
+									});
+								} else {
+									Swal.fire('Error', response.message, 'error');
+								}
+							},
+							error: function () {
+								Swal.fire('Error', 'حدث خطأ اثناء حذف المستخدم', 'error');
+							}
+						});
+					}
+				});
+	}
+</Script>
+

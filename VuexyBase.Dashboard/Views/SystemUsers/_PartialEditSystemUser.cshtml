@@ -1,0 +1,148 @@
+﻿@using VuexyBase.Application.Application.ViewModels.SystemUsers
+
+@model UpdateSystemUserViewModel;
+
+<div id="form-edit">
+
+    <form id="Edit-user-form" enctype="multipart/form-data">
+
+
+        <input type="hidden" id="edit-id" name="id" />
+
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" asp-for="Image" class="form-control add-input" />
+            <span asp-validation-for="Image"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-name" class="form-label"> Name</label>
+            <input type="text" class="form-control" id="edit-name" name="Name" />
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="edit-email" name="Email" />
+            <span asp-validation-for="Email"></span>
+
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password"></span>
+
+        </div>
+
+        @* <div class="mb-3">
+            <label class="form-label"> أختر طبيعة عمل المسؤول</label>
+            <select class="form-select" asp-for="RoleId" id="Role-111" asp-items="@ViewBag.Roles">
+            </select>
+        </div> *@
+
+        <div class="mb-3">
+            <label class="form-label" for="RoleName">أختر طبيعة عمل المسؤول</label>
+            <select asp-for="RoleName" asp-items="ViewBag.Roles" id="Role-111" class="form-control">
+                <option value="">-- أختر  طبيعة العمل --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="edit-phone" class="form-label">Phone Number</label>
+            <input type="number" class="form-control" id="edit-phone" name="Phone" />
+            <span asp-validation-for="Phone"></span>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">@Localization["save"]</button>
+    </form>
+
+
+
+
+</div>
+
+<script>
+
+        const editOffcanvas = document.getElementById("offcanvasEditData");
+
+    editOffcanvas.addEventListener("show.bs.offcanvas", function (event) {
+        const button = event.relatedTarget; // The button that triggered it
+
+        if (!button) return;
+
+        const id = button.getAttribute("data-id");
+        const name = button.getAttribute("data-name");
+        const email = button.getAttribute("data-email");
+        const phone = button.getAttribute("data-phone");
+        const ImageSrc = button.getAttribute('data-image');
+        const RoleId = button.getAttribute('data-roleId');
+
+        console.log('Edit button clicked - RoleId:', RoleId); // Debug log
+
+        document.getElementById('edit-id').value = id;
+        document.getElementById('edit-name').value = name;
+        document.getElementById('edit-email').value = email;
+        document.getElementById('edit-phone').value = phone;
+        document.getElementById('Role-111').value = RoleId;
+      
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("Edit-user-form");
+
+        // ensure unobtrusive validation is parsed for dynamically loaded partial
+        if (window.jQuery && window.jQuery.validator && window.jQuery.validator.unobtrusive) {
+            window.jQuery.validator.unobtrusive.parse(document.getElementById('form-edit'));
+        }
+
+        form.addEventListener("submit", async function (event) {
+
+            // Prevents the browser's default form submission (which would reload the page).
+            event.preventDefault();
+
+            const submitButton = form.querySelector("button[type='submit']");
+
+            // run client-side validation; stop if invalid
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.valid) {
+                const isValid = window.jQuery(form).valid();
+                if (!isValid) {
+                    return;
+                }
+            }
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("@Url.Action("Edit", "SystemUsers")", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to submit the form");
+                }
+
+                // Small delay to ensure the response is processed
+                setTimeout(() => {
+                    // Refresh rows only using shared helper (keeps paging)
+                    if (window.ServerDataTable) {
+                        ServerDataTable.reload('#SystemUsersTable');
+                    }
+
+                    if (typeof refreshSystemUsersStats === 'function') refreshSystemUsersStats();
+                }, 100);
+
+                const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasEditData'));
+                if (offcanvas) offcanvas.hide();
+
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    });
+</script>
+

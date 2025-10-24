@@ -1,0 +1,81 @@
+@model VuexyBase.Application.Application.ViewModels.Country.AddCountryViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer Localizer
+
+<form asp-action="Create" onsubmit="handleFormSubmit(event, this)" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="modal-header">
+        <h5 class="modal-title">@Localizer["AddNewCountry"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameAr" class="form-label"></label>
+                <input asp-for="NameAr" class="form-control" />
+                <span asp-validation-for="NameAr" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameEn" class="form-label"></label>
+                <input asp-for="NameEn" class="form-control" />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Code" class="form-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- ✅ تصميم رفع الصور الجديد مع التحقق -->
+        <div class="image-upload-container single-image-upload mt-4">
+            <div class="image-upload-title mb-2">
+                <i class="fas fa-image me-1"></i>
+                @Localizer["ImageManagement"]
+            </div>
+
+            <div class="image-sections text-center">
+                <!-- قسم الصورة الجديدة -->
+                <div class="new-image-section">
+                    <h6 class="mb-2">@Localizer["NewImage"]</h6>
+                    <div class="new-image-placeholder" onclick="document.getElementById('imageFileCreate').click()">
+                        <i class="fas fa-mountain"></i>
+                        <span>@Localizer["NoNewImageSelected"]</span>
+                    </div>
+                    <div class="new-image-preview mt-3" id="newImagePreviewCreate" style="display: none;">
+                        <img id="previewImgCreate" src="#" alt="New Image Preview" />
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="image-upload-button mt-3" onclick="document.getElementById('imageFileCreate').click()">
+                <i class="fas fa-cloud-upload-alt me-1"></i>
+                @Localizer["ChooseNewImage"]
+            </button>
+
+            <div class="supported-formats mt-2 text-muted small">
+                <i class="fas fa-info-circle me-1"></i>
+                @Localizer["SupportedFormats"]: JPG, PNG, JPEG, WEBP
+            </div>
+
+            <!-- ✅ input file -->
+            <input asp-for="Cover" id="imageFileCreate" class="image-file-input" type="file" accept="image/*"
+                   onchange="previewNewImage(this, 'newImagePreviewCreate', 'previewImgCreate')" />
+
+            <!-- ✅ مكان رسالة الخطأ -->
+            <span asp-validation-for="Cover" class="text-danger d-block mt-2"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["save"]</button>
+    </div>
+</form>

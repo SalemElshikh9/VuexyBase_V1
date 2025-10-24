@@ -1,0 +1,91 @@
+@model VuexyBase.Application.Application.ViewModels.MainCategory.EditCategoryViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer Localizer
+
+<form asp-action="Edit" onsubmit="handleFormSubmit(event, this)" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+
+    <div class="modal-header">
+        <h5 class="modal-title">@Localizer["EditCategory"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameAr" class="form-label"></label>
+                <input asp-for="NameAr" class="form-control" />
+                <span asp-validation-for="NameAr" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="NameEn" class="form-label"></label>
+                <input asp-for="NameEn" class="form-control" />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- تصميم رفع الصور الجديد -->
+        <div class="image-upload-container dual-image-upload">
+            <div class="image-upload-title">
+                <i class="fas fa-image"></i>
+                @Localizer["ImageManagement"]
+            </div>
+            
+            <div class="image-sections">
+                <!-- قسم الصورة الحالية -->
+                <div class="current-image-section">
+                    <h6>@Localizer["CurrentImage"]</h6>
+                    @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+                    {
+                        <div class="current-image-display">
+                            <img src="@Model.ExistingImageUrl" alt="Current Image" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="current-image-display">
+                            <div class="current-image-placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>@Localizer["NoCurrentImage"]</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+                
+                <!-- قسم الصورة الجديدة -->
+                <div class="new-image-section">
+                    <h6>@Localizer["NewImage"]</h6>
+                    <div class="new-image-placeholder" onclick="document.getElementById('imageFileEdit').click()">
+                        <i class="fas fa-mountain"></i>
+                        <span>@Localizer["NoNewImageSelected"]</span>
+                    </div>
+                    <div class="new-image-preview" id="newImagePreviewEdit" style="display: none;">
+                        <img id="previewImgEdit" src="#" alt="New Image Preview" />
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="image-upload-button" onclick="document.getElementById('imageFileEdit').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                @Localizer["ChooseNewImage"]
+            </button>
+            
+            <div class="supported-formats">
+                <i class="fas fa-info-circle"></i>
+                @Localizer["SupportedFormats"]: JPG, PNG, JPEG, WEBP
+            </div>
+            
+            <input asp-for="Cover" id="imageFileEdit" class="image-file-input" type="file" accept="image/*"
+                   onchange="previewNewImage(this, 'newImagePreviewEdit', 'previewImgEdit')" />
+            <span asp-validation-for="Cover" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+        <button type="submit" class="btn btn-primary">@Localizer["save"]</button>
+    </div>
+</form>
