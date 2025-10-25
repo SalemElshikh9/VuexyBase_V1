@@ -596,10 +596,10 @@
     }
   },
   {
-    "Key": "Image",
+    "Key": "Cover",
     "LocalizedValue": {
       "ar": "الصورة",
-      "en": "Image"
+      "en": "Cover"
     }
   },
   {
@@ -1802,15 +1802,15 @@
   {
     "Key": "InvalidFileExtension",
     "LocalizedValue": {
-      "ar": "امتداد الملف غير صالح",
-      "en": "Invalid file extension"
+      "ar": "امتداد الملف غير صالح. الامتدادات المسموحة: {0}",
+      "en": "Invalid file extension. Allowed: {0}"
     }
   },
   {
     "Key": "FileSizeTooLarge",
     "LocalizedValue": {
-      "ar": "حجم الملف كبير جداً",
-      "en": "File size too large"
+      "ar": "حجم الملف كبير جداً. الحد الأقصى: {0}",
+      "en": "File size too large. Maximum: {0}"
     }
   },
   {

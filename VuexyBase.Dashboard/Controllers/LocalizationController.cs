@@ -43,7 +43,7 @@ namespace VuexyBase.Dashboard.Controllers
                 "Processing", "ShowEntries", "NoRecordsFound", "ShowingEntries", "ShowingEntriesEmpty",
                 "FilteredFrom", "Search", "Loading", "First", "Last", "Next", "Previous",
                 "DataLoadError", "FailedToLoadContent", "DeleteWarning", "PleaseSelectValidImage",
-                "ImageSizeTooLarge", "Close", "OpenInNewTab", "Details", "CurrentImage", "EditCategory",
+                "ImageSizeTooLarge", "Close", "OpenInNewTab", "Details", "CurrentImage", "EditCategory", "Cover",
                 "All", "Status_Pending", "Status_Approved", "Status_Rejected", "Status_Unknown",
                 "ConfirmCycleStatus", "InvalidFileExtension", "FileSizeTooLarge", "InvalidFileName", 
                 "ValidationError", "Now", "Success", "Error", "SubCategoriesNumber",

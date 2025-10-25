@@ -6,12 +6,12 @@ namespace VuexyBase.Application.Application.ViewModels.District
 {
     public sealed class AddDistrictViewModel
     {
-        [Required(ErrorMessage = "NameArRequired")]
+        [Required(ErrorMessage = "Required")]
         [RegularExpression(RegularExpressions.ArabicName, ErrorMessage = "InvalidName")]
         [Display(Name = "NameAr")]
         public string NameAr { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "NameEnRequired")]
+        [Required(ErrorMessage = "Required")]
         [RegularExpression(RegularExpressions.EnglishName, ErrorMessage = "InvalidName")]
         [Display(Name = "NameEn")]
         public string NameEn { get; set; } = string.Empty;

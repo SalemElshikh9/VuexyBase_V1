@@ -275,7 +275,11 @@ namespace VuexyBase.Infrastructure.Configurations
         #region MVC Configuration
         public static void AddMVCConfiguration(this IServiceCollection services)
         {
-            services.AddControllersWithViews()
+            services.AddControllersWithViews(options =>
+            {
+                // تعطيل ASP.NET default required attribute للحقول non-nullable
+                options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+            })
                 .AddDataAnnotationsLocalization(options => {
                     options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(LocalizationService));
                 });

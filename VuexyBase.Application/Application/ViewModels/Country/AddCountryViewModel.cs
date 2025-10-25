@@ -8,12 +8,12 @@ namespace VuexyBase.Application.Application.ViewModels.Country
 {
     public sealed class AddCountryViewModel
     {
-        [Required(ErrorMessage = "NameArRequired")]
+        [Required(ErrorMessage = "Required")]
         [RegularExpression(RegularExpressions.ArabicName, ErrorMessage = "InvalidName")]
         [Display(Name = "NameAr")]
         public string NameAr { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "NameEnRequired")]
+        [Required(ErrorMessage = "Required")]
         [RegularExpression(RegularExpressions.EnglishName, ErrorMessage = "InvalidName")]
         [Display(Name = "NameEn")]
         public string NameEn { get; set; } = string.Empty;
@@ -23,7 +23,7 @@ namespace VuexyBase.Application.Application.ViewModels.Country
         public string Code { get; set; } = string.Empty;
 
         [RequiredFile(true)]
-        [Display(Name = "Image")]
+        [Display(Name = "Cover")]
         public IFormFile Cover { get; set; }
 
         [Display(Name = "IsActive")]

@@ -28,7 +28,6 @@ namespace VuexyBase.Application.Application.ViewModels.Category
         public bool IsActive { get; set; } = true;
 
         [RequiredFile()]
-
         [Display(Name = "Cover")]
         public IFormFile Cover { get; set; } = default!;
 

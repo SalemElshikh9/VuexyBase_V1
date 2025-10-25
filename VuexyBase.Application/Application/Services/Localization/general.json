@@ -30,6 +30,14 @@
   },
 
   {
+    "Key": "Cover",
+    "LocalizedValue": {
+      "ar": "الصورة",
+      "en": "Cover"
+    }
+  },
+
+  {
     "Key": "CategoryName",
     "LocalizedValue": {
       "ar": "القسم الرئيسي ",

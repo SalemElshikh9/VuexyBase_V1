@@ -92,6 +92,53 @@ $(document).ready(function () {
         initializeAutomaticDataTables();
         registerGlobalEventHandlers();
         initializeValidationDefaults(); // ✅ النظام الصحيح فقط
+        
+        // ✅ تطبيق validation على جميع الـ forms الموجودة
+        $('form').each(function() {
+            const $form = $(this);
+            if ($form.data('validator')) return; // إذا كان موجود بالفعل، تخطى
+            
+            console.log('Applying validation to form:', $form.attr('id') || 'unnamed');
+            
+            $form.validate({
+                errorElement: 'span',
+                errorClass: 'fv-error',
+                highlight: function (el) {
+                    $(el).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (el) {
+                    $(el).removeClass('is-invalid').addClass('is-valid');
+                },
+                errorPlacement: function (error, element) {
+                    const name = element.attr('name');
+                    const $target = $form.find('[data-valmsg-for="' + name + '"]');
+
+                    console.log('Error placement for field:', name, 'Target found:', $target.length > 0);
+
+                    if ($target.length) {
+                        // Check if there's an inner span, if not create one
+                        let $innerSpan = $target.find('span').first();
+                        if (!$innerSpan.length) {
+                            $innerSpan = $('<span></span>');
+                            $target.append($innerSpan);
+                        }
+
+                        // Add fv-error class to inner span and add content
+                        $innerSpan.addClass('fv-error');
+                        const errorHtml = `<i class="fa-solid fa-triangle-exclamation"></i>${error.text()}`;
+                        $innerSpan.html(errorHtml);
+                        console.log('Error placed in span for field:', name);
+                    } else {
+                        // Fallback for elements without data-valmsg-for
+                        error.addClass('fv-error');
+                        const errorHtml = `<i class="fa-solid fa-triangle-exclamation"></i>${error.text()}`;
+                        error.html(errorHtml).insertAfter(element);
+                        console.log('Error placed after element for field:', name);
+                    }
+                }
+            });
+        });
+        
         initializeThemeDropdown(); // ✨ تهيئة dropdown الثيم
     });
 
@@ -351,6 +398,7 @@ function initializeValidationDefaults() {
         $.validator.setDefaults({
             errorElement: 'span',
             errorClass: 'fv-error',
+            ignore: [], // مهم لحقول الملفات المخفية
             highlight: function (el) {
                 $(el).addClass('is-invalid').removeClass('is-valid');
             },
@@ -395,13 +443,63 @@ function handleFormSubmit(event, form) {
     // تأكد إن أي عناصر اتولدت ديناميكياً متحللة Unobtrusive
     if ($.validator && $.validator.unobtrusive) {
         $.validator.unobtrusive.parse($form);
+        
+        // تطبيق إعدادات الـ validation على هذا الـ form تحديداً
+        if (!$form.data('validator')) {
+            $form.validate({
+                errorElement: 'span',
+                errorClass: 'fv-error',
+                highlight: function (el) {
+                    $(el).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (el) {
+                    $(el).removeClass('is-invalid').addClass('is-valid');
+                },
+                errorPlacement: function (error, element) {
+                    const name = element.attr('name');
+                    const $target = $form.find('[data-valmsg-for="' + name + '"]');
+
+                    if ($target.length) {
+                        // Check if there's an inner span, if not create one
+                        let $innerSpan = $target.find('span').first();
+                        if (!$innerSpan.length) {
+                            $innerSpan = $('<span></span>');
+                            $target.append($innerSpan);
+                        }
+
+                        // Add fv-error class to inner span and add content
+                        $innerSpan.addClass('fv-error');
+                        const errorHtml = `<i class="fa-solid fa-triangle-exclamation"></i>${error.text()}`;
+                        $innerSpan.html(errorHtml);
+                    } else {
+                        // Fallback for elements without data-valmsg-for
+                        error.addClass('fv-error');
+                        const errorHtml = `<i class="fa-solid fa-triangle-exclamation"></i>${error.text()}`;
+                        error.html(errorHtml).insertAfter(element);
+                    }
+                }
+            });
+        }
     }
 
     // تشغيل التحقق الطبيعي (هيتولى رسائل <span asp-validation-for> لوحده)
     if ($.fn.valid && !$form.valid()) {
+        console.log('Form validation failed');
+        
         // ركّز على أول حقل فيه خطأ
         const $firstInvalid = $form.find('.is-invalid, [aria-invalid="true"]').first();
         if ($firstInvalid.length) $firstInvalid.focus();
+        
+        // تأكد من أن رسائل الخطأ تظهر في المكان الصحيح
+        $form.find('.fv-error').remove(); // إزالة أي رسائل خطأ قديمة
+        $form.find('[data-valmsg-for]').empty(); // إفراغ spans الرسائل
+        
+        // Debug: عرض معلومات الـ validation
+        const validator = $form.data('validator');
+        if (validator) {
+            console.log('Validator found, errors:', validator.errorList);
+        }
+        
         return; // ❌ ما تبعتش الطلب
     }
 
@@ -531,15 +629,9 @@ function previewImage(input) {
     const $container = $($(input).data('preview-container'));
     const $img = $($(input).data('preview-img'));
     const $info = $($(input).data('preview-info'));
+    
     if (!file) return $container.hide();
-    if (!file.type.startsWith('image/')) {
-        showErrorToast(getLocalizedText('PleaseSelectValidImage', 'يرجى اختيار ملف صورة صالح.'));
-        input.value = ''; return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-        showErrorToast(getLocalizedText('ImageSizeTooLarge', 'حجم الصورة كبير جدًا.'));
-        input.value = ''; return;
-    }
+    
     const reader = new FileReader();
     reader.onload = (e) => {
         $img.attr('src', e.target.result);
@@ -556,13 +648,10 @@ function previewNewImage(input, previewContainerId, previewImgId) {
     const $previewImg = $(`#${previewImgId}`);
     const $placeholder = $previewContainer.siblings('.new-image-placeholder');
 
-    // --- ✅ الخطوة 1: تفعيل التحقق (هذا سليم) ---
-    // هذا سيقوم تلقائياً بتشغيل filerequired, fileextension, filesize
-    // ووضع رسالة الخطأ المناسبة في الـ <span>
+    // ✅ الخطوة 1: تفعيل التحقق (هذا سيظهر الرسالة في الـ SPAN)
     if ($.validator && $(input).parents('form').length > 0) {
         $(input).valid();
     }
-    // ---------------------------------
 
     if (!file) {
         $previewContainer.hide();
@@ -570,14 +659,7 @@ function previewNewImage(input, previewContainerId, previewImgId) {
         return;
     }
 
-    // ❌ --- الخطوة 2: احذف كل التحققات اليدوية من هنا ---
-    //
-    // (تم حذف كود "if (!file.type.startsWith('image/')) ... toastr.error(...)")
-    // (تم حذف كود "if (file.size > ...) ... toastr.error(...)")
-    //
-    // لأن jQuery.validator يقوم بهذا العمل الآن.
-
-    // --- الخطوة 3: عرض الصورة (هذا سليم) ---
+    // ✅ الخطوة 2: عرض الصورة
     const reader = new FileReader();
     reader.onload = (e) => {
         $previewImg.attr('src', e.target.result)
@@ -1130,71 +1212,47 @@ $(document).ready(function () {
     // ==========================================================
     $.validator.addMethod("filerequired", function (value, element, params) {
         var files = element.files;
-        if (!files || files.length === 0 || value === '') {
-            return false; // غير صالح
-        }
-        return true; // صالح
-    }, ""); // الرسالة تأتي من الـ adapter
+        return !(!files || files.length === 0 || value === '');
+    }, "");
 
-    $.validator.unobtrusive.adapters.add(
-        "filerequired", // يطابق: data-val-filerequired
-        [], // لا يوجد بارامترات
-        function (options) {
-            options.rules["filerequired"] = true;
-            options.messages["filerequired"] = options.message;
-        }
-    );
+    $.validator.unobtrusive.adapters.add("filerequired", [], function (options) {
+        options.rules["filerequired"] = true;
+        options.messages["filerequired"] = options.message;
+    });
 
     // ==========================================================
     // القاعدة 2: التحقق من "الامتداد" (fileextension)
     // ==========================================================
     $.validator.addMethod("fileextension", function (value, element, params) {
-        // إذا كان الحقل غير مطلوب (فارغ)، فهو صالح من ناحية الامتداد
-        if (!value) return true;
+        if (!value) return true; // صالح إذا كان فارغاً (القاعدة 1 تهتم بالفارغ)
         var files = element.files;
         if (!files || files.length === 0) return true;
 
         var ext = value.toLowerCase().substring(value.lastIndexOf('.'));
         var allowed = params.types.split(',').map(e => e.trim().toLowerCase());
+        return allowed.indexOf(ext) !== -1;
+    }, "");
 
-        if (allowed.indexOf(ext) === -1) {
-            return false; // غير صالح
-        }
-        return true; // صالح
-    }, ""); // الرسالة تأتي من الـ adapter
-
-    $.validator.unobtrusive.adapters.add(
-        "fileextension", // يطابق: data-val-fileextension
-        ["types"],       // يطابق: data-val-fileextension-types
-        function (options) {
-            options.rules["fileextension"] = { types: options.params.types };
-            options.messages["fileextension"] = options.message;
-        }
-    );
+    $.validator.unobtrusive.adapters.add("fileextension", ["types"], function (options) {
+        options.rules["fileextension"] = { types: options.params.types };
+        options.messages["fileextension"] = options.message;
+    });
 
     // ==========================================================
     // القاعدة 3: التحقق من "الحجم" (filesize)
     // ==========================================================
     $.validator.addMethod("filesize", function (value, element, params) {
-        // إذا كان الحقل فارغاً، فهو صالح من ناحية الحجم
-        if (!value) return true;
+        if (!value) return true; // صالح إذا كان فارغاً
         var files = element.files;
         if (!files || files.length === 0) return true;
 
-        if (files[0].size > params.max) {
-            return false; // غير صالح
-        }
-        return true; // صالح
-    }, ""); // الرسالة تأتي من الـ adapter
+        return files[0].size <= params.max;
+    }, "");
 
-    $.validator.unobtrusive.adapters.add(
-        "filesize",    // يطابق: data-val-filesize
-        ["max"],       // يطابق: data-val-filesize-max
-        function (options) {
-            options.rules["filesize"] = { max: parseInt(options.params.max) };
-            options.messages["filesize"] = options.message;
-        }
-    );
+    $.validator.unobtrusive.adapters.add("filesize", ["max"], function (options) {
+        options.rules["filesize"] = { max: parseInt(options.params.max) };
+        options.messages["filesize"] = options.message;
+    });
 
 
 
@@ -1202,8 +1260,13 @@ $(document).ready(function () {
        3) تفعيل التحقق اللحظي عند اختيار/إزالة الملف
     ----------------------------------------------------------- */
     $(document).on('change', 'input[type="file"]', function () {
+        const $input = $(this);
+        const $form = $input.closest('form');
+        
         // تشغيل التحقق لعرض/إخفاء الرسالة فورًا
-        $(this).valid();
+        if ($form.length && $form.data('validator')) {
+            $input.valid();
+        }
     });
 
 });
